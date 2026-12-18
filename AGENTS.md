@@ -34,6 +34,7 @@ Se añaden aquí cuando la spec 001 los defina.
 - No modifiques la constitución ni este archivo sin que te lo pidan.
 - Para una dependencia nueva: anótala en el plan y espera la aprobación antes de instalarla.
 - Pregunta antes de hacer commits, `push`, pull requests, desplegar o cambiar el alcance.
+- No fusiones pull requests: las fusiona la persona responsable.
 - Cambios de base de datos solo con migraciones nuevas; no edites las ya aplicadas.
 - Nunca leas, imprimas ni subas `.env` ni otros secretos.
 - No modifiques `.specify/templates/` ni las skills de terceros de `.claude/skills/`.

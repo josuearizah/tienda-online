@@ -88,9 +88,10 @@ responsable el 2026-12-18; el resto se aprueban junto con este plan.
   - Sin valores por defecto para la base: si falta `DB_URL`, el backend no arranca y el error nombra
     la variable, sin mostrar valores.
   - Las pruebas usan solo `TEST_DB_URL`; si falta, fallan con un mensaje claro y nunca usan otra base.
-  - El frontend lee `BACKEND_URL`; solo en modo desarrollo usa `http://localhost:8080` por defecto.
-    En producción, si falta, el manejador registra «BACKEND_URL no configurada» y responde problema
-    temporal.
+  - El frontend lee `BACKEND_URL` del entorno (en Vercel, de su panel). En desarrollo local no hace
+    falta configurarla: usa `http://localhost:8080`. En producción es obligatoria: si falta, la
+    construcción (`next build`) se detiene con un error que nombra la variable, sin mostrar valores.
+    En `.env.example` figura solo como referencia para el panel de Vercel.
 - **Cambio para la persona responsable**: su `.env` local actual usa otros nombres (`DB_PORT`…);
   debe rehacerlo copiando `.env.example` (Claude no lee `.env`). Queda como tarea.
 
@@ -99,8 +100,9 @@ responsable el 2026-12-18; el resto se aprueban junto con este plan.
 - **Decisión**: `backend/db/setup-local.sql`, ejecutado con `psql` (viene con PostgreSQL en
   Windows, macOS y Linux). Recibe la contraseña de `tienda_app` como variable de `psql`
   (`-v app_password=...`) escrita por quien lo ejecuta; no queda guardada. Es repetible: no falla si
-  el rol o las bases ya existen (`DO` para el rol y `\gexec` condicional para las bases `tienda` y
-  `tienda_test`).
+  el rol o las bases ya existen. Usa sentencias generadas con `format(...)` y ejecutadas con
+  `\gexec` solo si el rol o las bases `tienda` y `tienda_test` no existen (no se usa un bloque `DO`,
+  porque `psql` no sustituye sus variables dentro de él).
 - **Sustituye** a `scripts/setup-db.ps1` (solo Windows, fuera del repo): se borra y se quita
   `scripts/` del `.gitignore`, pidiendo permiso antes de borrar.
 - **Alternativa descartada**: Docker Compose (se decidió no usar Docker en local).
@@ -120,6 +122,8 @@ responsable el 2026-12-18; el resto se aprueban junto con este plan.
 
 ## D12. Despliegue automático — RF-001
 
+- **Dirección pública (aprobada)**: el subdominio gratis de Vercel (por ejemplo,
+  `tienda-online.vercel.app`, o el más parecido disponible).
 - **Vercel**: integración con Git, carpeta raíz `frontend`, rama de producción `main`. Las vistas
   previas por pull request se desactivan en `frontend/vercel.json` (aclaración 4).
 - **Render**: runtime Docker, carpeta raíz `backend`, rama `main`, despliegue automático «cuando la
@@ -128,7 +132,7 @@ responsable el 2026-12-18; el resto se aprueban junto con este plan.
 - **Neon**: proyecto PostgreSQL 18; las migraciones las aplica el backend al arrancar.
 - Las cuentas y los secretos los crea la persona responsable en cada panel; nunca pasan por el chat.
 
-## D13. Registros — RF-005, RNF-004
+## D13. Registros — RF-005, RNF-004 (el servidor registra la base; la tienda, el servidor)
 
 - **Decisión**: el registro estándar de Spring Boot (SLF4J/Logback) y `console.warn` en el
   manejador del frontend (visible en los registros de Vercel).
@@ -140,6 +144,7 @@ responsable el 2026-12-18; el resto se aprueban junto con este plan.
 ## D14. Accesibilidad y móvil primero — RF-002, RNF-001, RNF-002, CE-001, CE-007
 
 - **Decisión**:
+  - Texto del aviso **(aprobado)**: «Tienda de demostración: no se hacen envíos ni cobros reales.»
   - El aviso es un `<aside>` con `aria-label`, primero en el `<body>` del layout raíz, `sticky`
     arriba (no `fixed`, para no tapar contenido al ampliar al 200 %) y sin botón de cierre.
   - El indicador usa `role="status"` (se anuncia al cambiar). El botón «volver a comprobar» es un

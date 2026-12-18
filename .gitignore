@@ -22,6 +22,6 @@ build/
 # registros
 *.log
 
-# configuración local de este equipo (se generaliza en la spec 001)
+# configuración local de este equipo (MCP fuera de alcance; /scripts/ se elimina en la spec 001)
 .mcp.json
 /scripts/

@@ -32,15 +32,14 @@ Lo consulta el navegador. Llama al backend con un límite de 70 s y nunca expone
 { "status": "UP" }
 ```
 
-**503 Service Unavailable** — el backend no responde, tarda más de 70 s, responde con error o falta
-`BACKEND_URL` en producción:
+**503 Service Unavailable** — el backend no responde, tarda más de 70 s o responde con error:
 
 ```json
 { "code": "SYSTEM_UNAVAILABLE", "message": "Hay un problema temporal. Inténtalo de nuevo en unos minutos." }
 ```
 
-Si falla, registra en `WARN` la pieza (`backend`) y la causa (sin respuesta, tiempo agotado, estado
-HTTP o variable ausente), sin datos sensibles.
+Si falla, registra en `WARN` la pieza (`backend`) y la causa (sin respuesta, tiempo agotado o estado
+HTTP), sin datos sensibles.
 
 ## Correspondencia con la interfaz
 
