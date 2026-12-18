@@ -162,6 +162,22 @@ responsable el 2026-12-18; el resto se aprueban junto con este plan.
   Gradle Wrapper con Groovy, Node.js 24 LTS, Next.js 16 (App Router), React 19, TypeScript 5,
   Tailwind CSS 4 y `npm` (no se añade otro gestor de paquetes).
 - Paquete base Java: `com.tiendaonline` **(aprobada)**.
+- **Versiones reales del backend** (generado con Spring Initializr el 2026-12-18, T006): Spring Boot
+  **4.2.1** (última estable), Gradle Wrapper **9.9.4**, plugin `io.spring.dependency-management`
+  1.1.7, JDK local 21.0.12. Starters: `spring-boot-starter-webmvc`, `-data-jpa`, `-flyway` (con
+  `flyway-database-postgresql`) y sus equivalentes `-test`; driver `org.postgresql:postgresql`.
+- **Versiones reales del frontend** (create-next-app 16.5.3, 2026-12-18, T009): Next.js **16.5.3**,
+  React **19.3.1**, Tailwind CSS 4.3.3, ESLint 10, TypeScript 5; pruebas con Vitest 5.1.2, jsdom 31,
+  Testing Library (react 16, dom 10, user-event 14, jest-dom 8). `@types/node` pasa de 20 a **24**:
+  Vitest 5 lo exige y coincide con el mínimo de Node.
+- **Node.js**: la CI y Vercel usan **Node 24** (mínimo **24.15**, que exigen Vitest 5 y jsdom 31,
+  según la guía de Vitest incluida en Next.js). El equipo de la persona responsable tiene Node 26.13,
+  compatible; `package.json` declara `engines.node >=24.15`. Decidido por Claude con delegación
+  de la persona responsable.
+- **No se añade `vite-tsconfig-paths`**, que propone la guía de Next.js: el alias `@/` se define en
+  `vitest.config.mts` sin dependencia nueva (Principio VIII).
+- `create-next-app` generó `frontend/AGENTS.md` (instrucciones de Next.js para asistentes de IA,
+  regenerado por `next dev`): se conserva. Su `README.md` genérico en inglés se borró.
 
 ## Fuentes consultadas
 

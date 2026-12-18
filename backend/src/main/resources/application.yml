@@ -1,0 +1,16 @@
+# Configuration comes only from environment variables. Locally they are read from the `.env`
+# file at the repository root (never committed); on the hosting platform they are set in its panel.
+# There are no defaults for the database: if a variable is missing, startup fails naming it.
+spring:
+  application:
+    name: TiendaOnline
+  config:
+    import: optional:file:../.env[.properties]
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate

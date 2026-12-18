@@ -1,0 +1,6 @@
+# Test profile: the URL comes only from TEST_DB_URL, so tests can never touch the development
+# database. Username and password are the same DB_USER and DB_PASSWORD (the application role
+# owns both databases locally; CI provides throwaway values for its temporary database).
+spring:
+  datasource:
+    url: ${TEST_DB_URL}

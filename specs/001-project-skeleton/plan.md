@@ -100,7 +100,8 @@ Cada elemento indica los requisitos que cubre.
 │       │   │   ├── HealthController.java    # RF-003 (GET /api/health)
 │       │   │   ├── HealthService.java       # RF-003, RF-004, RF-005 (decide y registra)
 │       │   │   └── DatabaseProbe.java       # RF-003 (SELECT 1, límite 5 s)
-│       │   └── shared/api/ApiError.java     # RF-004 (código en inglés + mensaje en español)
+│       │   ├── shared/api/ApiError.java     # RF-004 (código en inglés + mensaje en español)
+│       │   └── shared/config/RequiredVariablesCheck.java # Caso límite: sin una variable obligatoria, el arranque se detiene nombrándola (añadido en T007)
 │       ├── main/resources/
 │       │   ├── application.yml              # RF-010, RNF-004 (variables de entorno)
 │       │   └── db/migration/V1__baseline.sql # RF-006
