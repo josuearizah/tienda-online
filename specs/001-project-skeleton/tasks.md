@@ -76,8 +76,8 @@ revisión de la persona responsable.
 ### Integración continua y protección de `main`
 
 - [X] T011 Crear `.github/workflows/ci.yml` con los trabajos `backend` (Temurin 21, servicio PostgreSQL 18, y `TEST_DB_URL`, `DB_USER` y `DB_PASSWORD` con los valores ficticios de esa base temporal, `./gradlew build`) y `frontend` (Node.js 24, `npm ci`, lint, typecheck, test, build con `BACKEND_URL` ficticia), en pull requests y en `push` a `main` (D11) — RF: RF-007 — Hecho cuando: existe la revisión automática de GitHub, sin ninguna clave dentro.
-- [ ] T012 Pedir permiso, hacer commit y `push` de la fase y abrir una pull request en borrador de `001-project-skeleton` hacia `main` — RF: RF-007 — Hecho cuando: en GitHub aparece la propuesta de cambio y las dos revisiones automáticas (servidor y tienda web) salen en verde.
-- [ ] T013 [Responsable] Crear la regla de protección de `main` en la web de GitHub (Settings → Rules → New branch ruleset): exigir pull request, exigir los checks `backend` y `frontend`, bloquear `push` directo y forzado, sin revisiones obligatorias. Claude da los pasos exactos — RF: RF-008 — Hecho cuando: GitHub muestra la regla activa y ya no se puede subir nada directo a `main`.
+- [X] T012 Pedir permiso, hacer commit y `push` de la fase y abrir una pull request en borrador de `001-project-skeleton` hacia `main` — RF: RF-007 — Hecho cuando: en GitHub aparece la propuesta de cambio y las dos revisiones automáticas (servidor y tienda web) salen en verde.
+- [X] T013 [Responsable] Crear la regla de protección de `main` en la web de GitHub (Settings → Rules → New branch ruleset): exigir pull request, exigir los checks `backend` y `frontend`, bloquear `push` directo y forzado, sin revisiones obligatorias. Claude da los pasos exactos — RF: RF-008 — Hecho cuando: GitHub muestra la regla activa y ya no se puede subir nada directo a `main`.
 
 **Punto de control**: base lista; las historias pueden empezar.
 
