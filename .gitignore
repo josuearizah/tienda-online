@@ -22,9 +22,8 @@ build/
 # registros
 *.log
 
-# configuración local de este equipo (MCP fuera de alcance; /scripts/ se elimina en la spec 001)
+# configuración local de herramientas de IA (fuera del alcance del proyecto)
 .mcp.json
-/scripts/
 
 # notas personales de la persona responsable
 /ESTIMACION-TIEMPOS.md
