@@ -18,6 +18,7 @@
 - P: ¿Cómo se publica la tienda tras integrar un cambio? → R: Automáticamente en cada integración a `main`; no hay vistas previas por pull request.
 - P: ¿Qué texto lleva la franja de demostración? → R: «Tienda de demostración: no se hacen envíos ni cobros reales.»
 - P: ¿Qué dirección pública usa la tienda? → R: El subdominio gratis de Vercel; un dominio propio requeriría su propia spec.
+- P: ¿Qué licencia lleva el repositorio público, si la tienda podría venderse a negocios? → R: Todos los derechos reservados (sustituye a MIT, decidida antes); el código es visible, pero no usable ni vendible por terceros.
 - P: ¿Quién registra el fallo si el servidor no responde? → R: La tienda; el servidor registra los fallos de la base de datos.
 
 ## Historias de usuario y pruebas *(obligatorio)*
@@ -81,7 +82,7 @@ Como persona que evalúa el portafolio, quiero leer el README y arrancar el proy
 
 1. **Dado** que clono el repositorio, **cuando** sigo el README, **entonces** arranco el proyecto y veo la portada funcionando.
 2. **Dado** que el repositorio es público, **cuando** reviso su contenido e historial, **entonces** no encuentro secretos, solo el archivo de ejemplo.
-3. **Dado** que abro el repositorio, **cuando** busco la licencia, **entonces** encuentro la licencia MIT.
+3. **Dado** que abro el repositorio, **cuando** busco la licencia, **entonces** encuentro una licencia que indica que todos los derechos están reservados: el código se puede ver, pero no usar ni vender sin permiso.
 
 ---
 
@@ -107,7 +108,7 @@ Como persona que evalúa el portafolio, quiero leer el README y arrancar el proy
 - **RF-006**: El esquema de la base de datos DEBE gestionarse con migraciones versionadas; las ya aplicadas NO DEBEN editarse.
 - **RF-007**: Toda pull request DEBE ejecutar automáticamente las pruebas del servidor y de la tienda, y comprobar que ambos compilan.
 - **RF-008**: Una pull request con la integración continua en rojo NO DEBE poder integrarse en `main`, y NO DEBE poder subirse código directamente a `main`. No se exige una revisión aprobada en GitHub: la aprobación es la persona responsable revisando y fusionando la pull request.
-- **RF-009**: El repositorio DEBE ser público en GitHub y declarar la licencia MIT.
+- **RF-009**: El repositorio DEBE ser público en GitHub y declarar una licencia de «todos los derechos reservados»: el código es visible como parte del portafolio, pero nadie tiene permiso para usarlo, copiarlo ni venderlo sin autorización de la persona responsable.
 - **RF-010**: El repositorio DEBE incluir un archivo de ejemplo de variables de entorno, solo con nombres y valores ficticios.
 - **RF-011**: El README DEBE explicar en español qué es el proyecto, cómo arrancarlo, cómo ejecutar las pruebas y cómo se publica.
 - **RF-012**: Al terminar esta spec, la sección «Comandos» de `AGENTS.md` DEBE listar los comandos para arrancar, probar y compilar el proyecto, y NO DEBE quedar la frase «Se añaden aquí cuando la spec 001 los defina».

@@ -25,3 +25,6 @@ build/
 # configuración local de este equipo (MCP fuera de alcance; /scripts/ se elimina en la spec 001)
 .mcp.json
 /scripts/
+
+# notas personales de la persona responsable
+/ESTIMACION-TIEMPOS.md

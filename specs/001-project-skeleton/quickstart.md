@@ -76,7 +76,7 @@ fallan con un mensaje que nombra la variable.
 
 ## 8. Repositorio (HU-4, RF-009, RF-010, RF-012, CE-006)
 
-- El repositorio es público, tiene `LICENSE` (MIT), `README.md` en español y `.env.example`.
+- El repositorio es público, tiene `LICENSE` (todos los derechos reservados), `README.md` en español y `.env.example`.
 - Un escaneo del repositorio y su historial no encuentra secretos.
 - La sección «Comandos» de `AGENTS.md` lista los comandos de esta guía y ya no dice «Se añaden aquí
   cuando la spec 001 los defina».
