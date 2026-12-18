@@ -24,4 +24,4 @@ build/
 
 # configuración local de este equipo (se generaliza en la spec 001)
 .mcp.json
-scripts/
+/scripts/
