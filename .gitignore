@@ -1,0 +1,27 @@
+# secretos y configuración local
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# dependencias y compilados
+node_modules/
+.next/
+build/
+.gradle/
+
+# herramientas
+.taste-skill/
+.playwright-mcp/
+
+# skills y agentes de terceros (se reinstalan; no van al repositorio)
+.claude/skills/*
+!.claude/skills/speckit-*/
+.claude/agents/impeccable-*
+
+# registros
+*.log
+
+# configuración local de este equipo (se generaliza en la spec 001)
+.mcp.json
+scripts/
