@@ -50,7 +50,7 @@ revisión de la persona responsable.
 
 - [ ] T001 [P] Crear `.env.example` en la raíz con `DB_URL`, `DB_USER`, `DB_PASSWORD`, `TEST_DB_URL` y `BACKEND_URL` (valores ficticios y un comentario en español por variable; `BACKEND_URL` marcada como «solo para el panel de Vercel») — RF: RF-010, RNF-004 — Hecho cuando: existe un archivo de ejemplo con los nombres de la configuración, sin ninguna clave real, y GitHub lo va a incluir.
 - [ ] T002 [P] Crear `backend/db/setup-local.sql`: rol `tienda_app` con la contraseña recibida por `-v app_password=…` y bases `tienda` y `tienda_test` con dueño `tienda_app`, usando `format(...)` + `\gexec` condicional (research D10) — RF: RF-013 — Hecho cuando: hay un script que crea las bases de datos de tu equipo, sin ninguna contraseña escrita, y se puede ejecutar varias veces sin dar error.
-- [ ] T003 [P] Crear `LICENSE` («Copyright (c) 2026 <nombre de la persona responsable>. Todos los derechos reservados.», en español, sin permisos de uso ni copia) y un `README.md` inicial en español: qué es el proyecto, aviso de demostración sin envíos ni cobros reales, estado «en construcción (spec 001)», el comando exacto de `psql` para ejecutar `backend/db/setup-local.sql` (válido en Windows, macOS y Linux) y el enlace a la licencia — RF: RF-009, RF-011, RF-013 — Hecho cuando: el repositorio incluye su licencia de «todos los derechos reservados» y una portada en español que explica qué es el proyecto, sin prometer cosas que aún no existen.
+- [ ] T003 [P] Crear `LICENSE` («Copyright (c) 2026 josuearizah. Todos los derechos reservados.», en español, sin permisos de uso ni copia) y un `README.md` inicial en español: qué es el proyecto, aviso de demostración sin envíos ni cobros reales, estado «en construcción (spec 001)», el comando exacto de `psql` para ejecutar `backend/db/setup-local.sql` (válido en Windows, macOS y Linux) y el enlace a la licencia — RF: RF-009, RF-011, RF-013 — Hecho cuando: el repositorio incluye su licencia de «todos los derechos reservados» y una portada en español que explica qué es el proyecto, sin prometer cosas que aún no existen.
 - [ ] T004 [Responsable] Con la guía de Claude, comprobar que `psql` está disponible (si no, instalarlo o localizarlo), ejecutar `backend/db/setup-local.sql` **dos veces seguidas** con su propia contraseña (la clave de `postgres` solo la conoce ella) y rehacer su `.env` copiando `.env.example` — RF: RF-013, RNF-004 — Hecho cuando: tu equipo tiene las bases `tienda` y `tienda_test`, el script funcionó las dos veces sin errores y tu archivo `.env` está actualizado (sin pasarme ningún valor).
 - [ ] T005 Borrar `scripts/setup-db.ps1` y la regla `/scripts/` (con su comentario) de `.gitignore`, pidiendo permiso antes de borrar — RF: RF-013 — Hecho cuando: el script viejo, que solo funcionaba en Windows, ya no existe y nada lo menciona.
 
@@ -65,7 +65,7 @@ revisión de la persona responsable.
 ### Backend
 
 - [ ] T006 Generar `backend/` con Spring Initializr: Gradle (Groovy), Java 21, Spring Boot 4.x estable, paquete `com.tiendaonline`, dependencias Web MVC, Spring Data JPA, Flyway, driver PostgreSQL; añadir `flyway-database-postgresql` en `backend/build.gradle` y anotar en `research.md` (D15) las versiones reales — RF: RF-007 — Hecho cuando: existe la carpeta del servidor y se puede construir sin errores.
-- [ ] T007 Configuración del backend, prueba primero: (1) escribir `backend/src/test/java/com/tiendaonline/TiendaOnlineApplicationTests.java`, que arranca el contexto contra `TEST_DB_URL`, y verla fallar; (2) crear `backend/src/main/resources/application.yml` (`DB_URL`, `DB_USER`, `DB_PASSWORD` sin valores por defecto; `spring.config.import=optional:file:../.env[.properties]`; `ddl-auto=validate`; `open-in-view=false`) y `backend/src/test/resources/application-test.yml` (solo `TEST_DB_URL`) — RF: RF-010, RNF-004, RNF-005 — Hecho cuando: el servidor arranca conectado a la base de pruebas y, si falta la configuración, se detiene con un mensaje que dice cuál falta.
+- [ ] T007 Configuración del backend, prueba primero: (1) escribir `backend/src/test/java/com/tiendaonline/TiendaOnlineApplicationTests.java`, que arranca el contexto contra `TEST_DB_URL`, y verla fallar; (2) crear `backend/src/main/resources/application.yml` (`DB_URL`, `DB_USER`, `DB_PASSWORD` sin valores por defecto; `spring.config.import=optional:file:../.env[.properties]`; `ddl-auto=validate`; `open-in-view=false`) y `backend/src/test/resources/application-test.yml` (la URL sale solo de `TEST_DB_URL`; usuario y contraseña son los mismos `DB_USER` y `DB_PASSWORD`, porque `tienda_app` es dueño de las dos bases) — RF: RF-010, RNF-004, RNF-005 — Hecho cuando: el servidor arranca conectado a la base de pruebas y, si falta la configuración, se detiene con un mensaje que dice cuál falta.
 - [ ] T008 Primera migración, prueba primero: (1) escribir `backend/src/test/java/com/tiendaonline/MigrationsTest.java`, que comprueba que `flyway_schema_history` contiene la versión `1`, y verla fallar; (2) crear `backend/src/main/resources/db/migration/V1__baseline.sql` con `COMMENT ON SCHEMA public IS 'TiendaOnline';` (research D8, data-model.md) — RF: RF-006 — Hecho cuando: la base de datos queda gestionada por migraciones, y arrancar el servidor dos veces seguidas no repite nada.
 
 ### Frontend
@@ -75,7 +75,7 @@ revisión de la persona responsable.
 
 ### Integración continua y protección de `main`
 
-- [ ] T011 Crear `.github/workflows/ci.yml` con los trabajos `backend` (Temurin 21, servicio PostgreSQL 18, `TEST_DB_URL` del servicio, `./gradlew build`) y `frontend` (Node.js 24, `npm ci`, lint, typecheck, test, build con `BACKEND_URL` ficticia), en pull requests y en `push` a `main` (D11) — RF: RF-007 — Hecho cuando: existe la revisión automática de GitHub, sin ninguna clave dentro.
+- [ ] T011 Crear `.github/workflows/ci.yml` con los trabajos `backend` (Temurin 21, servicio PostgreSQL 18, y `TEST_DB_URL`, `DB_USER` y `DB_PASSWORD` con los valores ficticios de esa base temporal, `./gradlew build`) y `frontend` (Node.js 24, `npm ci`, lint, typecheck, test, build con `BACKEND_URL` ficticia), en pull requests y en `push` a `main` (D11) — RF: RF-007 — Hecho cuando: existe la revisión automática de GitHub, sin ninguna clave dentro.
 - [ ] T012 Pedir permiso, hacer commit y `push` de la fase y abrir una pull request en borrador de `001-project-skeleton` hacia `main` — RF: RF-007 — Hecho cuando: en GitHub aparece la propuesta de cambio y las dos revisiones automáticas (servidor y tienda web) salen en verde.
 - [ ] T013 [Responsable] Crear la regla de protección de `main` en la web de GitHub (Settings → Rules → New branch ruleset): exigir pull request, exigir los checks `backend` y `frontend`, bloquear `push` directo y forzado, sin revisiones obligatorias. Claude da los pasos exactos — RF: RF-008 — Hecho cuando: GitHub muestra la regla activa y ya no se puede subir nada directo a `main`.
 
@@ -108,9 +108,9 @@ pulsar el botón muestra problema temporal (quickstart §2 y §4).
 
 ### Backend
 
-- [ ] T017 [P] [HU-2] Estado de la base, prueba primero: (1) escribir `backend/src/test/java/com/tiendaonline/health/HealthServiceTest.java` (con una sonda falsa que responde devuelve «UP»; con una que falla o tarda devuelve «no disponible» y registra en `WARN` la pieza `database` sin URL ni credenciales) y verla fallar; (2) implementar `backend/src/main/java/com/tiendaonline/health/DatabaseProbe.java` (`SELECT 1`, límite de 5 s) y `HealthService.java` — RF: RF-003, RF-004, RF-005, RNF-004 — Hecho cuando: el servidor sabe si la base de datos responde y, si falla, lo deja anotado en sus registros sin mostrar contraseñas.
-- [ ] T018 [HU-2] Endpoint de salud, prueba primero: (1) escribir `backend/src/test/java/com/tiendaonline/health/HealthControllerTest.java` según `contracts/health-api.md` (200 `{"status":"UP"}` y 503 `{"code":"DATABASE_UNAVAILABLE","message":…}`) y verla fallar; (2) implementar `backend/src/main/java/com/tiendaonline/health/HealthController.java` y `backend/src/main/java/com/tiendaonline/shared/api/ApiError.java` (código en inglés y mensaje en español) — RF: RF-003, RF-004 — Hecho cuando: el servidor responde «todo bien» o «problema temporal» en español cuando se le consulta su estado.
-- [ ] T019 [HU-2] Escribir y pasar `backend/src/test/java/com/tiendaonline/health/HealthIntegrationTest.java`: `GET /api/health` contra `tienda_test` responde 200 `UP` — RF: RF-003, RF-006, RNF-005 — Hecho cuando: todas las pruebas del servidor pasan, incluida una que lo consulta contra la base de datos real de pruebas.
+- [ ] T017 [HU-2] Escribir `backend/src/test/java/com/tiendaonline/health/HealthIntegrationTest.java`: `GET /api/health` contra `tienda_test` responde 200 `UP`; verla fallar porque el endpoint aún no existe — RF: RF-003, RF-006, RNF-005 — Hecho cuando: la prueba existe y falla (rojo) porque el servidor todavía no sabe responder su estado.
+- [ ] T018 [HU-2] Estado de la base, prueba primero: (1) escribir `backend/src/test/java/com/tiendaonline/health/HealthServiceTest.java` (con una sonda falsa que responde devuelve «UP»; con una que falla o tarda devuelve «no disponible» y registra en `WARN` la pieza `database` sin URL ni credenciales) y verla fallar; (2) implementar `backend/src/main/java/com/tiendaonline/health/DatabaseProbe.java` (`SELECT 1`, límite de 5 s) y `HealthService.java` — RF: RF-003, RF-004, RF-005, RNF-004 — Hecho cuando: el servidor sabe si la base de datos responde y, si falla, lo deja anotado en sus registros sin mostrar contraseñas.
+- [ ] T019 [HU-2] Endpoint de salud, prueba primero: (1) escribir `backend/src/test/java/com/tiendaonline/health/HealthControllerTest.java` según `contracts/health-api.md` (200 `{"status":"UP"}` y 503 `{"code":"DATABASE_UNAVAILABLE","message":…}`) y verla fallar; (2) implementar `backend/src/main/java/com/tiendaonline/health/HealthController.java` y `backend/src/main/java/com/tiendaonline/shared/api/ApiError.java` (código en inglés y mensaje en español) — RF: RF-003, RF-004, RF-006, RNF-005 — Hecho cuando: el servidor responde «todo bien» o «problema temporal» en español, y la prueba de integración de T017 pasa de rojo a verde junto con todas las pruebas del servidor.
 
 ### Frontend
 
@@ -152,15 +152,16 @@ pulsar el botón muestra problema temporal (quickstart §2 y §4).
 
 **Objetivo**: verificar calidad, fusionar y publicar. Las cuentas de hosting se crean aquí, al final.
 
-- [ ] T029 [P] Crear `backend/Dockerfile` en dos etapas (construcción con Gradle sobre Temurin 21 y ejecución con JRE 21, usuario sin privilegios), `backend/.dockerignore` y `frontend/vercel.json` (despliega solo `main`, sin vistas previas por pull request) — RF: RF-001 — Hecho cuando: están listos los archivos que necesitan Render y Vercel para publicar, sin secretos. No se pueden probar sin Docker en tu equipo; la verificación real es el despliegue (T036).
-- [ ] T030 Auditoría de accesibilidad de Lighthouse en la portada y capturas a 320 px, escritorio y zoom 200 % con el MCP de Playwright; probar el recorrido solo con teclado — RF: RNF-001, RNF-002, CE-001, CE-007 — Hecho cuando: la herramienta de accesibilidad no marca errores importantes y hay capturas de la portada en móvil, escritorio y con letra grande.
-- [ ] T031 [Responsable] Revisar las capturas de T030 (Principio VI) — RF: RF-002, RNF-002 — Hecho cuando: das el visto bueno al aspecto o pides cambios (que se convierten en tareas nuevas).
-- [ ] T032 Escanear el repositorio completo y su historial en busca de secretos (`git log -p` con patrones de claves, contraseñas y tokens) — RF: RNF-004, CE-006 — Hecho cuando: se comprobó que en ningún archivo ni en el historial hay contraseñas, claves o datos personales.
-- [ ] T033 Pedir permiso para el último commit y `push`, y marcar la pull request como lista con un resumen en español de lo hecho y lo verificado — RF: RF-007 — Hecho cuando: la propuesta de cambio está lista para tu revisión y las revisiones automáticas están en verde.
-- [ ] T034 [Responsable] Revisar y fusionar la pull request en `main` (Claude no fusiona) — RF: RF-008 — Hecho cuando: tú fusionas el cambio y aparece como «fusionado» en GitHub.
-- [ ] T035 [Responsable] Crear las cuentas y proyectos: Neon (PostgreSQL 18, `us-east-1`), Render (servicio web Docker, carpeta `backend`, rama `main`, despliegue tras CI, ruta de salud `/api/health`, variables `DB_URL`/`DB_USER`/`DB_PASSWORD` de Neon con `sslmode=require`) y Vercel (carpeta `frontend`, rama `main`, variable `BACKEND_URL` con la URL de Render). Claude guía paso a paso sin ver valores — RF: RF-001 — Hecho cuando: tienes cuenta en los tres servicios y están conectados al repositorio.
-- [ ] T036 Verificar la publicación automática: Vercel y Render despliegan `main`; la dirección pública muestra la portada con la franja en menos de 3 s y el indicador pasa de «Comprobando…» a «Todo funciona» (también con el backend dormido); no hubo vista previa por pull request; anotar la URL en el README (con permiso para commit y `push` en una rama corta) — RF: RF-001, RF-002, RF-003, RNF-003, CE-001, CE-002 — Hecho cuando: cualquiera puede abrir la tienda en internet, ve la franja de demostración y el indicador llega a «Todo funciona».
-- [ ] T037 Marcar como hechas en este archivo solo las tareas verificadas y resumir en español qué cambió y qué debe revisar la persona responsable (AGENTS.md) — RF: todos — Hecho cuando: tienes un resumen claro de lo que quedó hecho y de lo que, si acaso, sigue pendiente y por qué.
+- [ ] T029 [P] Crear `backend/Dockerfile` en dos etapas (construcción con Gradle sobre Temurin 21 y ejecución con JRE 21, usuario sin privilegios), `backend/.dockerignore` y `frontend/vercel.json` (despliega solo `main`, sin vistas previas por pull request) — RF: RF-001 — Hecho cuando: están listos los archivos que necesitan Render y Vercel para publicar, sin secretos. No se pueden probar sin Docker en tu equipo; la verificación real es el despliegue (T037).
+- [ ] T030 [Responsable] Aprobar el MCP de Playwright, que Claude necesita para las capturas de T031: reiniciar Claude Code en la carpeta del proyecto, ejecutar `/mcp` y aprobar «playwright» — RF: RNF-001, RNF-002 — Hecho cuando: `/mcp` muestra «playwright» conectado.
+- [ ] T031 Auditoría de accesibilidad de Lighthouse en la portada y capturas a 320 px, escritorio y zoom 200 % con el MCP de Playwright; probar el recorrido solo con teclado — RF: RNF-001, RNF-002, CE-001, CE-007 — Hecho cuando: la herramienta de accesibilidad no marca errores importantes y hay capturas de la portada en móvil, escritorio y con letra grande.
+- [ ] T032 [Responsable] Revisar las capturas de T031 (Principio VI) — RF: RF-002, RNF-002 — Hecho cuando: das el visto bueno al aspecto o pides cambios (que se convierten en tareas nuevas).
+- [ ] T033 Escanear el repositorio completo y su historial en busca de secretos (`git log -p` con patrones de claves, contraseñas y tokens) — RF: RNF-004, CE-006 — Hecho cuando: se comprobó que en ningún archivo ni en el historial hay contraseñas, claves o datos personales.
+- [ ] T034 Pedir permiso para el último commit y `push`, y marcar la pull request como lista con un resumen en español de lo hecho y lo verificado — RF: RF-007 — Hecho cuando: la propuesta de cambio está lista para tu revisión y las revisiones automáticas están en verde.
+- [ ] T035 [Responsable] Revisar y fusionar la pull request en `main` (Claude no fusiona) — RF: RF-008 — Hecho cuando: tú fusionas el cambio y aparece como «fusionado» en GitHub.
+- [ ] T036 [Responsable] Crear las cuentas y proyectos: Neon (PostgreSQL 18, `us-east-1`), Render (servicio web Docker, carpeta `backend`, rama `main`, despliegue tras CI, ruta de salud `/api/health`, variables `DB_URL`/`DB_USER`/`DB_PASSWORD` de Neon con `sslmode=require`) y Vercel (carpeta `frontend`, rama `main`, variable `BACKEND_URL` con la URL de Render). Claude guía paso a paso sin ver valores — RF: RF-001 — Hecho cuando: tienes cuenta en los tres servicios y están conectados al repositorio.
+- [ ] T037 Verificar la publicación automática: Vercel y Render despliegan `main`; la dirección pública muestra la portada con la franja en menos de 3 s y el indicador pasa de «Comprobando…» a «Todo funciona» (también con el backend dormido); no hubo vista previa por pull request; anotar la URL en el README (con permiso para commit y `push` en una rama corta) — RF: RF-001, RF-002, RF-003, RNF-003, CE-001, CE-002 — Hecho cuando: cualquiera puede abrir la tienda en internet, ve la franja de demostración y el indicador llega a «Todo funciona».
+- [ ] T038 Marcar como hechas en este archivo solo las tareas verificadas y resumir en español qué cambió y qué debe revisar la persona responsable (AGENTS.md) — RF: todos — Hecho cuando: tienes un resumen claro de lo que quedó hecho y de lo que, si acaso, sigue pendiente y por qué.
 
 ---
 
@@ -172,15 +173,15 @@ pulsar el botón muestra problema temporal (quickstart §2 y §4).
   T021 usa la duración máxima confirmada en T016.
 - HU-3 necesita la protección de `main` (T013) y código con pruebas (fases 3 y 4).
 - HU-4 necesita que todo lo anterior exista para documentarlo y verificarlo.
-- Fase 7: las cuentas de hosting (T035) se crean **después** de fusionar (T034); el despliegue se
-  verifica en T036.
+- Fase 7: las cuentas de hosting (T036) se crean **después** de fusionar (T035); el despliegue se
+  verifica en T037.
 - Dentro de cada historia: prueba en rojo → implementación → verificación.
 
 ## Ejecución en paralelo (ejemplos)
 
 - Fase 1: T001, T002 y T003 a la vez.
 - Fase 2: T009 (frontend) en paralelo con T006–T008 (backend).
-- HU-2: T017 (backend) y T020 (frontend) a la vez.
+- HU-2: T017–T019 (backend) en paralelo con T020–T022 (frontend).
 
 ## Estrategia de entrega
 
@@ -192,21 +193,21 @@ pulsar el botón muestra problema temporal (quickstart §2 y §4).
 
 | Requisito | Tareas |
 |---|---|
-| RF-001 | T029, T035, T036 |
-| RF-002 | T014, T015, T031, T036 |
-| RF-003 | T016–T023, T036 |
-| RF-004 | T017, T018, T020–T023 |
-| RF-005 | T017, T021, T023 |
-| RF-006 | T008, T019 |
-| RF-007 | T006, T009, T011, T012, T024, T033 |
-| RF-008 | T013, T024, T025, T034 |
+| RF-001 | T029, T036, T037 |
+| RF-002 | T014, T015, T032, T037 |
+| RF-003 | T016–T023, T037 |
+| RF-004 | T018, T019, T020–T023 |
+| RF-005 | T018, T021, T023 |
+| RF-006 | T008, T017, T019 |
+| RF-007 | T006, T009, T011, T012, T024, T034 |
+| RF-008 | T013, T024, T025, T035 |
 | RF-009 | T003 |
 | RF-010 | T001, T007 |
 | RF-011 | T003, T026, T028 |
 | RF-012 | T027 |
 | RF-013 | T002, T003, T004, T005, T026 |
-| RNF-001 | T014, T022, T030 |
-| RNF-002 | T014, T022, T030, T031 |
-| RNF-003 | T016, T023, T036 |
-| RNF-004 | T001, T004, T007, T010, T017, T021, T032 |
-| RNF-005 | T007, T009, T019 y todas las tareas con «prueba primero» |
+| RNF-001 | T014, T022, T030, T031 |
+| RNF-002 | T014, T022, T030, T031, T032 |
+| RNF-003 | T016, T023, T037 |
+| RNF-004 | T001, T004, T007, T010, T018, T021, T033 |
+| RNF-005 | T007, T009, T017, T019 y todas las tareas con «prueba primero» |

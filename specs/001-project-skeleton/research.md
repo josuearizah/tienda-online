@@ -87,7 +87,9 @@ responsable el 2026-12-18; el resto se aprueban junto con este plan.
     en Render las variables se configuran en su panel.
   - Sin valores por defecto para la base: si falta `DB_URL`, el backend no arranca y el error nombra
     la variable, sin mostrar valores.
-  - Las pruebas usan solo `TEST_DB_URL`; si falta, fallan con un mensaje claro y nunca usan otra base.
+  - Las pruebas toman la URL solo de `TEST_DB_URL`; si falta, fallan con un mensaje claro y nunca
+    usan otra base. Usuario y contraseña son los mismos `DB_USER` y `DB_PASSWORD` (en local,
+    `tienda_app` es dueño de las dos bases; en la CI, valores ficticios de su base temporal).
   - El frontend lee `BACKEND_URL` del entorno (en Vercel, de su panel). En desarrollo local no hace
     falta configurarla: usa `http://localhost:8080`. En producción es obligatoria: si falta, la
     construcción (`next build`) se detiene con un error que nombra la variable, sin mostrar valores.
