@@ -94,6 +94,10 @@ responsable el 2026-12-18; el resto se aprueban junto con este plan.
     falta configurarla: usa `http://localhost:8080`. En producción es obligatoria: si falta, la
     construcción (`next build`) se detiene con un error que nombra la variable, sin mostrar valores.
     En `.env.example` figura solo como referencia para el panel de Vercel.
+  - La comprobación vive en `next.config.ts` y solo actúa con `next build`: `next typegen`, que
+    también carga la configuración en fase de producción, no debe exigirla. La comprobación de
+    tipos es `next typegen && tsc --noEmit`, porque los tipos de rutas de Next.js (por ejemplo
+    `LayoutProps`) solo existen después de generarse (detectado en la primera ejecución de la CI).
 - **Cambio para la persona responsable**: su `.env` local actual usa otros nombres (`DB_PORT`…);
   debe rehacerlo copiando `.env.example` (Claude no lee `.env`). Queda como tarea.
 

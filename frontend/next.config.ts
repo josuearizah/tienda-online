@@ -17,8 +17,11 @@ const nextConfig: NextConfig = {
 };
 
 export default function config(phase: string): NextConfig {
-  // A production build without BACKEND_URL stops here, naming the variable.
-  if (phase === PHASE_PRODUCTION_BUILD) {
+  // A real production build (`next build`) without BACKEND_URL stops here, naming the variable.
+  // `next typegen` also loads this file in the production build phase, but only generates types,
+  // so it must not require the backend address.
+  const isProductionBuild = phase === PHASE_PRODUCTION_BUILD && process.argv.includes("build");
+  if (isProductionBuild) {
     getBackendUrl();
   }
   return nextConfig;
