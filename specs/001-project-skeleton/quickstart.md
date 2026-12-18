@@ -20,8 +20,12 @@ no da error.
 
 ## 2. Arranque local (HU-4, RF-011, CE-005)
 
+Desde la raíz del repositorio, en dos terminales:
+
 ```bash
+# Terminal 1
 cd backend && ./gradlew bootRun          # en Windows: gradlew.bat bootRun
+# Terminal 2
 cd frontend && npm install && npm run dev
 ```
 
@@ -46,6 +50,7 @@ fallan con un mensaje que nombra la variable.
 | Detener PostgreSQL y pulsar «volver a comprobar» | Mensaje de problema temporal, sin recargar | Backend: `WARN` con pieza `database` |
 | Detener el backend y pulsar «volver a comprobar» | Mismo mensaje de problema temporal | Frontend: `WARN` con pieza `backend` |
 | Arrancar el backend sin `DB_URL` | — | El backend no arranca y nombra la variable |
+| Construir el frontend en modo producción sin `BACKEND_URL` | — | La construcción se detiene y nombra la variable |
 | Abrir `/no-existe` | Página «no encontrada» en español con la franja | — |
 
 ## 5. Accesibilidad y móvil (RF-002, RNF-001, RNF-002, CE-001, CE-007)
@@ -71,7 +76,7 @@ fallan con un mensaje que nombra la variable.
 
 ## 8. Repositorio (HU-4, RF-009, RF-010, RF-012, CE-006)
 
-- El repositorio es público, tiene `LICENSE` (MIT), `README.md` en español y `.env.example`.
+- El repositorio es público, tiene `LICENSE` (todos los derechos reservados), `README.md` en español y `.env.example`.
 - Un escaneo del repositorio y su historial no encuentra secretos.
 - La sección «Comandos» de `AGENTS.md` lista los comandos de esta guía y ya no dice «Se añaden aquí
   cuando la spec 001 los defina».

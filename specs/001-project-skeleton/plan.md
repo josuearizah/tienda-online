@@ -56,7 +56,7 @@ base en 5 s; sin secretos en el repositorio; WCAG 2.2 AA.
 | VIII. Simplicidad del stack | Cumple con justificación | Fuera del stack: Vercel, Render, Neon, Vitest + Testing Library (aprobados), GitHub Actions y sus acciones oficiales, y un `Dockerfile`. Justificados en la tabla de complejidad. |
 | IX. Persistencia con migraciones | Cumple | Flyway desde `V1`; pruebas contra `tienda_test` o la base del servicio de la CI. |
 | Flujo: aviso de demostración | Cumple | Franja en el layout raíz (RF-002). |
-| Flujo: una rama por spec | Pendiente de permiso | Rama `001-project-skeleton`; se crea al aprobar este plan, pidiendo permiso. |
+| Flujo: una rama por spec | Cumple | Rama `001-project-skeleton`, creada y subida a GitHub con permiso. |
 | Flujo: integración por pull request | Cumple | Regla de protección de `main` (RF-008). |
 
 ## Estructura del proyecto
@@ -84,7 +84,7 @@ Cada elemento indica los requisitos que cubre.
 ```text
 .
 ├── README.md                          # RF-011 (qué es, arranque, pruebas, publicación)
-├── LICENSE                            # RF-009 (MIT)
+├── LICENSE                            # RF-009 (todos los derechos reservados)
 ├── .env.example                       # RF-010, RNF-004 (solo nombres y valores ficticios)
 ├── .gitignore                         # RNF-004 (se quita `scripts/`, RF-013)
 ├── AGENTS.md                          # RF-012 (sección «Comandos»)
@@ -110,7 +110,8 @@ Cada elemento indica los requisitos que cubre.
 │           └── health/HealthIntegrationTest.java     # RF-003, RF-006, RNF-005 (tienda_test)
 └── frontend/
     ├── package.json                   # scripts dev, build, lint, typecheck, test
-    ├── next.config.ts, tsconfig.json, eslint.config.mjs, postcss.config.mjs
+    ├── next.config.ts                 # Caso límite: sin BACKEND_URL, la construcción de producción se detiene
+    ├── tsconfig.json, eslint.config.mjs, postcss.config.mjs
     ├── vitest.config.mts              # RF-007
     ├── vercel.json                    # RF-001 (solo `main`, sin vistas previas)
     └── src/
@@ -125,7 +126,7 @@ Cada elemento indica los requisitos que cubre.
         │   └── system-status.tsx      # RF-003, RF-004, RNF-001 (3 estados + botón)
         ├── lib/
         │   ├── backend-health.ts      # RF-003, RF-004 (llamada con tiempo máximo)
-        │   └── env.ts                 # Caso límite de variable ausente
+        │   └── env.ts                 # Lectura de BACKEND_URL (localhost:8080 solo en desarrollo)
         └── (pruebas junto a cada archivo: *.test.ts / *.test.tsx)  # RF-007, RNF-005
 ```
 
@@ -161,13 +162,15 @@ como fija la constitución. En el backend, un paquete por módulo de dominio (`h
 Son pasos que Claude no puede ni debe hacer. Quedarán como tareas explícitas en `tasks.md` para que
 ninguna quede suelta:
 
-1. Dar permiso para crear la rama `001-project-skeleton` y el primer commit.
-2. Rehacer su `.env` local a partir de `.env.example` (Claude no lee `.env`).
-3. Dar permiso para crear el repositorio público en GitHub y hacer `push`.
-4. Crear las cuentas de Vercel, Render y Neon, conectar el repositorio y poner los secretos en sus
+Ya hechas: rama `001-project-skeleton`, primer commit y repositorio público
+(https://github.com/josuearizah/tienda-online) con `main` y la rama subidas.
+
+1. Rehacer su `.env` local a partir de `.env.example` (Claude no lee `.env`).
+2. Crear las cuentas de Vercel, Render y Neon, conectar el repositorio y poner los secretos en sus
    paneles (nunca en el chat).
-5. Aprobar la regla de protección de `main`.
-6. Revisar las capturas de la portada (Principio VI).
+3. Aprobar la regla de protección de `main`.
+4. Dar permiso para cada commit, `push` y la pull request de la spec, y fusionarla él mismo.
+5. Revisar las capturas de la portada (Principio VI).
 
 ## Seguimiento de complejidad
 

@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-18
 
-**Estado**: Borrador
+**Estado**: Aprobada
 
 **Entrada**: Descripción de la persona responsable: "001 esqueleto del proyecto: frontend y backend conectados entre sí y a la base de datos, pruebas, integración continua en un repositorio público de GitHub y primer despliegue público. Incluye aviso visible de tienda de demostración. No incluye catálogo, cuentas, carrito ni pagos."
 
@@ -16,6 +16,10 @@
 - P: ¿Qué muestra el indicador mientras espera la respuesta (por ejemplo, si el servidor está despertando)? → R: Un estado «comprobando…» y luego el resultado; tres estados visibles: comprobando, funciona y problema temporal.
 - P: ¿Cómo se exige la aprobación de las pull requests si se trabaja en solitario? → R: GitHub bloquea la integración solo por la CI en rojo y prohíbe subir directamente a `main`; la aprobación es la persona responsable revisando y fusionando ella misma.
 - P: ¿Cómo se publica la tienda tras integrar un cambio? → R: Automáticamente en cada integración a `main`; no hay vistas previas por pull request.
+- P: ¿Qué texto lleva la franja de demostración? → R: «Tienda de demostración: no se hacen envíos ni cobros reales.»
+- P: ¿Qué dirección pública usa la tienda? → R: El subdominio gratis de Vercel; un dominio propio requeriría su propia spec.
+- P: ¿Qué licencia lleva el repositorio público, si la tienda podría venderse a negocios? → R: Todos los derechos reservados (sustituye a MIT, decidida antes); el código es visible, pero no usable ni vendible por terceros.
+- P: ¿Quién registra el fallo si el servidor no responde? → R: La tienda; el servidor registra los fallos de la base de datos.
 
 ## Historias de usuario y pruebas *(obligatorio)*
 
@@ -78,7 +82,7 @@ Como persona que evalúa el portafolio, quiero leer el README y arrancar el proy
 
 1. **Dado** que clono el repositorio, **cuando** sigo el README, **entonces** arranco el proyecto y veo la portada funcionando.
 2. **Dado** que el repositorio es público, **cuando** reviso su contenido e historial, **entonces** no encuentro secretos, solo el archivo de ejemplo.
-3. **Dado** que abro el repositorio, **cuando** busco la licencia, **entonces** encuentro la licencia MIT.
+3. **Dado** que abro el repositorio, **cuando** busco la licencia, **entonces** encuentro una licencia que indica que todos los derechos están reservados: el código se puede ver, pero no usar ni vender sin permiso.
 
 ---
 
@@ -97,14 +101,14 @@ Como persona que evalúa el portafolio, quiero leer el README y arrancar el proy
 ### Requisitos funcionales
 
 - **RF-001**: La tienda DEBE estar disponible en una dirección pública de internet y DEBE publicarse automáticamente con cada integración a `main`, de modo que la versión pública coincida siempre con `main`.
-- **RF-002**: Todas las páginas DEBEN mostrar una franja fija, que no se puede cerrar, indicando en español que es una tienda de demostración y que no se hacen envíos ni cobros reales.
+- **RF-002**: Todas las páginas DEBEN mostrar una franja fija, que no se puede cerrar, con el texto «Tienda de demostración: no se hacen envíos ni cobros reales.»
 - **RF-003**: La portada DEBE mostrar un indicador del estado del sistema, obtenido al consultar el servidor y, a través de él, la base de datos. La consulta se hace al cargar la portada y cada vez que la persona pulsa un botón accesible «volver a comprobar»; no hay consultas automáticas periódicas. Mientras espera la respuesta, el indicador DEBE mostrar «comprobando…».
 - **RF-004**: Si el servidor o la base de datos no responden, la portada DEBE cargar igual con el aviso y mostrar un mensaje de problema temporal en español, sin indicar qué pieza falló.
-- **RF-005**: El servidor DEBE registrar qué pieza falló y cuándo.
+- **RF-005**: El sistema DEBE registrar qué pieza falló y cuándo: el servidor registra los fallos de la base de datos y la tienda registra cuando el servidor no responde.
 - **RF-006**: El esquema de la base de datos DEBE gestionarse con migraciones versionadas; las ya aplicadas NO DEBEN editarse.
 - **RF-007**: Toda pull request DEBE ejecutar automáticamente las pruebas del servidor y de la tienda, y comprobar que ambos compilan.
 - **RF-008**: Una pull request con la integración continua en rojo NO DEBE poder integrarse en `main`, y NO DEBE poder subirse código directamente a `main`. No se exige una revisión aprobada en GitHub: la aprobación es la persona responsable revisando y fusionando la pull request.
-- **RF-009**: El repositorio DEBE ser público en GitHub y declarar la licencia MIT.
+- **RF-009**: El repositorio DEBE ser público en GitHub y declarar una licencia de «todos los derechos reservados»: el código es visible como parte del portafolio, pero nadie tiene permiso para usarlo, copiarlo ni venderlo sin autorización de la persona responsable.
 - **RF-010**: El repositorio DEBE incluir un archivo de ejemplo de variables de entorno, solo con nombres y valores ficticios.
 - **RF-011**: El README DEBE explicar en español qué es el proyecto, cómo arrancarlo, cómo ejecutar las pruebas y cómo se publica.
 - **RF-012**: Al terminar esta spec, la sección «Comandos» de `AGENTS.md` DEBE listar los comandos para arrancar, probar y compilar el proyecto, y NO DEBE quedar la frase «Se añaden aquí cuando la spec 001 los defina».
@@ -146,5 +150,5 @@ Esta funcionalidad no introduce entidades de negocio.
 
 - La persona responsable mantiene el repositorio y aprueba las pull requests.
 - La portada es un marcador simple que se sustituirá cuando llegue el catálogo.
-- El texto exacto del aviso, el proveedor de hosting, el dominio y el tiempo máximo de espera se deciden en el plan.
+- La tienda se publica en el subdominio gratis de Vercel. El hosting y los tiempos máximos de espera están decididos en el plan.
 - No hay entornos adicionales ni vistas previas por pull request: solo el entorno público.
