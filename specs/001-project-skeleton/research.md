@@ -44,7 +44,7 @@ responsable el 2026-12-18; el resto se aprueban junto con este plan.
 ## D5. Comprobación de salud en el backend: endpoint propio — RF-002, RF-003, RF-004
 
 - **Decisión**: endpoint propio `GET /api/health` con `HealthController` → `HealthService` →
-  `DatabaseProbe` (consulta `SELECT 1` con límite de 5 s). Responde con código estable en inglés y
+  `DatabaseProbe` (interfaz; `JdbcDatabaseProbe` consulta `SELECT 1` con límite de 5 s). Responde con código estable en inglés y
   mensaje en español (AGENTS.md). Contrato en [contracts/health-api.md](./contracts/health-api.md).
 - **Motivo**: cumple la separación controller → service de la constitución (II) sin añadir
   dependencias.

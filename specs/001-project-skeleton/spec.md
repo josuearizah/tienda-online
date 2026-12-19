@@ -13,11 +13,12 @@
 ### Sesión 2026-12-18
 
 - P: ¿Cuándo se actualiza el indicador de estado? → R: Al cargar la portada y cuando la persona pulsa un botón «volver a comprobar»; no hay consultas automáticas periódicas.
-- P: ¿Qué muestra el indicador mientras espera la respuesta (por ejemplo, si el servidor está despertando)? → R: Un estado «comprobando…» y luego el resultado; tres estados visibles: comprobando, funciona y problema temporal.
+- P: ¿Qué muestra el indicador mientras espera la respuesta (por ejemplo, si el servidor está arrancando)? → R: Un estado «comprobando…» y luego el resultado; tres estados visibles: comprobando, funciona y problema temporal.
 - P: ¿Cómo se exige la aprobación de las pull requests si se trabaja en solitario? → R: GitHub bloquea la integración solo por la CI en rojo y prohíbe subir directamente a `main`; la aprobación es la persona responsable revisando y fusionando ella misma.
 - P: ¿Qué texto lleva la franja de demostración? → R: «Tienda de demostración: no se hacen envíos ni cobros reales.»
 - P: ¿Qué licencia lleva el repositorio público, si la tienda podría venderse a negocios? → R: Todos los derechos reservados (sustituye a MIT, decidida antes); el código es visible, pero no usable ni vendible por terceros.
 - P: ¿Puede quien evalúa el portafolio descargar y arrancar el proyecto, si todos los derechos están reservados? → R: Sí. La licencia incluye una excepción para descargarlo y ejecutarlo en su propio equipo solo para evaluarlo, sin uso comercial ni redistribución (decidido el 2026-12-19).
+- P: ¿Cuenta como dato personal (RNF-004) el nombre de la persona responsable como autora de los commits? → R: No. Es el nombre público de su perfil de GitHub y se acepta que aparezca como autoría (decidido el 2026-12-19).
 - P: ¿Quién registra el fallo si el servidor no responde? → R: La tienda; el servidor registra los fallos de la base de datos.
 
 ## Historias de usuario y pruebas *(obligatorio)*

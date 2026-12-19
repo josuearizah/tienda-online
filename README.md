@@ -7,8 +7,8 @@ portafolio.
 
 ## Estado
 
-En construcción: **spec 001, esqueleto del proyecto**. Ya funcionan juntos la tienda web, el
-servidor y la base de datos: la portada muestra el aviso de demostración y un indicador que
+En construcción. Ya está lista la **spec 001, esqueleto del proyecto**: la tienda web, el servidor y
+la base de datos funcionan juntos. La portada muestra el aviso de demostración y un indicador que
 comprueba si todo responde. Todavía no hay catálogo, cuentas, carrito ni pagos.
 
 El proyecto se desarrolla con especificaciones (Spec Kit): cada funcionalidad tiene su spec, plan y

@@ -68,7 +68,7 @@ describe('SystemStatus', () => {
     expect(fetchMock.mock.calls[0][1]).toMatchObject({ cache: 'no-store' })
   })
 
-  test('the «volver a comprobar» button asks again and is disabled while checking', async () => {
+  test('the «volver a comprobar» button asks again and is marked as disabled while checking', async () => {
     const user = userEvent.setup()
     let resolveSecond: (response: Response) => void = () => {}
     const fetchMock = vi
@@ -80,17 +80,51 @@ describe('SystemStatus', () => {
     render(<SystemStatus />)
     const button = screen.getByRole('button', { name: 'Volver a comprobar' })
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Hay un problema temporal'))
-    expect(button).toBeEnabled()
+    expect(button).toHaveAttribute('aria-disabled', 'false')
 
     await user.click(button)
 
     expect(screen.getByRole('status')).toHaveTextContent('Comprobando…')
-    expect(button).toBeDisabled()
+    expect(button).toHaveAttribute('aria-disabled', 'true')
     expect(fetchMock).toHaveBeenCalledTimes(2)
 
     await act(async () => resolveSecond(UP()))
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Todo funciona'))
-    expect(button).toBeEnabled()
+    expect(button).toHaveAttribute('aria-disabled', 'false')
+  })
+
+  test('keeps keyboard focus on the button while checking and ignores extra presses', async () => {
+    const user = userEvent.setup()
+    let resolveSecond: (response: Response) => void = () => {}
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockImplementationOnce(async () => UP())
+      .mockImplementationOnce(() => new Promise<Response>((resolve) => (resolveSecond = resolve)))
+      .mockImplementationOnce(async () => UP())
+    vi.stubGlobal('fetch', fetchMock)
+
+    render(<SystemStatus />)
+    const button = screen.getByRole('button', { name: 'Volver a comprobar' })
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Todo funciona'))
+
+    await user.tab()
+    expect(button).toHaveFocus()
+    await user.keyboard('{Enter}')
+
+    expect(screen.getByRole('status')).toHaveTextContent('Comprobando…')
+    // A natively disabled button loses focus in real browsers, so it must stay focusable.
+    expect(button).not.toHaveAttribute('disabled')
+    expect(button).toHaveFocus()
+
+    await user.keyboard('{Enter}')
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+
+    await act(async () => resolveSecond(UP()))
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Todo funciona'))
+    expect(button).toHaveFocus()
+
+    await user.keyboard(' ')
+    expect(fetchMock).toHaveBeenCalledTimes(3)
   })
 
   test('does not check again by itself over time', async () => {

@@ -36,7 +36,7 @@ revisión de la persona responsable.
 | **Migración** | Un archivo que cambia la base de datos de forma ordenada y repetible. |
 | **CI (integración continua)** | Revisión automática que ejecuta las pruebas en GitHub cada vez que propones un cambio. |
 | **Pull request** | Propuesta de cambio en GitHub; se revisa y, si todo va bien, se fusiona a `main`. |
-| **`main`** | La rama principal del repositorio; lo que se publica sale de ahí. |
+| **`main`** | La rama principal del repositorio: la versión revisada y aprobada. |
 | **Prueba en rojo / en verde** | Una prueba que falla (rojo) o pasa (verde). Primero se ve fallar y luego se escribe el código. |
 
 ---
@@ -67,8 +67,8 @@ revisión de la persona responsable.
 
 ### Frontend
 
-- [X] T009 [P] Generar `frontend/` con create-next-app (TypeScript, App Router, `src/`, Tailwind CSS, ESLint, `npm`), añadir el script `typecheck` (`tsc --noEmit`), instalar Vitest + Testing Library (D1) con `frontend/vitest.config.mts`, `frontend/vitest.setup.ts` y el script `test`, y anotar en `research.md` (D13) las versiones reales — RF: RF-006, RNF-005 — Hecho cuando: existe la tienda web, se construye sin errores y se puede ejecutar una prueba de ejemplo.
-- [X] T010 Variable `BACKEND_URL`, prueba primero: (1) escribir `frontend/src/lib/env.test.ts` para `getBackendUrl()` (en desarrollo devuelve `http://localhost:8080` si falta la variable; en producción, sin ella, lanza un error que nombra la variable) y verla fallar; (2) implementar `frontend/src/lib/env.ts` y llamarlo desde `frontend/next.config.ts` al construir en producción — RF: RNF-004 (caso límite de variable ausente) — Hecho cuando: en tu equipo la tienda sabe dónde está el servidor sin configurar nada, y publicar sin esa dirección se detiene con un mensaje claro.
+- [X] T009 [P] Generar `frontend/` con create-next-app (TypeScript, App Router, `src/`, Tailwind CSS, ESLint, `npm`), añadir el script `typecheck` (`next typegen && tsc --noEmit`), instalar Vitest + Testing Library (D1) con `frontend/vitest.config.mts`, `frontend/vitest.setup.ts` y el script `test`, y anotar en `research.md` (D13) las versiones reales — RF: RF-006, RNF-005 — Hecho cuando: existe la tienda web, se construye sin errores y se puede ejecutar una prueba de ejemplo.
+- [X] T010 Variable `BACKEND_URL`, prueba primero: (1) escribir `frontend/src/lib/env.test.ts` para `getBackendUrl()` (en desarrollo devuelve `http://localhost:8080` si falta la variable; en producción, sin ella, lanza un error que nombra la variable) y verla fallar; (2) implementar `frontend/src/lib/env.ts` y llamarlo desde `frontend/next.config.ts` al construir en producción — RF: RNF-004 (caso límite de variable ausente) — Hecho cuando: en tu equipo la tienda sabe dónde está el servidor sin configurar nada, y construirla para producción sin esa dirección se detiene con un mensaje claro.
 
 ### Integración continua y protección de `main`
 
@@ -101,11 +101,10 @@ no se puede cerrar (quickstart §5).
 **Prueba independiente**: con todo en marcha el indicador dice «Todo funciona»; al detener la base y
 pulsar el botón muestra problema temporal (quickstart §2 y §4).
 
-
 ### Backend
 
 - [X] T016 [HU-2] Escribir `backend/src/test/java/com/tiendaonline/health/HealthIntegrationTest.java`: `GET /api/health` contra `tienda_test` responde 200 `UP`; verla fallar porque el endpoint aún no existe — RF: RF-002, RF-005, RNF-005 — Hecho cuando: la prueba existe y falla (rojo) porque el servidor todavía no sabe responder su estado.
-- [X] T017 [HU-2] Estado de la base, prueba primero: (1) escribir `backend/src/test/java/com/tiendaonline/health/HealthServiceTest.java` (con una sonda falsa que responde devuelve «UP»; con una que falla o tarda devuelve «no disponible» y registra en `WARN` la pieza `database` sin URL ni credenciales) y verla fallar; (2) implementar `backend/src/main/java/com/tiendaonline/health/DatabaseProbe.java` (`SELECT 1`, límite de 5 s) y `HealthService.java` — RF: RF-002, RF-003, RF-004, RNF-004 — Hecho cuando: el servidor sabe si la base de datos responde y, si falla, lo deja anotado en sus registros sin mostrar contraseñas.
+- [X] T017 [HU-2] Estado de la base, prueba primero: (1) escribir `backend/src/test/java/com/tiendaonline/health/HealthServiceTest.java` (con una sonda falsa que responde devuelve «UP»; con una que falla o tarda devuelve «no disponible» y registra en `WARN` la pieza `database` sin URL ni credenciales) y verla fallar; (2) implementar `backend/src/main/java/com/tiendaonline/health/DatabaseProbe.java`, `JdbcDatabaseProbe.java` (`SELECT 1`, límite de 5 s), `HealthStatus.java` y `HealthService.java` — RF: RF-002, RF-003, RF-004, RNF-004 — Hecho cuando: el servidor sabe si la base de datos responde y, si falla, lo deja anotado en sus registros sin mostrar contraseñas.
 - [X] T018 [HU-2] Endpoint de salud, prueba primero: (1) escribir `backend/src/test/java/com/tiendaonline/health/HealthControllerTest.java` según `contracts/health-api.md` (200 `{"status":"UP"}` y 503 `{"code":"DATABASE_UNAVAILABLE","message":…}`) y verla fallar; (2) implementar `backend/src/main/java/com/tiendaonline/health/HealthController.java` y `backend/src/main/java/com/tiendaonline/shared/api/ApiError.java` (código en inglés y mensaje en español) — RF: RF-002, RF-003, RF-005, RNF-005 — Hecho cuando: el servidor responde «todo bien» o «problema temporal» en español, y la prueba de integración de T016 pasa de rojo a verde junto con todas las pruebas del servidor.
 
 ### Frontend
@@ -134,7 +133,7 @@ pulsar el botón muestra problema temporal (quickstart §2 y §4).
 
 **Objetivo**: documentación completa y verificada desde cero.
 
-**Prueba independiente**: clon limpio siguiendo solo el README (quickstart §2 y §8).
+**Prueba independiente**: clon limpio siguiendo solo el README (quickstart §2 y §7).
 
 - [X] T025 [HU-4] Completar `README.md`: requisitos previos, creación de bases con `backend/db/setup-local.sql`, `.env`, arranque, pruebas y enlace a la licencia — RF: RF-010, RF-012 — Hecho cuando: el README explica qué es el proyecto, cómo arrancarlo y cómo probarlo.
 - [X] T026 [HU-4] Reemplazar la sección «Comandos» de `AGENTS.md` con los comandos para arrancar, probar y compilar backend y frontend, quitando «Se añaden aquí cuando la spec 001 los defina» — RF: RF-011 — Hecho cuando: `AGENTS.md` lista los comandos reales y ya no dice que se añadirán después.
@@ -149,12 +148,12 @@ pulsar el botón muestra problema temporal (quickstart §2 y §4).
 **Objetivo**: verificar calidad en local y fusionar.
 
 - [X] T028 [Responsable] Aprobar el MCP de Playwright, que Claude necesita para las capturas de T029: reiniciar Claude Code en la carpeta del proyecto, ejecutar `/mcp` y aprobar «playwright» — RF: RNF-001, RNF-002 — Hecho cuando: `/mcp` muestra «playwright» conectado.
-- [ ] T029 Auditoría de accesibilidad de Lighthouse en la portada y capturas a 320 px, escritorio y zoom 200 % con el MCP de Playwright; probar el recorrido solo con teclado — RF: RNF-001, RNF-002, CE-001, CE-007 — Hecho cuando: la herramienta de accesibilidad no marca errores importantes y hay capturas de la portada en móvil, escritorio y con letra grande.
-- [ ] T030 [Responsable] Revisar las capturas de T029 (Principio VI) — RF: RF-001, RNF-002 — Hecho cuando: das el visto bueno al aspecto o pides cambios (que se convierten en tareas nuevas).
-- [ ] T031 Escanear el repositorio completo y su historial en busca de secretos (`git log -p` con patrones de claves, contraseñas y tokens) — RF: RNF-004, CE-006 — Hecho cuando: se comprobó que en ningún archivo ni en el historial hay contraseñas, claves o datos personales.
-- [ ] T032 Pedir permiso para el último commit y `push`, y marcar la pull request como lista con un resumen en español de lo hecho y lo verificado — RF: RF-006 — Hecho cuando: la propuesta de cambio está lista para tu revisión y las revisiones automáticas están en verde.
-- [ ] T033 [Responsable] Revisar y fusionar la pull request en `main` (Claude no fusiona) — RF: RF-007 — Hecho cuando: tú fusionas el cambio y aparece como «fusionado» en GitHub.
-- [ ] T034 Marcar como hechas en este archivo solo las tareas verificadas y resumir en español qué cambió y qué debe revisar la persona responsable (AGENTS.md) — RF: todos — Hecho cuando: tienes un resumen claro de lo que quedó hecho y de lo que, si acaso, sigue pendiente y por qué.
+- [X] T029 Auditoría de accesibilidad de Lighthouse en la portada y en la página «no encontrada», y capturas a 320 px, escritorio y zoom 200 % con el MCP de Playwright; probar el recorrido solo con teclado — RF: RNF-001, RNF-002, CE-001, CE-007 — Hecho cuando: la herramienta de accesibilidad no marca errores importantes y hay capturas de la portada en móvil, escritorio y con letra grande.
+- [X] T030 [Responsable] Revisar las capturas de T029 (Principio VI) — RF: RF-001, RNF-002 — Hecho cuando: das el visto bueno al aspecto o pides cambios (que se convierten en tareas nuevas).
+- [X] T031 Escanear el repositorio completo y su historial en busca de secretos (`git log -p` con patrones de claves, contraseñas y tokens) — RF: RNF-004, CE-006 — Hecho cuando: se comprobó que en ningún archivo ni en el historial hay contraseñas, claves o datos personales.
+- [X] T032 Pedir permiso para el último commit y `push`, y marcar la pull request como lista con un resumen en español de lo hecho y lo verificado — RF: RF-006 — Hecho cuando: la propuesta de cambio está lista para tu revisión y las revisiones automáticas están en verde.
+- [X] T033 [Responsable] Revisar y fusionar la pull request en `main` (Claude no fusiona) — RF: RF-007 — Hecho cuando: tú fusionas el cambio y aparece como «fusionado» en GitHub.
+- [X] T034 Marcar como hechas en este archivo solo las tareas verificadas y resumir en español, en la descripción de la pull request, qué cambió y qué debe revisar la persona responsable (AGENTS.md) — RF: todos — Hecho cuando: tienes un resumen claro de lo que quedó hecho y de lo que, si acaso, sigue pendiente y por qué.
 
 ---
 
@@ -165,7 +164,8 @@ pulsar el botón muestra problema temporal (quickstart §2 y §4).
 - HU-1 y HU-2 son independientes entre sí y pueden avanzar en paralelo tras la fase 2.
 - HU-3 necesita la protección de `main` (T013) y código con pruebas (fases 3 y 4).
 - HU-4 necesita que todo lo anterior exista para documentarlo y verificarlo.
-- Fase 7: la fusión (T033) cierra la spec.
+- Fase 7: la fusión (T033) cierra la spec. El resumen (T034) se escribe antes de fusionar, y las
+  casillas de T032 a T034 van en el último commit: solo llegan a `main` con esa fusión.
 - Dentro de cada historia: prueba en rojo → implementación → verificación.
 
 ## Ejecución en paralelo (ejemplos)

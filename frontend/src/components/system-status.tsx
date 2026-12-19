@@ -52,6 +52,9 @@ export function SystemStatus() {
   }, [])
 
   function checkAgain() {
+    if (state === 'checking') {
+      return
+    }
     setState('checking')
     requestHealth().then(setState)
   }
@@ -65,8 +68,9 @@ export function SystemStatus() {
       <button
         type="button"
         onClick={checkAgain}
-        disabled={state === 'checking'}
-        className="rounded border border-current px-4 py-2 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+        // aria-disabled instead of disabled: browsers drop keyboard focus from disabled buttons.
+        aria-disabled={state === 'checking'}
+        className="rounded border border-current px-4 py-2 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 aria-disabled:cursor-not-allowed aria-disabled:opacity-60"
       >
         Volver a comprobar
       </button>

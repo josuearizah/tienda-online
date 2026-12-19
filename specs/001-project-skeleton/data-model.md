@@ -29,5 +29,5 @@ Concepto de la spec («Entidades clave»). Se calcula en cada consulta y no se p
 | `problema temporal` | El backend no responde, tarda más de 70 s o la base no responde. | RF-003 |
 
 Transiciones: al cargar la portada o al pulsar «volver a comprobar» → `comprobando` → `funciona` o
-`problema temporal`. Mientras está en `comprobando`, el botón se desactiva para no lanzar consultas
-duplicadas.
+`problema temporal`. Mientras está en `comprobando`, el botón se marca como desactivado e ignora las
+pulsaciones, para no lanzar consultas duplicadas, pero conserva el foco del teclado.

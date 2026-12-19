@@ -48,7 +48,7 @@ base en 5 s; sin secretos en el repositorio; WCAG 2.2 AA.
 | II. Reglas en el backend | Cumple | El estado del sistema lo decide el backend (`HealthService`); el frontend solo lo muestra. |
 | III. Inventario por variante | No aplica | No hay inventario. |
 | IV. Pago por evento firmado | No aplica | No hay pagos. |
-| V. Datos sensibles | Cumple | Secretos solo en variables de entorno y paneles; `.env` ignorado por Git; registros sin URL, usuario ni contraseña; sin rutas de administración. |
+| V. Datos sensibles | Cumple | Secretos solo en variables de entorno; `.env` ignorado por Git; registros sin URL, usuario ni contraseña; sin rutas de administración. |
 | VI. Spec y pruebas antes del código | Cumple | Cada tarea de lógica empieza por su prueba en rojo; lo visual, con capturas y revisión de la persona responsable. |
 | VII. Móvil primero y accesible | Cumple | Estilos desde 320 px, franja `sticky`, `role="status"`, botón nativo y auditoría de Lighthouse. |
 | VIII. Simplicidad del stack | Cumple con justificación | Fuera del stack: Vitest + Testing Library (aprobados) y GitHub Actions con sus acciones oficiales. Justificados en la tabla de complejidad. |
@@ -104,16 +104,21 @@ Cada elemento indica los requisitos que cubre.
 │       │   └── shared/config/RequiredVariablesCheck.java # Caso límite: sin una variable obligatoria, el arranque se detiene nombrándola (añadido en T007)
 │       ├── main/resources/
 │       │   ├── application.yml              # RF-009, RNF-004 (variables de entorno)
+│       │   ├── META-INF/spring.factories    # Registra RequiredVariablesCheck
 │       │   └── db/migration/V1__baseline.sql # RF-005
+│       ├── test/resources/application-test.yml # RNF-005 (TEST_DB_URL)
 │       └── test/java/com/tiendaonline/
+│           ├── TiendaOnlineApplicationTests.java     # RF-009, RNF-005 (arranca contra tienda_test)
+│           ├── MigrationsTest.java                   # RF-005
+│           ├── shared/config/RequiredVariablesCheckTest.java # Caso límite de variable ausente
 │           ├── health/HealthServiceTest.java         # RF-003, RF-004
 │           ├── health/HealthControllerTest.java      # RF-002, RF-003 (contrato)
 │           └── health/HealthIntegrationTest.java     # RF-002, RF-005, RNF-005 (tienda_test)
 └── frontend/
     ├── package.json                   # scripts dev, build, lint, typecheck, test
     ├── next.config.ts                 # Caso límite: sin BACKEND_URL, la construcción de producción se detiene
-    ├── tsconfig.json, eslint.config.mjs, postcss.config.mjs
-    ├── vitest.config.mts              # RF-006
+    ├── tsconfig.json, eslint.config.mjs
+    ├── vitest.config.mts, vitest.setup.ts # RF-006
     └── src/
         ├── app/
         │   ├── layout.tsx             # RF-001, RNF-001 (franja en todas las páginas, lang="es")
@@ -158,16 +163,15 @@ como fija la constitución. En el backend, un paquete por módulo de dominio (`h
 
 ## Acciones de la persona responsable
 
-Son pasos que Claude no puede ni debe hacer. Quedarán como tareas explícitas en `tasks.md` para que
-ninguna quede suelta:
+Son pasos que Claude no puede ni debe hacer. Cada uno es una tarea `[Responsable]` de `tasks.md`:
 
-Ya hechas: rama `001-project-skeleton`, primer commit y repositorio público
-(https://github.com/josuearizah/tienda-online) con `main` y la rama subidas.
+1. Crear las bases locales y rehacer su `.env` a partir de `.env.example` (T004).
+2. Crear la regla de protección de `main` (T013).
+3. Aprobar el MCP de Playwright (T028).
+4. Revisar las capturas de la portada (T030, Principio VI).
+5. Revisar y fusionar la pull request (T033).
 
-1. Rehacer su `.env` local a partir de `.env.example` (Claude no lee `.env`).
-2. Aprobar la regla de protección de `main`.
-3. Dar permiso para cada commit, `push` y la pull request de la spec, y fusionarla él mismo.
-4. Revisar las capturas de la portada (Principio VI).
+Además, da permiso antes de cada commit, `push` y pull request.
 
 ## Seguimiento de complejidad
 
