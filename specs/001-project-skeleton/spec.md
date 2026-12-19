@@ -6,7 +6,7 @@
 
 **Estado**: Aprobada
 
-**Entrada**: Descripción de la persona responsable: "001 esqueleto del proyecto: frontend y backend conectados entre sí y a la base de datos, pruebas, integración continua en un repositorio público de GitHub y primer despliegue público. Incluye aviso visible de tienda de demostración. No incluye catálogo, cuentas, carrito ni pagos." **Cambio del 2026-12-18**: el despliegue público se movió a una spec posterior; esta spec funciona y se comprueba solo en local (ver «Aclaraciones» y «Fuera de alcance»).
+**Entrada**: Descripción de la persona responsable: "001 esqueleto del proyecto: frontend y backend conectados entre sí y a la base de datos, pruebas, integración continua en un repositorio público de GitHub. Incluye aviso visible de tienda de demostración. No incluye catálogo, cuentas, carrito ni pagos."
 
 ## Aclaraciones
 
@@ -15,10 +15,7 @@
 - P: ¿Cuándo se actualiza el indicador de estado? → R: Al cargar la portada y cuando la persona pulsa un botón «volver a comprobar»; no hay consultas automáticas periódicas.
 - P: ¿Qué muestra el indicador mientras espera la respuesta (por ejemplo, si el servidor está despertando)? → R: Un estado «comprobando…» y luego el resultado; tres estados visibles: comprobando, funciona y problema temporal.
 - P: ¿Cómo se exige la aprobación de las pull requests si se trabaja en solitario? → R: GitHub bloquea la integración solo por la CI en rojo y prohíbe subir directamente a `main`; la aprobación es la persona responsable revisando y fusionando ella misma.
-- P: ¿Cómo se publica la tienda tras integrar un cambio? → R: *(Movida a la spec de despliegue.)* Se había decidido publicar automáticamente en cada integración a `main`, sin vistas previas por pull request; esa decisión la reutilizará la spec de despliegue.
 - P: ¿Qué texto lleva la franja de demostración? → R: «Tienda de demostración: no se hacen envíos ni cobros reales.»
-- P: ¿Qué dirección pública usa la tienda? → R: *(Movida a la spec de despliegue.)* Se había decidido el subdominio gratis de Vercel; un dominio propio requeriría su propia spec.
-- P: ¿Se publica la tienda en internet dentro de la spec 001? → R: No. La spec 001 se hace y se comprueba solo en local; el despliegue público se hará al final del proyecto, en una spec propia (decidido el 2026-12-18).
 - P: ¿Qué licencia lleva el repositorio público, si la tienda podría venderse a negocios? → R: Todos los derechos reservados (sustituye a MIT, decidida antes); el código es visible, pero no usable ni vendible por terceros.
 - P: ¿Quién registra el fallo si el servidor no responde? → R: La tienda; el servidor registra los fallos de la base de datos.
 
@@ -101,19 +98,18 @@ Como persona que evalúa el portafolio, quiero leer el README y arrancar el proy
 
 ### Requisitos funcionales
 
-- **RF-001**: *(Movido a la spec de despliegue.)* La tienda DEBERÁ estar disponible en una dirección pública de internet y publicarse automáticamente con cada integración a `main`. No se exige en esta spec; el número se conserva para no renumerar los demás requisitos.
-- **RF-002**: Todas las páginas DEBEN mostrar una franja fija, que no se puede cerrar, con el texto «Tienda de demostración: no se hacen envíos ni cobros reales.»
-- **RF-003**: La portada DEBE mostrar un indicador del estado del sistema, obtenido al consultar el servidor y, a través de él, la base de datos. La consulta se hace al cargar la portada y cada vez que la persona pulsa un botón accesible «volver a comprobar»; no hay consultas automáticas periódicas. Mientras espera la respuesta, el indicador DEBE mostrar «comprobando…».
-- **RF-004**: Si el servidor o la base de datos no responden, la portada DEBE cargar igual con el aviso y mostrar un mensaje de problema temporal en español, sin indicar qué pieza falló.
-- **RF-005**: El sistema DEBE registrar qué pieza falló y cuándo: el servidor registra los fallos de la base de datos y la tienda registra cuando el servidor no responde.
-- **RF-006**: El esquema de la base de datos DEBE gestionarse con migraciones versionadas; las ya aplicadas NO DEBEN editarse.
-- **RF-007**: Toda pull request DEBE ejecutar automáticamente las pruebas del servidor y de la tienda, y comprobar que ambos compilan.
-- **RF-008**: Una pull request con la integración continua en rojo NO DEBE poder integrarse en `main`, y NO DEBE poder subirse código directamente a `main`. No se exige una revisión aprobada en GitHub: la aprobación es la persona responsable revisando y fusionando la pull request.
-- **RF-009**: El repositorio DEBE ser público en GitHub y declarar una licencia de «todos los derechos reservados»: el código es visible como parte del portafolio, pero nadie tiene permiso para usarlo, copiarlo ni venderlo sin autorización de la persona responsable.
-- **RF-010**: El repositorio DEBE incluir un archivo de ejemplo de variables de entorno, solo con nombres y valores ficticios.
-- **RF-011**: El README DEBE explicar en español qué es el proyecto, cómo arrancarlo y cómo ejecutar las pruebas.
-- **RF-012**: Al terminar esta spec, la sección «Comandos» de `AGENTS.md` DEBE listar los comandos para arrancar, probar y compilar el proyecto, y NO DEBE quedar la frase «Se añaden aquí cuando la spec 001 los defina».
-- **RF-013**: El repositorio DEBE incluir una forma documentada y repetible de crear la base de datos local y la de pruebas que funcione en cualquier sistema operativo, sin contraseñas escritas en el repositorio. Sustituye al script local actual, que solo funciona en Windows y está fuera del repositorio.
+- **RF-001**: Todas las páginas DEBEN mostrar una franja fija, que no se puede cerrar, con el texto «Tienda de demostración: no se hacen envíos ni cobros reales.»
+- **RF-002**: La portada DEBE mostrar un indicador del estado del sistema, obtenido al consultar el servidor y, a través de él, la base de datos. La consulta se hace al cargar la portada y cada vez que la persona pulsa un botón accesible «volver a comprobar»; no hay consultas automáticas periódicas. Mientras espera la respuesta, el indicador DEBE mostrar «comprobando…».
+- **RF-003**: Si el servidor o la base de datos no responden, la portada DEBE cargar igual con el aviso y mostrar un mensaje de problema temporal en español, sin indicar qué pieza falló.
+- **RF-004**: El sistema DEBE registrar qué pieza falló y cuándo: el servidor registra los fallos de la base de datos y la tienda registra cuando el servidor no responde.
+- **RF-005**: El esquema de la base de datos DEBE gestionarse con migraciones versionadas; las ya aplicadas NO DEBEN editarse.
+- **RF-006**: Toda pull request DEBE ejecutar automáticamente las pruebas del servidor y de la tienda, y comprobar que ambos compilan.
+- **RF-007**: Una pull request con la integración continua en rojo NO DEBE poder integrarse en `main`, y NO DEBE poder subirse código directamente a `main`. No se exige una revisión aprobada en GitHub: la aprobación es la persona responsable revisando y fusionando la pull request.
+- **RF-008**: El repositorio DEBE ser público en GitHub y declarar una licencia de «todos los derechos reservados»: el código es visible como parte del portafolio, pero nadie tiene permiso para usarlo, copiarlo ni venderlo sin autorización de la persona responsable.
+- **RF-009**: El repositorio DEBE incluir un archivo de ejemplo de variables de entorno, solo con nombres y valores ficticios.
+- **RF-010**: El README DEBE explicar en español qué es el proyecto, cómo arrancarlo y cómo ejecutar las pruebas.
+- **RF-011**: Al terminar esta spec, la sección «Comandos» de `AGENTS.md` DEBE listar los comandos para arrancar, probar y compilar el proyecto, y NO DEBE quedar la frase «Se añaden aquí cuando la spec 001 los defina».
+- **RF-012**: El repositorio DEBE incluir una forma documentada y repetible de crear la base de datos local y la de pruebas que funcione en cualquier sistema operativo, sin contraseñas escritas en el repositorio. Sustituye al script local actual, que solo funciona en Windows y está fuera del repositorio.
 
 ### Requisitos no funcionales
 
@@ -145,12 +141,10 @@ Esta funcionalidad no introduce entidades de negocio.
 
 - Catálogo, cuentas, carrito, pedidos y pagos.
 - Pagos reales: requieren su propia spec y una enmienda de la constitución.
-- **Despliegue público** (cuentas de hosting, publicación automática, dirección pública y dominio): se hará al final del proyecto, en una spec propia. Esta spec se hace y se comprueba solo en local.
 - La configuración de herramientas de IA para desarrollo (servidores MCP): no forma parte de la tienda, no se sube al repositorio ni se documenta en esta spec.
 
 ## Supuestos
 
 - La persona responsable mantiene el repositorio y aprueba las pull requests.
 - La portada es un marcador simple que se sustituirá cuando llegue el catálogo.
-- La tienda se ejecuta solo en el equipo de la persona responsable; la publicación llegará con la spec de despliegue.
-- Los tiempos máximos de espera están decididos en el plan; el hosting previsto (Vercel, Render y Neon) también, pero no se usa en esta spec.
+- Los tiempos máximos de espera están decididos en el plan.

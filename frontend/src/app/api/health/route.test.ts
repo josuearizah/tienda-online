@@ -21,7 +21,7 @@ afterEach(() => {
 })
 
 describe('GET /api/health (store)', () => {
-  test('allows up to 75 seconds so a waking backend can answer', () => {
+  test('allows up to 75 seconds so a slow backend can answer', () => {
     expect(maxDuration).toBe(75)
   })
 

@@ -33,7 +33,7 @@ async function requestHealth(): Promise<State> {
 }
 
 /**
- * System status indicator (spec 001, RF-003/RF-004). It checks when the page loads and each time
+ * System status indicator (spec 001, RF-002/RF-003). It checks when the page loads and each time
  * the «volver a comprobar» button is pressed; it never checks on a timer.
  */
 export function SystemStatus() {

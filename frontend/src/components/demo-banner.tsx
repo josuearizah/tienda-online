@@ -1,5 +1,5 @@
 /**
- * Permanent demo-store notice shown on every page (spec 001, RF-002). It is sticky (not fixed) so
+ * Permanent demo-store notice shown on every page (spec 001, RF-001). It is sticky (not fixed) so
  * that at 200 % zoom it never covers the page content, and it has no close button on purpose.
  */
 export function DemoBanner() {

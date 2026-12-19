@@ -6,8 +6,7 @@ import { fetchBackendHealth } from '@/lib/backend-health'
  * the server side, so the backend address is never exposed and a down backend is still logged.
  */
 
-// Seconds the platform lets this handler run: covers the 70 s wait for a waking backend
-// (research.md, D5; the Vercel Hobby limit is 300 s).
+// Seconds this handler may run: covers the 70 s wait for a slow backend (research.md, D4).
 export const maxDuration = 75
 
 const NO_STORE = { 'Cache-Control': 'no-store' }

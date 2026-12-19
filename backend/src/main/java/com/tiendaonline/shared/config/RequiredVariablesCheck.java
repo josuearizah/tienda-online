@@ -34,8 +34,8 @@ public class RequiredVariablesCheck implements EnvironmentPostProcessor, Ordered
 
 		if (!missing.isEmpty()) {
 			throw new IllegalStateException("Faltan variables de entorno obligatorias: " + String.join(", ", missing)
-					+ ". En tu equipo, copia .env.example como .env y completa los valores;"
-					+ " en el hosting, configúralas en su panel.");
+					+ ". Copia .env.example como .env y completa los valores,"
+					+ " o define las variables en el entorno.");
 		}
 	}
 

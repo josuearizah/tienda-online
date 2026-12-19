@@ -5,7 +5,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
 /**
- * Real database probe: runs {@code SELECT 1} with a 5-second query limit (research.md, D5/D6).
+ * Real database probe: runs {@code SELECT 1} with a 5-second query limit (research.md, D4/D5).
  * Waiting for a connection is limited separately by the pool settings in application.yml.
  */
 @Component

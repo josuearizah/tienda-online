@@ -1,5 +1,5 @@
 # Configuration comes only from environment variables. Locally they are read from the `.env`
-# file at the repository root (never committed); on the hosting platform they are set in its panel.
+# file at the repository root (never committed), or from real environment variables.
 # There are no defaults for the database: if a variable is missing, startup fails naming it.
 spring:
   application:

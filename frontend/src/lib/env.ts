@@ -22,6 +22,6 @@ export function getBackendUrl(env: Env = process.env): string {
 
   throw new Error(
     'Falta la variable de entorno obligatoria BACKEND_URL (dirección del servidor). ' +
-      'Configúrala en el panel del hosting antes de publicar.',
+      'Defínela en el entorno antes de construir para producción.',
   )
 }

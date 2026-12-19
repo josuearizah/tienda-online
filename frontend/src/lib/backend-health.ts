@@ -1,8 +1,8 @@
 import { getBackendUrl } from './env'
 
 /**
- * Maximum wait for the backend: long enough for a free-tier backend that is waking up (about one
- * minute), short enough to stay under the 75 s handler limit (research.md, D5).
+ * Maximum wait for the backend: long enough for a backend that is slow to start (about one
+ * minute), short enough to stay under the 75 s handler limit (research.md, D4).
  */
 export const BACKEND_TIMEOUT_MS = 70_000
 
