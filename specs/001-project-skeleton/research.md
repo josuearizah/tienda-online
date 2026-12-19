@@ -3,7 +3,11 @@
 Cada decisión indica los requisitos que cubre. Las marcadas con **(aprobada)** las eligió la persona
 responsable el 2026-12-18; el resto se aprueban junto con este plan.
 
-## D1. Hosting: Vercel + Render + Neon **(aprobada)** — RF-001, RNF-003
+## D1. Hosting: Vercel + Render + Neon **(aprobada; se usará en la spec de despliegue)** — RF-001, RNF-003
+
+> **Cambio del 2026-12-18:** el despliegue público ya no forma parte de la spec 001. Esta decisión
+> y la D12 se conservan tal cual para que la spec de despliegue las reutilice (hay que volver a
+> comprobar entonces que los planes gratuitos siguen vigentes). En esta spec nada se publica.
 
 - **Decisión**: frontend en Vercel (plan Hobby gratis), backend en Render (servicio web gratis con
   runtime Docker) y PostgreSQL 18 en Neon (plan Free, 1 GB). Región cercana entre sí: Render en
@@ -134,7 +138,7 @@ responsable el 2026-12-18; el resto se aprueban junto con este plan.
 - **Protección de `main`** (regla de GitHub): exigir pull request, exigir que `backend` y `frontend`
   estén en verde y bloquear subidas directas y forzadas. Sin revisiones obligatorias (aclaración 3).
 
-## D12. Despliegue automático — RF-001
+## D12. Despliegue automático — RF-001 *(movido a la spec de despliegue; ver nota en D1)*
 
 - **Dirección pública (aprobada)**: el subdominio gratis de Vercel (por ejemplo,
   `tienda-online.vercel.app`, o el más parecido disponible).

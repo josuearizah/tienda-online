@@ -11,9 +11,10 @@ Monorepo con `backend/` (Spring Boot 4 + Java 21 + Gradle) y `frontend/` (Next.j
 entre sí y a PostgreSQL 18 mediante una comprobación de salud. La portada muestra la franja fija de
 demostración en todas las páginas y un indicador de estado con tres valores (comprobando, funciona,
 problema temporal). La base se gestiona con Flyway desde la primera migración. GitHub Actions ejecuta
-las pruebas en cada pull request y protege `main`. Vercel (frontend), Render (backend) y Neon (base)
-publican automáticamente cada integración a `main`. Detalle de cada decisión en
-[research.md](./research.md).
+las pruebas en cada pull request y protege `main`. Todo se ejecuta y se comprueba en local: **el
+despliegue público se movió a una spec posterior** (2026-12-18). Las decisiones de hosting (Vercel,
+Render y Neon) quedan registradas en [research.md](./research.md) para esa spec. Detalle de cada
+decisión en [research.md](./research.md).
 
 ## Contexto técnico
 
@@ -23,19 +24,21 @@ publican automáticamente cada integración a `main`. Detalle de cada decisión 
 `flyway-database-postgresql`, driver JDBC de PostgreSQL); Next.js 16 (App Router), React 19 y
 Tailwind CSS 4.
 
-**Almacenamiento**: PostgreSQL 18: local (`tienda`, `tienda_test`), servicio de la CI y Neon en
-producción.
+**Almacenamiento**: PostgreSQL 18: local (`tienda`, `tienda_test`) y servicio temporal de la CI. La
+base de producción (Neon) llegará con la spec de despliegue.
 
 **Pruebas**: JUnit 6 (Spring Boot 4) contra `tienda_test`; Vitest + Testing Library en el frontend;
 Lighthouse y capturas con el MCP de Playwright para lo visual.
 
-**Plataforma de destino**: navegadores móviles y de escritorio; Vercel, Render (Docker) y Neon.
+**Plataforma de destino**: navegadores móviles y de escritorio, ejecutándose en local. El hosting
+(Vercel, Render y Neon) se usará en la spec de despliegue.
 
 **Tipo de proyecto**: aplicación web (frontend + backend), monolito modular.
 
 **Objetivos de rendimiento**: portada visible en menos de 3 s con conexión móvil (RNF-003).
 
-**Restricciones**: espera máxima de 70 s al backend (arranque en frío de Render); comprobación de la
+**Restricciones**: espera máxima de 70 s al backend (pensada para el arranque en frío del hosting
+gratuito, que llegará con el despliegue); comprobación de la
 base en 5 s; sin secretos en el repositorio; WCAG 2.2 AA.
 
 **Escala/alcance**: 1 portada, 1 página «no encontrada», 1 endpoint de salud en cada lado.
@@ -53,7 +56,7 @@ base en 5 s; sin secretos en el repositorio; WCAG 2.2 AA.
 | V. Datos sensibles | Cumple | Secretos solo en variables de entorno y paneles; `.env` ignorado por Git; registros sin URL, usuario ni contraseña; sin rutas de administración. |
 | VI. Spec y pruebas antes del código | Cumple | Cada tarea de lógica empieza por su prueba en rojo; lo visual, con capturas y revisión de la persona responsable. |
 | VII. Móvil primero y accesible | Cumple | Estilos desde 320 px, franja `sticky`, `role="status"`, botón nativo y auditoría de Lighthouse. |
-| VIII. Simplicidad del stack | Cumple con justificación | Fuera del stack: Vercel, Render, Neon, Vitest + Testing Library (aprobados), GitHub Actions y sus acciones oficiales, y un `Dockerfile`. Justificados en la tabla de complejidad. |
+| VIII. Simplicidad del stack | Cumple con justificación | Fuera del stack: Vitest + Testing Library (aprobados) y GitHub Actions con sus acciones oficiales. Vercel, Render, Neon y el `Dockerfile` se usarán en la spec de despliegue. Justificados en la tabla de complejidad. |
 | IX. Persistencia con migraciones | Cumple | Flyway desde `V1`; pruebas contra `tienda_test` o la base del servicio de la CI. |
 | Flujo: aviso de demostración | Cumple | Franja en el layout raíz (RF-002). |
 | Flujo: una rama por spec | Cumple | Rama `001-project-skeleton`, creada y subida a GitHub con permiso. |
@@ -83,7 +86,7 @@ Cada elemento indica los requisitos que cubre.
 
 ```text
 .
-├── README.md                          # RF-011 (qué es, arranque, pruebas, publicación)
+├── README.md                          # RF-011 (qué es, arranque, pruebas)
 ├── LICENSE                            # RF-009 (todos los derechos reservados)
 ├── .env.example                       # RF-010, RNF-004 (solo nombres y valores ficticios)
 ├── .gitignore                         # RNF-004 (se quita `scripts/`, RF-013)
@@ -91,7 +94,6 @@ Cada elemento indica los requisitos que cubre.
 ├── .github/workflows/ci.yml           # RF-007, RF-008 (trabajos backend y frontend)
 ├── backend/
 │   ├── build.gradle, settings.gradle, gradlew, gradlew.bat, gradle/wrapper/
-│   ├── Dockerfile                     # RF-001 (publicación en Render)
 │   ├── db/setup-local.sql             # RF-013 (bases local y de pruebas, cualquier SO)
 │   └── src/
 │       ├── main/java/com/tiendaonline/
@@ -117,7 +119,6 @@ Cada elemento indica los requisitos que cubre.
     ├── next.config.ts                 # Caso límite: sin BACKEND_URL, la construcción de producción se detiene
     ├── tsconfig.json, eslint.config.mjs, postcss.config.mjs
     ├── vitest.config.mts              # RF-007
-    ├── vercel.json                    # RF-001 (solo `main`, sin vistas previas)
     └── src/
         ├── app/
         │   ├── layout.tsx             # RF-002, RNF-001 (franja en todas las páginas, lang="es")
@@ -142,7 +143,7 @@ como fija la constitución. En el backend, un paquete por módulo de dominio (`h
 
 | Requisito | Dónde se cubre | Cómo se verifica |
 |---|---|---|
-| RF-001 | `vercel.json`, `Dockerfile`, Render y Neon (D1, D12) | [quickstart §7](./quickstart.md) |
+| RF-001 | Movido a la spec de despliegue | — |
 | RF-002 | `layout.tsx`, `demo-banner.tsx` (D14) | Prueba Vitest del aviso; capturas; quickstart §5 |
 | RF-003 | `HealthController`/`Service`/`DatabaseProbe`, `route.ts`, `system-status.tsx` (D4–D6) | Pruebas de backend y frontend; quickstart §2 |
 | RF-004 | `HealthService`, `route.ts`, `system-status.tsx` (D4, D5) | Pruebas con base y backend caídos; quickstart §4 |
@@ -170,11 +171,9 @@ Ya hechas: rama `001-project-skeleton`, primer commit y repositorio público
 (https://github.com/josuearizah/tienda-online) con `main` y la rama subidas.
 
 1. Rehacer su `.env` local a partir de `.env.example` (Claude no lee `.env`).
-2. Crear las cuentas de Vercel, Render y Neon, conectar el repositorio y poner los secretos en sus
-   paneles (nunca en el chat).
-3. Aprobar la regla de protección de `main`.
-4. Dar permiso para cada commit, `push` y la pull request de la spec, y fusionarla él mismo.
-5. Revisar las capturas de la portada (Principio VI).
+2. Aprobar la regla de protección de `main`.
+3. Dar permiso para cada commit, `push` y la pull request de la spec, y fusionarla él mismo.
+4. Revisar las capturas de la portada (Principio VI).
 
 ## Seguimiento de complejidad
 
@@ -183,7 +182,5 @@ No hay violaciones de la constitución. Las piezas fuera del stack aprobado, con
 
 | Pieza | Por qué hace falta | Alternativa más simple descartada porque |
 |---|---|---|
-| Vercel, Render, Neon (aprobados) | RF-001 exige publicación pública y automática | Un solo proveedor: base gratis caduca o peor soporte de Next.js |
 | Vitest + Testing Library (aprobados) | RF-007 exige pruebas del frontend en la CI | Solo Playwright: pruebas de navegador lentas, descartadas para la CI |
 | GitHub Actions y acciones oficiales | RF-007 y RF-008 exigen CI en GitHub | Sin CI no se puede bloquear la integración en rojo |
-| `Dockerfile` del backend | Render no tiene runtime Java nativo | Otro hosting con Java nativo no tiene plan gratis permanente |

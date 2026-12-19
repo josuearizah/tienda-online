@@ -6,7 +6,7 @@
 
 **Estado**: Aprobada
 
-**Entrada**: Descripción de la persona responsable: "001 esqueleto del proyecto: frontend y backend conectados entre sí y a la base de datos, pruebas, integración continua en un repositorio público de GitHub y primer despliegue público. Incluye aviso visible de tienda de demostración. No incluye catálogo, cuentas, carrito ni pagos."
+**Entrada**: Descripción de la persona responsable: "001 esqueleto del proyecto: frontend y backend conectados entre sí y a la base de datos, pruebas, integración continua en un repositorio público de GitHub y primer despliegue público. Incluye aviso visible de tienda de demostración. No incluye catálogo, cuentas, carrito ni pagos." **Cambio del 2026-12-18**: el despliegue público se movió a una spec posterior; esta spec funciona y se comprueba solo en local (ver «Aclaraciones» y «Fuera de alcance»).
 
 ## Aclaraciones
 
@@ -15,9 +15,10 @@
 - P: ¿Cuándo se actualiza el indicador de estado? → R: Al cargar la portada y cuando la persona pulsa un botón «volver a comprobar»; no hay consultas automáticas periódicas.
 - P: ¿Qué muestra el indicador mientras espera la respuesta (por ejemplo, si el servidor está despertando)? → R: Un estado «comprobando…» y luego el resultado; tres estados visibles: comprobando, funciona y problema temporal.
 - P: ¿Cómo se exige la aprobación de las pull requests si se trabaja en solitario? → R: GitHub bloquea la integración solo por la CI en rojo y prohíbe subir directamente a `main`; la aprobación es la persona responsable revisando y fusionando ella misma.
-- P: ¿Cómo se publica la tienda tras integrar un cambio? → R: Automáticamente en cada integración a `main`; no hay vistas previas por pull request.
+- P: ¿Cómo se publica la tienda tras integrar un cambio? → R: *(Movida a la spec de despliegue.)* Se había decidido publicar automáticamente en cada integración a `main`, sin vistas previas por pull request; esa decisión la reutilizará la spec de despliegue.
 - P: ¿Qué texto lleva la franja de demostración? → R: «Tienda de demostración: no se hacen envíos ni cobros reales.»
-- P: ¿Qué dirección pública usa la tienda? → R: El subdominio gratis de Vercel; un dominio propio requeriría su propia spec.
+- P: ¿Qué dirección pública usa la tienda? → R: *(Movida a la spec de despliegue.)* Se había decidido el subdominio gratis de Vercel; un dominio propio requeriría su propia spec.
+- P: ¿Se publica la tienda en internet dentro de la spec 001? → R: No. La spec 001 se hace y se comprueba solo en local; el despliegue público se hará al final del proyecto, en una spec propia (decidido el 2026-12-18).
 - P: ¿Qué licencia lleva el repositorio público, si la tienda podría venderse a negocios? → R: Todos los derechos reservados (sustituye a MIT, decidida antes); el código es visible, pero no usable ni vendible por terceros.
 - P: ¿Quién registra el fallo si el servidor no responde? → R: La tienda; el servidor registra los fallos de la base de datos.
 
@@ -25,15 +26,15 @@
 
 ### HU-1 - Ver la tienda con su aviso de demostración (Prioridad: P1)
 
-Como visitante, quiero abrir la tienda publicada y ver siempre que es una demostración, para no confundirla con una tienda real.
+Como visitante, quiero abrir la tienda y ver siempre que es una demostración, para no confundirla con una tienda real.
 
 **Por qué esta prioridad**: Es lo primero que ve cualquier visitante y lo exige la constitución mientras los pagos sean de prueba.
 
-**Prueba independiente**: Abrir la dirección pública en móvil y en computador y comprobar que la portada carga con la franja de aviso visible y sin poder cerrarse.
+**Prueba independiente**: Abrir la tienda en local, en tamaño de móvil y de escritorio, y comprobar que la portada carga con la franja de aviso visible y sin poder cerrarse.
 
 **Escenarios de aceptación**:
 
-1. **Dado** que la tienda está publicada, **cuando** abro la portada desde un móvil, **entonces** veo la portada y la franja de demostración sin desplazarme.
+1. **Dado** que la tienda está en marcha, **cuando** abro la portada en tamaño de móvil, **entonces** veo la portada y la franja de demostración sin desplazarme.
 2. **Dado** que estoy en cualquier página de la tienda, **cuando** me desplazo o cambio de página, **entonces** la franja sigue visible.
 3. **Dado** que la franja está visible, **cuando** intento cerrarla, **entonces** no hay forma de hacerlo.
 
@@ -89,7 +90,7 @@ Como persona que evalúa el portafolio, quiero leer el README y arrancar el proy
 ### Casos límite
 
 - La base de datos se detiene con la portada abierta: al pulsar «volver a comprobar», el indicador pasa a problema temporal sin recargar toda la página.
-- El servidor tarda en responder (por ejemplo, porque está despertando): la portada no se bloquea y el indicador muestra «comprobando…»; si se supera el tiempo máximo, muestra el mensaje de problema temporal.
+- El servidor tarda en responder (por ejemplo, porque está arrancando): la portada no se bloquea y el indicador muestra «comprobando…»; si se supera el tiempo máximo, muestra el mensaje de problema temporal.
 - Falta una variable de entorno al arrancar: el sistema se detiene indicando cuál falta, sin mostrar valores secretos.
 - Las migraciones se aplican sobre una base ya migrada: no se repite ni se rompe nada.
 - Las pruebas se ejecutan sin la base de pruebas disponible: fallan con un mensaje claro y nunca usan otra base.
@@ -100,7 +101,7 @@ Como persona que evalúa el portafolio, quiero leer el README y arrancar el proy
 
 ### Requisitos funcionales
 
-- **RF-001**: La tienda DEBE estar disponible en una dirección pública de internet y DEBE publicarse automáticamente con cada integración a `main`, de modo que la versión pública coincida siempre con `main`.
+- **RF-001**: *(Movido a la spec de despliegue.)* La tienda DEBERÁ estar disponible en una dirección pública de internet y publicarse automáticamente con cada integración a `main`. No se exige en esta spec; el número se conserva para no renumerar los demás requisitos.
 - **RF-002**: Todas las páginas DEBEN mostrar una franja fija, que no se puede cerrar, con el texto «Tienda de demostración: no se hacen envíos ni cobros reales.»
 - **RF-003**: La portada DEBE mostrar un indicador del estado del sistema, obtenido al consultar el servidor y, a través de él, la base de datos. La consulta se hace al cargar la portada y cada vez que la persona pulsa un botón accesible «volver a comprobar»; no hay consultas automáticas periódicas. Mientras espera la respuesta, el indicador DEBE mostrar «comprobando…».
 - **RF-004**: Si el servidor o la base de datos no responden, la portada DEBE cargar igual con el aviso y mostrar un mensaje de problema temporal en español, sin indicar qué pieza falló.
@@ -110,7 +111,7 @@ Como persona que evalúa el portafolio, quiero leer el README y arrancar el proy
 - **RF-008**: Una pull request con la integración continua en rojo NO DEBE poder integrarse en `main`, y NO DEBE poder subirse código directamente a `main`. No se exige una revisión aprobada en GitHub: la aprobación es la persona responsable revisando y fusionando la pull request.
 - **RF-009**: El repositorio DEBE ser público en GitHub y declarar una licencia de «todos los derechos reservados»: el código es visible como parte del portafolio, pero nadie tiene permiso para usarlo, copiarlo ni venderlo sin autorización de la persona responsable.
 - **RF-010**: El repositorio DEBE incluir un archivo de ejemplo de variables de entorno, solo con nombres y valores ficticios.
-- **RF-011**: El README DEBE explicar en español qué es el proyecto, cómo arrancarlo, cómo ejecutar las pruebas y cómo se publica.
+- **RF-011**: El README DEBE explicar en español qué es el proyecto, cómo arrancarlo y cómo ejecutar las pruebas.
 - **RF-012**: Al terminar esta spec, la sección «Comandos» de `AGENTS.md` DEBE listar los comandos para arrancar, probar y compilar el proyecto, y NO DEBE quedar la frase «Se añaden aquí cuando la spec 001 los defina».
 - **RF-013**: El repositorio DEBE incluir una forma documentada y repetible de crear la base de datos local y la de pruebas que funcione en cualquier sistema operativo, sin contraseñas escritas en el repositorio. Sustituye al script local actual, que solo funciona en Windows y está fuera del repositorio.
 
@@ -144,11 +145,12 @@ Esta funcionalidad no introduce entidades de negocio.
 
 - Catálogo, cuentas, carrito, pedidos y pagos.
 - Pagos reales: requieren su propia spec y una enmienda de la constitución.
+- **Despliegue público** (cuentas de hosting, publicación automática, dirección pública y dominio): se hará al final del proyecto, en una spec propia. Esta spec se hace y se comprueba solo en local.
 - La configuración de herramientas de IA para desarrollo (servidores MCP): no forma parte de la tienda, no se sube al repositorio ni se documenta en esta spec.
 
 ## Supuestos
 
 - La persona responsable mantiene el repositorio y aprueba las pull requests.
 - La portada es un marcador simple que se sustituirá cuando llegue el catálogo.
-- La tienda se publica en el subdominio gratis de Vercel. El hosting y los tiempos máximos de espera están decididos en el plan.
-- No hay entornos adicionales ni vistas previas por pull request: solo el entorno público.
+- La tienda se ejecuta solo en el equipo de la persona responsable; la publicación llegará con la spec de despliegue.
+- Los tiempos máximos de espera están decididos en el plan; el hosting previsto (Vercel, Render y Neon) también, pero no se usa en esta spec.

@@ -25,8 +25,9 @@ revisión de la persona responsable.
 - **«Hecho cuando»** está escrito en lenguaje sencillo: lo que se podrá ver o comprobar al terminar.
 - Las tareas están pensadas para durar como máximo 20–30 min; muchas son bastante más cortas.
 - **Commits**: al cerrar cada fase, pidiendo permiso para commit y `push`.
-- **Despliegue al final**: todo funciona primero en local; las cuentas de hosting se crean en la
-  fase 7, después de fusionar.
+- **Sin despliegue en esta spec**: todo se hace y se comprueba en local. La publicación en internet
+  (cuentas de hosting, `Dockerfile`, `vercel.json`) pasa a una spec posterior de despliegue
+  (decidido el 2026-12-18). Las tareas T029, T036 y T037 se movieron allí; sus números no se reutilizan.
 
 ## Glosario rápido
 
@@ -140,7 +141,7 @@ pulsar el botón muestra problema temporal (quickstart §2 y §4).
 
 **Prueba independiente**: clon limpio siguiendo solo el README (quickstart §2 y §8).
 
-- [ ] T026 [HU-4] Completar `README.md`: requisitos previos, creación de bases con `backend/db/setup-local.sql`, `.env`, arranque, pruebas, publicación (Vercel, Render, Neon, como pasos por hacer en la fase 7) y enlace a la licencia — RF: RF-011, RF-013 — Hecho cuando: el README explica qué es el proyecto, cómo arrancarlo, cómo probarlo y cómo se publica.
+- [ ] T026 [HU-4] Completar `README.md`: requisitos previos, creación de bases con `backend/db/setup-local.sql`, `.env`, arranque, pruebas, una nota de que la publicación en internet llegará en una spec posterior, y enlace a la licencia — RF: RF-011, RF-013 — Hecho cuando: el README explica qué es el proyecto, cómo arrancarlo y cómo probarlo.
 - [ ] T027 [HU-4] Reemplazar la sección «Comandos» de `AGENTS.md` con los comandos para arrancar, probar y compilar backend y frontend, quitando «Se añaden aquí cuando la spec 001 los defina» — RF: RF-012 — Hecho cuando: `AGENTS.md` lista los comandos reales y ya no dice que se añadirán después.
 - [ ] T028 [HU-4] Clonar el repositorio en una carpeta temporal y arrancarlo siguiendo solo el README — RF: RF-011, CE-005 — Hecho cuando: siguiendo solo el README, un clon nuevo arranca y la portada muestra «Todo funciona» en menos de 30 min; lo que falle se corrige en el README.
 
@@ -148,19 +149,16 @@ pulsar el botón muestra problema temporal (quickstart §2 y §4).
 
 ---
 
-## Fase 7: Calidad, fusión y despliegue
+## Fase 7: Calidad y fusión
 
-**Objetivo**: verificar calidad, fusionar y publicar. Las cuentas de hosting se crean aquí, al final.
+**Objetivo**: verificar calidad en local y fusionar. No se publica nada en internet en esta spec.
 
-- [ ] T029 [P] Crear `backend/Dockerfile` en dos etapas (construcción con Gradle sobre Temurin 21 y ejecución con JRE 21, usuario sin privilegios), `backend/.dockerignore` y `frontend/vercel.json` (despliega solo `main`, sin vistas previas por pull request) — RF: RF-001 — Hecho cuando: están listos los archivos que necesitan Render y Vercel para publicar, sin secretos. No se pueden probar sin Docker en tu equipo; la verificación real es el despliegue (T037).
 - [ ] T030 [Responsable] Aprobar el MCP de Playwright, que Claude necesita para las capturas de T031: reiniciar Claude Code en la carpeta del proyecto, ejecutar `/mcp` y aprobar «playwright» — RF: RNF-001, RNF-002 — Hecho cuando: `/mcp` muestra «playwright» conectado.
 - [ ] T031 Auditoría de accesibilidad de Lighthouse en la portada y capturas a 320 px, escritorio y zoom 200 % con el MCP de Playwright; probar el recorrido solo con teclado — RF: RNF-001, RNF-002, CE-001, CE-007 — Hecho cuando: la herramienta de accesibilidad no marca errores importantes y hay capturas de la portada en móvil, escritorio y con letra grande.
 - [ ] T032 [Responsable] Revisar las capturas de T031 (Principio VI) — RF: RF-002, RNF-002 — Hecho cuando: das el visto bueno al aspecto o pides cambios (que se convierten en tareas nuevas).
 - [ ] T033 Escanear el repositorio completo y su historial en busca de secretos (`git log -p` con patrones de claves, contraseñas y tokens) — RF: RNF-004, CE-006 — Hecho cuando: se comprobó que en ningún archivo ni en el historial hay contraseñas, claves o datos personales.
 - [ ] T034 Pedir permiso para el último commit y `push`, y marcar la pull request como lista con un resumen en español de lo hecho y lo verificado — RF: RF-007 — Hecho cuando: la propuesta de cambio está lista para tu revisión y las revisiones automáticas están en verde.
 - [ ] T035 [Responsable] Revisar y fusionar la pull request en `main` (Claude no fusiona) — RF: RF-008 — Hecho cuando: tú fusionas el cambio y aparece como «fusionado» en GitHub.
-- [ ] T036 [Responsable] Crear las cuentas y proyectos: Neon (PostgreSQL 18, `us-east-1`), Render (servicio web Docker, carpeta `backend`, rama `main`, despliegue tras CI, ruta de salud `/api/health`, variables `DB_URL`/`DB_USER`/`DB_PASSWORD` de Neon con `sslmode=require`) y Vercel (carpeta `frontend`, rama `main`, variable `BACKEND_URL` con la URL de Render). Claude guía paso a paso sin ver valores — RF: RF-001 — Hecho cuando: tienes cuenta en los tres servicios y están conectados al repositorio.
-- [ ] T037 Verificar la publicación automática: Vercel y Render despliegan `main`; la dirección pública muestra la portada con la franja en menos de 3 s y el indicador pasa de «Comprobando…» a «Todo funciona» (también con el backend dormido); no hubo vista previa por pull request; anotar la URL en el README (con permiso para commit y `push` en una rama corta) — RF: RF-001, RF-002, RF-003, RNF-003, CE-001, CE-002 — Hecho cuando: cualquiera puede abrir la tienda en internet, ve la franja de demostración y el indicador llega a «Todo funciona».
 - [ ] T038 Marcar como hechas en este archivo solo las tareas verificadas y resumir en español qué cambió y qué debe revisar la persona responsable (AGENTS.md) — RF: todos — Hecho cuando: tienes un resumen claro de lo que quedó hecho y de lo que, si acaso, sigue pendiente y por qué.
 
 ---
@@ -173,8 +171,7 @@ pulsar el botón muestra problema temporal (quickstart §2 y §4).
   T021 usa la duración máxima confirmada en T016.
 - HU-3 necesita la protección de `main` (T013) y código con pruebas (fases 3 y 4).
 - HU-4 necesita que todo lo anterior exista para documentarlo y verificarlo.
-- Fase 7: las cuentas de hosting (T036) se crean **después** de fusionar (T035); el despliegue se
-  verifica en T037.
+- Fase 7: la fusión (T035) cierra la spec. No hay despliegue en esta spec.
 - Dentro de cada historia: prueba en rojo → implementación → verificación.
 
 ## Ejecución en paralelo (ejemplos)
@@ -187,15 +184,26 @@ pulsar el botón muestra problema temporal (quickstart §2 y §4).
 
 1. **MVP**: fases 1 a 3 (franja de demostración con CI). Ya cumple el aviso que exige la constitución.
 2. **Incremento**: fase 4 (indicador conectado: el propósito del esqueleto).
-3. **Cierre**: fases 5 a 7 (CI demostrada, documentación, fusión y publicación verificada).
+3. **Cierre**: fases 5 a 7 (CI demostrada, documentación, calidad y fusión).
+
+## Tareas movidas a la spec de despliegue
+
+Estas tareas ya no forman parte de la spec 001 (decisión del 2026-12-18: la publicación se hará
+al final del proyecto, en su propia spec). No tienen casilla porque no se hacen aquí:
+
+- **T029**: `backend/Dockerfile`, `backend/.dockerignore` y `frontend/vercel.json`.
+- **T036** [Responsable]: crear las cuentas y proyectos de Neon, Render y Vercel.
+- **T037**: verificar la publicación automática y anotar la dirección pública en el README.
+- Decisiones ya tomadas que esa spec reutilizará (ver `research.md`): D1 (Vercel + Render + Neon),
+  D5 (esperas de 70 y 75 s, límite de Vercel confirmado en T016) y D12 (despliegue automático desde `main`).
 
 ## Cobertura de requisitos
 
 | Requisito | Tareas |
 |---|---|
-| RF-001 | T029, T036, T037 |
-| RF-002 | T014, T015, T032, T037 |
-| RF-003 | T016–T023, T037 |
+| RF-001 | Movido a la spec de despliegue |
+| RF-002 | T014, T015, T032 |
+| RF-003 | T016–T023 |
 | RF-004 | T018, T019, T020–T023 |
 | RF-005 | T018, T021, T023 |
 | RF-006 | T008, T017, T019 |
@@ -208,6 +216,6 @@ pulsar el botón muestra problema temporal (quickstart §2 y §4).
 | RF-013 | T002, T003, T004, T005, T026 |
 | RNF-001 | T014, T022, T030, T031 |
 | RNF-002 | T014, T022, T030, T031, T032 |
-| RNF-003 | T016, T023, T037 |
+| RNF-003 | T023, T031 |
 | RNF-004 | T001, T004, T007, T010, T018, T021, T033 |
 | RNF-005 | T007, T009, T017, T019 y todas las tareas con «prueba primero» |

@@ -68,11 +68,11 @@ fallan con un mensaje que nombra la variable.
   integrar.
 - Intento de `push` directo a `main`: GitHub lo rechaza.
 
-## 7. Publicación (HU-1, RF-001, RNF-003, CE-001, CE-002)
+## 7. Publicación
 
-- Tras fusionar a `main`, Vercel y Render publican solos; la pull request no genera vista previa.
-- La dirección pública muestra la portada en menos de 3 s con la franja; con el backend dormido el
-  indicador muestra «Comprobando…» y luego «Todo funciona».
+Movida a la spec de despliegue (decidido el 2026-12-18). En esta spec la tienda solo se ejecuta y
+se comprueba en local; la rapidez de la portada (RNF-003) se mide con Lighthouse en modo móvil
+(T031) y con las comprobaciones locales de la sección 4.
 
 ## 8. Repositorio (HU-4, RF-009, RF-010, RF-012, CE-006)
 
