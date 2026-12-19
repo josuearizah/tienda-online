@@ -5,7 +5,7 @@ quedarán también en el README (RF-010) y en `AGENTS.md` (RF-011).
 
 ## Requisitos previos
 
-- JDK 21, Node.js 24 LTS, Git y PostgreSQL 18 con `psql` en el `PATH`.
+- JDK 21, Node.js 24.15 o posterior, Git y PostgreSQL 18 con `psql` en el `PATH`.
 - Las bases creadas con `backend/db/setup-local.sql` (paso 1).
 - Un `.env` en la raíz copiado de `.env.example`, con los valores propios.
 
@@ -35,8 +35,15 @@ indicador pasa de «Comprobando…» a «Todo funciona», y `flyway_schema_histo
 
 ## 3. Pruebas (RF-006, RNF-005)
 
+Servidor, desde la raíz del repositorio:
+
 ```bash
-cd backend && ./gradlew test
+cd backend && ./gradlew test             # en Windows: gradlew.bat test
+```
+
+Tienda web, desde la raíz del repositorio:
+
+```bash
 cd frontend && npm run lint && npm run typecheck && npm test
 BACKEND_URL=http://localhost:8080 npm run build   # sin BACKEND_URL se detiene a propósito
 ```

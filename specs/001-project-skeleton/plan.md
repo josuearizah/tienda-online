@@ -84,7 +84,7 @@ Cada elemento indica los requisitos que cubre.
 ├── README.md                          # RF-010 (qué es, arranque, pruebas)
 ├── LICENSE                            # RF-008 (todos los derechos reservados, con excepción para evaluación)
 ├── .env.example                       # RF-009, RNF-004 (solo nombres y valores ficticios)
-├── .gitignore                         # RNF-004 (se quita `scripts/`, RF-012)
+├── .gitignore                         # RNF-004 (ignora `.env`, dependencias, compilados y archivos locales)
 ├── AGENTS.md                          # RF-011 (sección «Comandos»)
 ├── .github/workflows/ci.yml           # RF-006, RF-007 (trabajos backend y frontend)
 ├── backend/
