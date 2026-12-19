@@ -6,7 +6,17 @@ Tienda de ropa online para Colombia (hombre y mujer), proyecto de portafolio pú
 `.specify/memory/constitution.md`.
 
 ## Comandos
-Se añaden aquí cuando la spec 001 los defina.
+La preparación inicial (bases de datos y `.env`) está en `README.md`. En Windows,
+`.\gradlew.bat` en lugar de `./gradlew`.
+
+| Acción | En `backend/` | En `frontend/` |
+|---|---|---|
+| Arrancar | `./gradlew bootRun` (puerto 8080) | `npm install` y `npm run dev` (puerto 3000) |
+| Probar | `./gradlew test` | `npm run lint`, `npm run typecheck` y `npm test` |
+| Compilar | `./gradlew build` | `npm run build`, con `BACKEND_URL` definida |
+
+Las pruebas del backend necesitan PostgreSQL en marcha y usan solo `TEST_DB_URL`. Si cambia un
+comando, actualiza también `README.md`.
 
 ## Estilo
 - Inglés: código, identificadores, comentarios, carpetas, archivos, tablas, columnas, rutas de la
