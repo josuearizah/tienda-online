@@ -3,7 +3,7 @@
 Errores con código estable en inglés y mensaje en español; el frontend decide por el código
 (AGENTS.md). Campos JSON en `camelCase`.
 
-## Backend — `GET /api/health` (RF-003, RF-004, RF-005)
+## Backend — `GET /api/health` (RF-002, RF-003, RF-004)
 
 Público, sin autenticación, sin parámetros. Comprueba la base con `SELECT 1` (límite de 5 s).
 
@@ -20,9 +20,9 @@ Público, sin autenticación, sin parámetros. Comprueba la base con `SELECT 1` 
 ```
 
 Además registra en `WARN` la pieza (`database`), la hora y el tipo de excepción, sin URL, usuario
-ni contraseña (RF-005, RNF-004).
+ni contraseña (RF-004, RNF-004).
 
-## Frontend — `GET /api/health` (manejador del servidor de Next.js) (RF-003, RF-004, RF-005)
+## Frontend — `GET /api/health` (manejador del servidor de Next.js) (RF-002, RF-003, RF-004)
 
 Lo consulta el navegador. Llama al backend con un límite de 70 s y nunca expone qué pieza falló.
 

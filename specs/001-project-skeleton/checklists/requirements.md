@@ -31,5 +31,4 @@
 
 ## Notas
 
-- Se nombran GitHub, pull request, `main` y WCAG porque la constitución y el encargo los fijan; no se nombra ningún framework, lenguaje ni proveedor de hosting.
-- Pendiente de decidir en el plan: hosting, dominio, texto exacto del aviso y tiempo máximo de espera.
+- Se nombran GitHub, pull request, `main` y WCAG porque la constitución y el encargo los fijan; no se nombra ningún framework ni lenguaje.
