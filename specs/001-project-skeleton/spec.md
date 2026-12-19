@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-18
 
-**Estado**: Aprobada
+**Estado**: Implementada (fusionada en `main` el 2026-12-19)
 
 **Entrada**: Descripción de la persona responsable: "001 esqueleto del proyecto: frontend y backend conectados entre sí y a la base de datos, pruebas, integración continua en un repositorio público de GitHub. Incluye aviso visible de tienda de demostración. No incluye catálogo, cuentas, carrito ni pagos."
 
@@ -19,6 +19,7 @@
 - P: ¿Qué licencia lleva el repositorio público, si la tienda podría venderse a negocios? → R: Todos los derechos reservados (sustituye a MIT, decidida antes); el código es visible, pero no usable ni vendible por terceros.
 - P: ¿Puede quien evalúa el portafolio descargar y arrancar el proyecto, si todos los derechos están reservados? → R: Sí. La licencia incluye una excepción para descargarlo y ejecutarlo en su propio equipo solo para evaluarlo, sin uso comercial ni redistribución (decidido el 2026-12-19).
 - P: ¿Cuenta como dato personal (RNF-004) el nombre de la persona responsable como autora de los commits? → R: No. Es el nombre público de su perfil de GitHub y se acepta que aparezca como autoría (decidido el 2026-12-19).
+- P: ¿Cómo se comprobó CE-002 (que una persona nueva entiende en menos de 5 segundos que es una demostración)? → R: Con la revisión visual de las capturas por la persona responsable (T030). No se midió con personas nuevas (2026-12-19).
 - P: ¿Quién registra el fallo si el servidor no responde? → R: La tienda; el servidor registra los fallos de la base de datos.
 
 ## Historias de usuario y pruebas *(obligatorio)*
@@ -111,7 +112,7 @@ Como persona que evalúa el portafolio, quiero leer el README y arrancar el proy
 - **RF-009**: El repositorio DEBE incluir un archivo de ejemplo de variables de entorno, solo con nombres y valores ficticios.
 - **RF-010**: El README DEBE explicar en español qué es el proyecto, cómo arrancarlo y cómo ejecutar las pruebas.
 - **RF-011**: Al terminar esta spec, la sección «Comandos» de `AGENTS.md` DEBE listar los comandos para arrancar, probar y compilar el proyecto, y NO DEBE quedar la frase «Se añaden aquí cuando la spec 001 los defina».
-- **RF-012**: El repositorio DEBE incluir una forma documentada y repetible de crear la base de datos local y la de pruebas que funcione en cualquier sistema operativo, sin contraseñas escritas en el repositorio. Sustituye al script local actual, que solo funciona en Windows y está fuera del repositorio.
+- **RF-012**: El repositorio DEBE incluir una forma documentada y repetible de crear la base de datos local y la de pruebas que funcione en cualquier sistema operativo, sin contraseñas escritas en el repositorio.
 
 ### Requisitos no funcionales
 

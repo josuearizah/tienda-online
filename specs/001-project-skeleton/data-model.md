@@ -1,6 +1,6 @@
 # Modelo de datos: Esqueleto del proyecto (001)
 
-Esta spec **no crea tablas de negocio** (RF-005 y fuera de alcance de la spec).
+Esta spec **no crea tablas de negocio**: el catálogo, las cuentas y lo demás quedan fuera de su alcance. RF-005 solo exige el historial de migraciones.
 
 ## Esquema de la base de datos
 

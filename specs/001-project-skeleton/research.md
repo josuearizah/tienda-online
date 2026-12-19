@@ -114,6 +114,10 @@ responsable el 2026-12-18; el resto se aprueban junto con este plan.
 
 ## D11. Registros — RF-004, RNF-004 (el servidor registra la base; la tienda, el servidor)
 
+- **Idioma (decidido por Claude, por delegación de la persona responsable, 2026-12-19):** los mensajes
+  de registro van en español, igual que los mensajes de error; los comentarios y los identificadores
+  siguen en inglés.
+
 - **Decisión**: el registro estándar de Spring Boot (SLF4J/Logback) y `console.warn` en el
   manejador del frontend.
   - Backend: `WARN` con la pieza (`database`), la hora y el tipo de excepción; nunca la URL, el
@@ -154,6 +158,8 @@ responsable el 2026-12-18; el resto se aprueban junto con este plan.
   de la persona responsable.
 - **No se añade `vite-tsconfig-paths`**, que propone la guía de Next.js: el alias `@/` se define en
   `vitest.config.mts` sin dependencia nueva (Principio VIII).
+- `next.config.ts` conserva dos opciones que generó `create-next-app` y que no elegimos:
+  `cacheComponents` (por ella el manejador de salud llama a `connection()`) y `partialPrefetching`.
 - `create-next-app` generó `frontend/AGENTS.md` (instrucciones de Next.js para asistentes de IA,
   regenerado por `next dev`): se conserva. Su `README.md` genérico en inglés se borró.
 
