@@ -37,7 +37,8 @@ indicador pasa de «Comprobando…» a «Todo funciona», y `flyway_schema_histo
 
 ```bash
 cd backend && ./gradlew test
-cd frontend && npm run lint && npm run typecheck && npm test && npm run build
+cd frontend && npm run lint && npm run typecheck && npm test
+BACKEND_URL=http://localhost:8080 npm run build   # sin BACKEND_URL se detiene a propósito
 ```
 
 **Esperado**: todo en verde. Las pruebas del backend usan solo `tienda_test`. Sin `TEST_DB_URL`,
@@ -70,7 +71,7 @@ fallan con un mensaje que nombra la variable.
 
 ## 7. Repositorio (HU-4, RF-008, RF-009, RF-011, CE-006)
 
-- El repositorio es público, tiene `LICENSE` (todos los derechos reservados), `README.md` en español y `.env.example`.
+- El repositorio es público, tiene `LICENSE` (todos los derechos reservados, con excepción para evaluación), `README.md` en español y `.env.example`.
 - Un escaneo del repositorio y su historial no encuentra secretos.
 - La sección «Comandos» de `AGENTS.md` lista los comandos de esta guía y ya no dice «Se añaden aquí
   cuando la spec 001 los defina».

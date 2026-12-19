@@ -82,7 +82,7 @@ Cada elemento indica los requisitos que cubre.
 ```text
 .
 ├── README.md                          # RF-010 (qué es, arranque, pruebas)
-├── LICENSE                            # RF-008 (todos los derechos reservados)
+├── LICENSE                            # RF-008 (todos los derechos reservados, con excepción para evaluación)
 ├── .env.example                       # RF-009, RNF-004 (solo nombres y valores ficticios)
 ├── .gitignore                         # RNF-004 (se quita `scripts/`, RF-012)
 ├── AGENTS.md                          # RF-011 (sección «Comandos»)
