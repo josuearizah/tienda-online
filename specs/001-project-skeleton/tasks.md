@@ -138,7 +138,7 @@ pulsar el botón muestra problema temporal (quickstart §2 y §4).
 
 - [X] T025 [HU-4] Completar `README.md`: requisitos previos, creación de bases con `backend/db/setup-local.sql`, `.env`, arranque, pruebas y enlace a la licencia — RF: RF-010, RF-012 — Hecho cuando: el README explica qué es el proyecto, cómo arrancarlo y cómo probarlo.
 - [X] T026 [HU-4] Reemplazar la sección «Comandos» de `AGENTS.md` con los comandos para arrancar, probar y compilar backend y frontend, quitando «Se añaden aquí cuando la spec 001 los defina» — RF: RF-011 — Hecho cuando: `AGENTS.md` lista los comandos reales y ya no dice que se añadirán después.
-- [ ] T027 [HU-4] Clonar el repositorio en una carpeta temporal y arrancarlo siguiendo solo el README — RF: RF-010, CE-005 — Hecho cuando: siguiendo solo el README, un clon nuevo arranca y la portada muestra «Todo funciona» en menos de 30 min; lo que falle se corrige en el README.
+- [X] T027 [HU-4] Clonar el repositorio en una carpeta temporal y arrancarlo siguiendo solo el README — RF: RF-010, CE-005 — Hecho cuando: siguiendo solo el README, un clon nuevo arranca y la portada muestra «Todo funciona» en menos de 30 min; lo que falle se corrige en el README.
 
 **Cierre de fase**: pedir permiso para commit y `push`.
 
