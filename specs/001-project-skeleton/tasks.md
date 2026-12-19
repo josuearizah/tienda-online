@@ -125,8 +125,8 @@ pulsar el botón muestra problema temporal (quickstart §2 y §4).
 
 **Prueba independiente**: quickstart §6.
 
-- [ ] T023 [HU-3] Con permiso, abrir una pull request de prueba desde una rama temporal con una prueba rota a propósito; comprobar que queda en rojo y que GitHub no permite fusionarla; cerrarla sin integrar y borrar la rama — RF: RF-006, RF-007 — Hecho cuando: queda demostrado que GitHub no deja fusionar un cambio con pruebas rotas, y no queda rastro de la prueba.
-- [ ] T024 [HU-3] Con permiso, intentar un `push` directo de un commit vacío a `main` — RF: RF-007 — Hecho cuando: GitHub rechaza el intento y `main` queda igual.
+- [X] T023 [HU-3] Con permiso, abrir una pull request de prueba desde una rama temporal con una prueba rota a propósito; comprobar que queda en rojo y que GitHub no permite fusionarla; cerrarla sin integrar y borrar la rama — RF: RF-006, RF-007 — Hecho cuando: queda demostrado que GitHub no deja fusionar un cambio con pruebas rotas, y no queda rastro de la prueba.
+- [X] T024 [HU-3] Con permiso, intentar un `push` directo de un commit vacío a `main` — RF: RF-007 — Hecho cuando: GitHub rechaza el intento y `main` queda igual.
 
 ---
 
@@ -148,7 +148,7 @@ pulsar el botón muestra problema temporal (quickstart §2 y §4).
 
 **Objetivo**: verificar calidad en local y fusionar.
 
-- [ ] T028 [Responsable] Aprobar el MCP de Playwright, que Claude necesita para las capturas de T029: reiniciar Claude Code en la carpeta del proyecto, ejecutar `/mcp` y aprobar «playwright» — RF: RNF-001, RNF-002 — Hecho cuando: `/mcp` muestra «playwright» conectado.
+- [X] T028 [Responsable] Aprobar el MCP de Playwright, que Claude necesita para las capturas de T029: reiniciar Claude Code en la carpeta del proyecto, ejecutar `/mcp` y aprobar «playwright» — RF: RNF-001, RNF-002 — Hecho cuando: `/mcp` muestra «playwright» conectado.
 - [ ] T029 Auditoría de accesibilidad de Lighthouse en la portada y capturas a 320 px, escritorio y zoom 200 % con el MCP de Playwright; probar el recorrido solo con teclado — RF: RNF-001, RNF-002, CE-001, CE-007 — Hecho cuando: la herramienta de accesibilidad no marca errores importantes y hay capturas de la portada en móvil, escritorio y con letra grande.
 - [ ] T030 [Responsable] Revisar las capturas de T029 (Principio VI) — RF: RF-001, RNF-002 — Hecho cuando: das el visto bueno al aspecto o pides cambios (que se convierten en tareas nuevas).
 - [ ] T031 Escanear el repositorio completo y su historial en busca de secretos (`git log -p` con patrones de claves, contraseñas y tokens) — RF: RNF-004, CE-006 — Hecho cuando: se comprobó que en ningún archivo ni en el historial hay contraseñas, claves o datos personales.
