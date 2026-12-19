@@ -48,10 +48,18 @@ responsable el 2026-12-18; el resto se aprueban junto con este plan.
   con un límite de **5 s**. El navegador muestra «comprobando…» durante toda la espera.
 - **Motivo**: un tiempo menor haría que la primera visita tras dormir viera «problema temporal» sin
   que haya un fallo real.
-- **Verificación incluida**: una tarea del despliegue comprueba en la documentación vigente de Vercel
-  que el plan Hobby admite 75 s de duración; si no, se ajusta a su límite y se informa.
+- **Verificación (T016, 2026-12-18): confirmado.** Según la documentación vigente de Vercel, en el
+  plan Hobby con Fluid compute la duración por defecto y máxima de una función es **300 s**, así que
+  los 75 s caben sin ajustes. El límite antiguo de 60 s era anterior a Fluid compute. Fluid compute
+  viene activado por defecto en los proyectos nuevos; se confirma en el panel al crear el proyecto
+  (T036). Fuentes: https://vercel.com/docs/functions/limitations y
+  https://vercel.com/docs/functions/configuring-functions/duration
 - **La portada no espera**: es estática y se muestra al instante con el aviso (RNF-003); solo el
   indicador espera.
+- **El manejador nunca se prerenderiza** (T021): con `cacheComponents` (activado por
+  create-next-app) un `GET` sin datos de petición se generaría como respuesta fija al construir.
+  El manejador llama a `connection()` al empezar, así que se ejecuta en cada visita (sale como
+  «ƒ Dynamic» en la construcción) y responde con `Cache-Control: no-store`.
 
 ## D6. Comprobación de salud en el backend: endpoint propio — RF-003, RF-004, RF-005
 

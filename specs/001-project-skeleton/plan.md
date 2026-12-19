@@ -99,7 +99,10 @@ Cada elemento indica los requisitos que cubre.
 │       │   ├── health/
 │       │   │   ├── HealthController.java    # RF-003 (GET /api/health)
 │       │   │   ├── HealthService.java       # RF-003, RF-004, RF-005 (decide y registra)
-│       │   │   └── DatabaseProbe.java       # RF-003 (SELECT 1, límite 5 s)
+│       │   │   ├── DatabaseProbe.java       # RF-003 (interfaz de la sonda; permite probar sin base)
+│       │   │   ├── JdbcDatabaseProbe.java   # RF-003 (SELECT 1, límite 5 s; conexión limitada a 5 s en application.yml)
+│       │   │   ├── HealthStatus.java        # RF-003, RF-004 (UP / DATABASE_UNAVAILABLE)
+│       │   │   └── HealthResponse.java      # RF-003 (cuerpo {"status":"UP"})
 │       │   ├── shared/api/ApiError.java     # RF-004 (código en inglés + mensaje en español)
 │       │   └── shared/config/RequiredVariablesCheck.java # Caso límite: sin una variable obligatoria, el arranque se detiene nombrándola (añadido en T007)
 │       ├── main/resources/

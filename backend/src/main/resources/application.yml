@@ -10,6 +10,9 @@ spring:
     url: ${DB_URL}
     username: ${DB_USER}
     password: ${DB_PASSWORD}
+    hikari:
+      # Wait at most 5 s for a connection (default 30 s), so a down database is reported quickly.
+      connection-timeout: 5000
   jpa:
     open-in-view: false
     hibernate:
