@@ -1,0 +1,17 @@
+# Contrato: direcciones de la tienda
+
+| Dirección | Contenido |
+|---|---|
+| `/` | Accesos a Hombre y Mujer y 4 productos nuevos |
+| `/hombre`, `/mujer` | Listado de la sección |
+| `/buscar?q=` | Resultados en toda la tienda |
+| `/producto/{slug}?color=` | Ficha |
+| `/estado` | Indicador de la spec 001 |
+
+Parámetros de listados y búsqueda: `categoria`, `talla`, `color` (repetibles), `precio_min`,
+`precio_max` (pesos), `orden` (`novedades`, `precio-asc`, `precio-desc`) y `pagina`.
+
+- Lo desconocido o mal formado se ignora; un rango de precios inválido muestra un aviso.
+- Cambiar un filtro o el orden vuelve a la página 1.
+- `pagina` va de 1 a 20; fuera de ese rango se ajusta al mínimo o al máximo.
+- `GET /api/health` del frontend no cambia.
