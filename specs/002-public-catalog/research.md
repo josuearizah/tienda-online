@@ -60,3 +60,10 @@ junto con el plan.
 ## D11. Diseño con Impeccable — RNF-006
 - **Decisión**: antes de las pantallas, definir la dirección de diseño de RG4L Urban (`PRODUCT.md` y
   `DESIGN.md`, en español) y aprobarla. Las pantallas se revisan con capturas.
+
+## Versiones instaladas (T001, 2026-12-21)
+- shadcn 4.24.1 (desarrollo; estilo `radix-nova`), `radix-ui` 1.9, `class-variance-authority` 0.7,
+  `clsx` 2.1, `tailwind-merge` 3.7, `lucide-react` 1.x y `tw-animate-css` 1.5.
+- La herramienta intenta instalar el paquete `cn`, que no está aprobado. Tras cada
+  `npx shadcn add`, cambiar el `import` a `@/lib/utils` y ejecutar `npm uninstall cn`.
+- `@playwright/test` 1.66.1 con Chromium (T002).

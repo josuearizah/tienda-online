@@ -25,9 +25,9 @@ prueba y se ve fallar; lo visual se verifica con capturas y tu revisión.
 
 ## Fase 1: Preparación
 
-- [ ] T001 Configurar shadcn/ui en `frontend/` (`components.json`, `src/lib/utils.ts`) con las dependencias aprobadas en plan.md; anotar versiones en `research.md` — RF: RNF-001 — Hecho cuando: hay un botón de ejemplo que compila y pasan lint, tipos y pruebas.
-- [ ] T002 Añadir `@playwright/test` con `frontend/playwright.config.ts` (móvil y escritorio, Chromium), script `test:e2e`, una prueba de humo en `frontend/e2e/smoke.spec.ts` y excluir `e2e/` en `frontend/vitest.config.mts`; documentar el comando en `README.md` y en «Comandos» de `AGENTS.md` (D3) — RF: RNF-007 — Hecho cuando: la prueba de humo pasa en tu equipo y `npm test` no la ejecuta.
-- [ ] T003 Añadir el trabajo `e2e` en `.github/workflows/ci.yml` (PostgreSQL 18, backend, frontend construido y Playwright, con valores ficticios) — RF: RNF-007 — Hecho cuando: el trabajo está definido; se verá en verde al abrir la pull request.
+- [X] T001 Configurar shadcn/ui en `frontend/` (`components.json`, `src/lib/utils.ts`) con las dependencias aprobadas en plan.md; anotar versiones en `research.md` — RF: RNF-001 — Hecho cuando: hay un botón de ejemplo que compila y pasan lint, tipos y pruebas.
+- [X] T002 Añadir `@playwright/test` con `frontend/playwright.config.ts` (móvil y escritorio, Chromium), script `test:e2e`, una prueba de humo en `frontend/e2e/smoke.spec.ts` y excluir `e2e/` en `frontend/vitest.config.mts`; documentar el comando en `README.md` y en «Comandos» de `AGENTS.md` (D3) — RF: RNF-007 — Hecho cuando: la prueba de humo pasa en tu equipo y `npm test` no la ejecuta.
+- [X] T003 Añadir el trabajo `e2e` en `.github/workflows/ci.yml` (PostgreSQL 18, backend, frontend construido y Playwright, con valores ficticios) — RF: RNF-007 — Hecho cuando: el trabajo está definido; se verá en verde al abrir la pull request.
 
 ## Fase 2: Base (bloquea las historias)
 

@@ -16,5 +16,5 @@ Preparación y comandos: `README.md`. Arrancar backend y frontend; las migracion
 | 10 | Abrir `/estado` | Indicador de la spec 001 | RF-003 |
 
 Pruebas: `./gradlew test`; en `frontend/`, `npm run lint`, `npm run typecheck`, `npm test` y
-`npm run test:e2e` (nuevo; con backend y frontend en marcha). Además: Lighthouse de accesibilidad en
+`npm run test:e2e` (nuevo; con el backend en marcha; el frontend se compila y arranca solo en el puerto 3100). Además: Lighthouse de accesibilidad en
 portada, listado y ficha (CE-004) y capturas a 320 px, escritorio y zoom 200 %.
