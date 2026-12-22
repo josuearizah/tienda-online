@@ -16,10 +16,12 @@ function respondWith(status: number, body: unknown): typeof fetch {
   return async () => new Response(JSON.stringify(body), { status })
 }
 
+const filters = { categories: [{ slug: 'accesorios', name: 'Accesorios' }], sizes: ['M'], colors: [] }
+
 function emptyList(onRequest: (url: string, init?: RequestInit) => void): typeof fetch {
   return async (input, init) => {
     onRequest(String(input), init)
-    return new Response(JSON.stringify({ total: 0, items: [] }))
+    return new Response(JSON.stringify({ total: 0, items: [], filters }))
   }
 }
 
@@ -49,6 +51,32 @@ describe('fetchProducts', () => {
     expect(requested).toEqual({ url: `${baseUrl}/api/products?section=women&limit=24`, cache: 'no-store' })
   })
 
+  test('repeats each chosen filter and adds price and order', async () => {
+    let requested = ''
+    const fetchImpl = emptyList((url) => {
+      requested = url
+    })
+
+    await fetchProducts(
+      {
+        section: 'men',
+        category: ['accesorios'],
+        size: ['M', 'Única'],
+        color: ['negro', 'azul'],
+        minPriceCents: 0,
+        maxPriceCents: 15_000_000,
+        sort: 'price_desc',
+        limit: 12,
+      },
+      { baseUrl, fetchImpl },
+    )
+
+    expect(requested).toBe(
+      `${baseUrl}/api/products?section=men&category=accesorios&size=M&size=%C3%9Anica&color=negro&color=azul` +
+        '&minPriceCents=0&maxPriceCents=15000000&sort=price_desc&limit=12',
+    )
+  })
+
   test('asks for the whole store when there are no parameters', async () => {
     let requested = ''
     const fetchImpl = emptyList((url) => {
@@ -61,17 +89,17 @@ describe('fetchProducts', () => {
   })
 
   test('returns the products and the total, without logging anything', async () => {
-    const fetchImpl = respondWith(200, { total: 16, items: [item] })
+    const fetchImpl = respondWith(200, { total: 16, items: [item], filters })
 
     const result = await fetchProducts({}, { baseUrl, fetchImpl })
 
-    expect(result).toEqual({ status: 'OK', total: 16, items: [item] })
+    expect(result).toEqual({ status: 'OK', total: 16, items: [item], filters })
     expect(console.warn).not.toHaveBeenCalled()
   })
 
   test('accepts a product without photo', async () => {
     const withoutPhoto = { ...item, imagePath: null, colorSlug: null, soldOut: true }
-    const fetchImpl = respondWith(200, { total: 1, items: [withoutPhoto] })
+    const fetchImpl = respondWith(200, { total: 1, items: [withoutPhoto], filters })
 
     const result = await fetchProducts({}, { baseUrl, fetchImpl })
 
@@ -81,6 +109,7 @@ describe('fetchProducts', () => {
   test.each([
     ['an HTTP error', respondWith(503, { code: 'X' }), 'http-503'],
     ['a body without items', respondWith(200, { total: 1 }), 'invalid-response'],
+    ['a body without filter options', respondWith(200, { total: 0, items: [] }), 'invalid-response'],
     ['a broken item', respondWith(200, { total: 1, items: [{ slug: 'x' }] }), 'invalid-response'],
     ['text that is not JSON', (async () => new Response('<html>')) as typeof fetch, 'invalid-response'],
     ['no connection', (async () => Promise.reject(new TypeError('fetch failed'))) as typeof fetch, 'network'],

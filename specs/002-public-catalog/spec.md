@@ -12,6 +12,11 @@
 
 ### Sesión 2026-12-22
 
+- P: Si la dirección trae un mínimo mayor que el máximo, ¿qué se ve con el aviso? → R: Los productos con los demás filtros, ignorando el precio.
+- P: ¿En qué orden aparecen las opciones de filtro? → R: Categorías en su orden; tallas XS a XL, luego cintura de menor a mayor y «Única»; colores por nombre.
+- P: Al filtrar solo por talla, ¿qué color muestra la tarjeta? → R: Uno que tenga la talla filtrada, con stock si lo hay.
+- P: ¿Cuándo se aplican los filtros? → R: En celular se marcan en el panel y se aplican con «Ver resultados»; en PC, al marcar. El precio, al salir del campo o con Enter; en el panel del celular, Enter aplica y lo cierra.
+- P: Tras cambiar filtros, ¿qué hace «atrás»? → R: Sale del listado; no deshace filtros.
 - P: Tras cambiar de color en la ficha, ¿qué hace «atrás»? → R: Vuelve a la página anterior; cambiar de color no crea pasos en el historial.
 - P: ¿Qué pasa con la talla elegida al cambiar de color? → R: Se conserva si en el nuevo color hay stock; si no, queda sin talla.
 - P: ¿Cómo se avisan varias tallas agotadas? → R: En texto claro: «Agotadas: S y M» o «Color agotado».
@@ -149,7 +154,7 @@ Como persona que evalúa el portafolio, quiero seguir pudiendo comprobar el esta
 - **RF-005**: Cada producto de un listado DEBE mostrar foto, nombre, precio en pesos colombianos y, si corresponde, la marca «agotado».
 - **RF-006**: Los listados y los resultados de búsqueda DEBEN mostrar 12 productos y añadir los siguientes con un botón «Ver más».
 - **RF-007**: Los listados y los resultados de búsqueda DEBEN filtrar por categoría, talla, color y precio (mínimo y máximo), admitiendo varias categorías, tallas y colores. Dentro de un filtro basta cumplir una opción; entre filtros distintos hay que cumplirlos todos.
-- **RF-008**: El filtro de talla y color DEBE incluir los productos que tienen esa combinación aunque esté agotada, marcándola como agotada. Con filtro de color, la tarjeta DEBE mostrar la foto del color filtrado y la ficha abrirse en ese color; si hay varios filtrados, el primero del producto con stock o, si ninguno tiene, el primero.
+- **RF-008**: El filtro de talla y color DEBE incluir los productos que tienen esa combinación aunque esté agotada, marcándola como agotada. Con filtro de color, la tarjeta DEBE mostrar la foto del color filtrado y la ficha abrirse en ese color; si hay varios filtrados, el primero del producto con stock o, si ninguno tiene, el primero. Con filtro de talla y sin filtro de color, la tarjeta DEBE mostrar el primer color con stock en una talla filtrada o, si ninguno tiene, el primero que ofrece esa talla.
 - **RF-009**: Los listados y los resultados de búsqueda DEBEN ordenar por novedades (orden por defecto), precio ascendente y precio descendente.
 - **RF-010**: Los filtros y el orden DEBEN quedar en la dirección de la página. Al volver atrás desde una ficha DEBEN verse los mismos productos cargados y la misma posición.
 - **RF-011**: La búsqueda por nombre DEBE estar disponible en todas las páginas, buscar en toda la tienda, aceptar parte del nombre y no distinguir tildes ni mayúsculas.

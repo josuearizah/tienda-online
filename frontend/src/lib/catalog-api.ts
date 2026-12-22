@@ -33,12 +33,28 @@ export type ProductResult =
   | { status: 'NOT_FOUND' }
   | { status: 'UNAVAILABLE'; cause: CatalogCause }
 
-export type ProductQuery = { section?: 'men' | 'women'; limit?: number }
+export type ProductQuery = {
+  section?: 'men' | 'women'
+  category?: string[]
+  size?: string[]
+  color?: string[]
+  minPriceCents?: number
+  maxPriceCents?: number
+  sort?: 'price_asc' | 'price_desc'
+  limit?: number
+}
 
 export type CatalogCause = 'timeout' | 'network' | 'invalid-response' | 'configuration' | `http-${number}`
 
+/** The options a listing can be filtered by. */
+export type FilterOptions = {
+  categories: { slug: string; name: string }[]
+  sizes: string[]
+  colors: { slug: string; name: string }[]
+}
+
 export type ProductsResult =
-  | { status: 'OK'; total: number; items: ProductSummary[] }
+  | { status: 'OK'; total: number; items: ProductSummary[]; filters: FilterOptions }
   | { status: 'UNAVAILABLE'; cause: CatalogCause }
 
 type Options = { baseUrl?: string; fetchImpl?: typeof fetch; timeoutMs?: number }
@@ -50,16 +66,24 @@ type Options = { baseUrl?: string; fetchImpl?: typeof fetch; timeoutMs?: number 
  * Call `await connection()` before this, so the catch below never swallows the errors Next.js
  * throws to stop a prerender.
  */
-export async function fetchProducts({ section, limit }: ProductQuery = {}, options: Options = {}): Promise<ProductsResult> {
+export async function fetchProducts(query: ProductQuery = {}, options: Options = {}): Promise<ProductsResult> {
+  const { section, category = [], size = [], color = [], minPriceCents, maxPriceCents, sort, limit } = query
   const params = new URLSearchParams()
   if (section) params.set('section', section)
+  for (const value of category) params.append('category', value)
+  for (const value of size) params.append('size', value)
+  for (const value of color) params.append('color', value)
+  if (minPriceCents !== undefined) params.set('minPriceCents', String(minPriceCents))
+  if (maxPriceCents !== undefined) params.set('maxPriceCents', String(maxPriceCents))
+  if (sort) params.set('sort', sort)
   if (limit !== undefined) params.set('limit', String(limit))
 
   const answer = await request(params.size > 0 ? `?${params}` : '', options)
   if ('cause' in answer) return unavailable(answer.cause)
   if (answer.httpStatus !== 200) return unavailable(`http-${answer.httpStatus}`)
   if (!isProductList(answer.body)) return unavailable('invalid-response')
-  return { status: 'OK', total: answer.body.total, items: answer.body.items }
+  const { total, items, filters } = answer.body
+  return { status: 'OK', total, items, filters }
 }
 
 /** Addresses the catalog can have; anything else is not even sent to the backend. */
@@ -129,8 +153,30 @@ function isProduct(value: unknown): value is ProductSummary {
   )
 }
 
-function isProductList(body: unknown): body is { total: number; items: ProductSummary[] } {
-  return isRecord(body) && typeof body.total === 'number' && Array.isArray(body.items) && body.items.every(isProduct)
+function isOption(value: unknown): boolean {
+  return isRecord(value) && typeof value.slug === 'string' && typeof value.name === 'string'
+}
+
+function isFilterOptions(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    Array.isArray(value.categories) &&
+    value.categories.every(isOption) &&
+    Array.isArray(value.sizes) &&
+    value.sizes.every((size) => typeof size === 'string') &&
+    Array.isArray(value.colors) &&
+    value.colors.every(isOption)
+  )
+}
+
+function isProductList(body: unknown): body is { total: number; items: ProductSummary[]; filters: FilterOptions } {
+  return (
+    isRecord(body) &&
+    typeof body.total === 'number' &&
+    Array.isArray(body.items) &&
+    body.items.every(isProduct) &&
+    isFilterOptions(body.filters)
+  )
 }
 
 function isColor(value: unknown): boolean {

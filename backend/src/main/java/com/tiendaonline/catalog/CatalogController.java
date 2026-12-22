@@ -1,6 +1,7 @@
 package com.tiendaonline.catalog;
 
 import java.math.BigInteger;
+import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,6 +23,8 @@ class CatalogController {
 
 	static final ApiError PRODUCT_NOT_FOUND = new ApiError("PRODUCT_NOT_FOUND", "No encontramos ese producto.");
 
+	static final ApiError INVALID_PRICE_RANGE = new ApiError("INVALID_PRICE_RANGE", "Revisa el rango de precios.");
+
 	private static final int DEFAULT_LIMIT = 12;
 
 	private static final int MAX_LIMIT = 240;
@@ -33,9 +36,40 @@ class CatalogController {
 	}
 
 	@GetMapping
-	ProductListResponse list(@RequestParam(required = false) String section,
+	ResponseEntity<?> list(@RequestParam(required = false) String section,
+			@RequestParam(required = false) List<String> category, @RequestParam(required = false) List<String> size,
+			@RequestParam(required = false) List<String> color, @RequestParam(required = false) String minPriceCents,
+			@RequestParam(required = false) String maxPriceCents, @RequestParam(required = false) String sort,
 			@RequestParam(required = false) String limit) {
-		return catalog.list(parseSection(section), parseLimit(limit));
+		Long minimum;
+		Long maximum;
+		try {
+			minimum = parsePrice(minPriceCents);
+			maximum = parsePrice(maxPriceCents);
+		}
+		catch (IllegalArgumentException invalid) {
+			return ResponseEntity.badRequest().body(INVALID_PRICE_RANGE);
+		}
+		if (minimum != null && maximum != null && minimum > maximum) {
+			return ResponseEntity.badRequest().body(INVALID_PRICE_RANGE);
+		}
+		return ResponseEntity.ok(catalog.list(new CatalogService.ListingQuery(parseSection(section), values(category),
+				values(size), values(color), minimum, maximum, sort, parseLimit(limit))));
+	}
+
+	private static List<String> values(List<String> parameter) {
+		return parameter == null ? List.of() : parameter;
+	}
+
+	/** Empty means no limit; anything but a whole number of 0 or more is rejected. */
+	private static Long parsePrice(String value) {
+		if (value == null || value.isEmpty()) {
+			return null;
+		}
+		if (!value.matches("\\d+")) {
+			throw new IllegalArgumentException("price");
+		}
+		return new BigInteger(value).min(BigInteger.valueOf(Long.MAX_VALUE)).longValue();
 	}
 
 	@GetMapping("/{slug}")

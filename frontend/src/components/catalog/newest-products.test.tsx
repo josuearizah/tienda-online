@@ -22,7 +22,7 @@ describe('NewestProducts', () => {
       colorSlug: null,
       soldOut: false,
     }
-    vi.mocked(fetchProducts).mockResolvedValue({ status: 'OK', total: 24, items: [item] })
+    vi.mocked(fetchProducts).mockResolvedValue({ status: 'OK', total: 24, items: [item], filters: { categories: [], sizes: [], colors: [] } })
 
     render(await NewestProducts())
 

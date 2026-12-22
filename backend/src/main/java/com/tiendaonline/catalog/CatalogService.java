@@ -2,11 +2,14 @@ package com.tiendaonline.catalog;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,17 +21,75 @@ class CatalogService {
 	/** The id breaks ties, so the order never changes between two requests. */
 	private static final Sort NEWEST = Sort.by(Sort.Direction.DESC, "createdAt", "id");
 
+	/** Closed list of orders: the received text is never used to build the query. */
+	private static final Map<String, Sort> ORDERS = Map.of("price_asc", Sort.by("priceCents").and(NEWEST),
+			"price_desc", Sort.by(Sort.Direction.DESC, "priceCents").and(NEWEST));
+
 	private final ProductRepository products;
 
 	CatalogService(ProductRepository products) {
 		this.products = products;
 	}
 
-	ProductListResponse list(Section section, int limit) {
-		Page<Product> page = products.findAll(ProductSpecifications.inSection(section),
-				PageRequest.of(0, limit, NEWEST));
-		List<ProductSummary> items = page.getContent().stream().map(CatalogService::summarize).toList();
-		return new ProductListResponse(page.getTotalElements(), items);
+	/** What a listing is asked for. Empty lists and {@code null} mean no restriction. */
+	record ListingQuery(Section section, List<String> categories, List<String> sizes, List<String> colors,
+			Long minimumPriceCents, Long maximumPriceCents, String sort, int limit) {
+	}
+
+	ProductListResponse list(ListingQuery query) {
+		List<String> categories = known(query.categories(), products::knownCategories);
+		List<String> sizes = known(query.sizes(), products::knownSizes);
+		List<String> colors = known(query.colors(), products::knownColors);
+
+		Specification<Product> matching = ProductSpecifications.inSection(query.section())
+				.and(ProductSpecifications.inCategories(categories))
+				.and(ProductSpecifications.priceBetween(query.minimumPriceCents(), query.maximumPriceCents()))
+				.and(ProductSpecifications.offering(colors, sizes));
+		Sort order = query.sort() == null ? NEWEST : ORDERS.getOrDefault(query.sort(), NEWEST);
+		Page<Product> page = products.findAll(matching, PageRequest.of(0, query.limit(), order));
+
+		List<ProductSummary> items = page.getContent().stream()
+				.map(product -> summarize(product, colors, sizes)).toList();
+		return new ProductListResponse(page.getTotalElements(), items, options(query.section()));
+	}
+
+	/** The values that exist in the catalog; unknown ones are ignored (contracts/catalog-api.md). */
+	private static List<String> known(List<String> values, Function<List<String>, List<String>> search) {
+		return values.isEmpty() ? values : search.apply(values);
+	}
+
+	private ProductListResponse.FilterOptions options(Section section) {
+		List<Section> sections = section == null ? List.of(Section.values()) : List.of(section, Section.UNISEX);
+		return new ProductListResponse.FilterOptions(
+				products.categoriesIn(sections).stream()
+						.map(category -> new ProductListResponse.Option(category.getSlug(), category.getName()))
+						.toList(),
+				products.sizesIn(sections).stream().sorted(SizeOption.ORDER).map(SizeOption::size).distinct().toList(),
+				products.colorsIn(sections).stream()
+						.map(color -> new ProductListResponse.Option(color.getSlug(), color.getName()))
+						.toList());
+	}
+
+	/**
+	 * The card shows a color that matches the color and size filters, one with stock if any; it is
+	 * sold out when none of the filtered combinations has stock (RF-008). Without filters that is the
+	 * first color with stock.
+	 */
+	private static ProductSummary summarize(Product product, List<String> colors, List<String> sizes) {
+		List<ProductColor> matching = product.getColors().stream()
+				.filter(color -> colors.isEmpty() || colors.contains(color.getColor().getSlug()))
+				.filter(color -> sizes.isEmpty() || color.getVariants().stream().anyMatch(v -> sizes.contains(v.getSize())))
+				.toList();
+		Optional<ProductColor> available = matching.stream().filter(color -> hasStock(color, sizes)).findFirst();
+		Optional<ProductColor> shown = available.or(() -> matching.stream().findFirst());
+		return new ProductSummary(product.getSlug(), product.getName(), product.getPriceCents(),
+				shown.map(ProductColor::getImagePath).orElse(null),
+				shown.map(color -> color.getColor().getSlug()).orElse(null), available.isEmpty());
+	}
+
+	private static boolean hasStock(ProductColor color, List<String> sizes) {
+		return color.getVariants().stream()
+				.anyMatch(variant -> variant.isAvailable() && (sizes.isEmpty() || sizes.contains(variant.getSize())));
 	}
 
 	/** Empty when no product has exactly that address. */
@@ -50,19 +111,6 @@ class CatalogService {
 				color.getVariants().stream()
 						.map(variant -> new ProductDetailResponse.SizeAvailability(variant.getSize(), variant.isAvailable()))
 						.toList());
-	}
-
-	/** Shows the first color with stock or, if the product is sold out, the first color. */
-	private static ProductSummary summarize(Product product) {
-		Optional<ProductColor> available = product.getColors().stream().filter(CatalogService::hasStock).findFirst();
-		Optional<ProductColor> shown = available.or(() -> product.getColors().stream().findFirst());
-		return new ProductSummary(product.getSlug(), product.getName(), product.getPriceCents(),
-				shown.map(ProductColor::getImagePath).orElse(null),
-				shown.map(color -> color.getColor().getSlug()).orElse(null), available.isEmpty());
-	}
-
-	private static boolean hasStock(ProductColor color) {
-		return color.getVariants().stream().anyMatch(Variant::isAvailable);
 	}
 
 }

@@ -31,7 +31,11 @@ Valores desconocidos en `section`, `category`, `size`, `color` o `sort` se ignor
 ```
 
 - `filters`: opciones presentes en la sección o búsqueda, sin aplicar los demás filtros.
-- `colorSlug` e `imagePath`: el color filtrado (RF-008) o, sin filtro, el primero con stock.
+- `colorSlug` e `imagePath`: el color filtrado (RF-008); solo con filtro de talla, el primero con stock
+  en esa talla o, si ninguno, el primero que la ofrece; sin filtros, el primero con stock.
+- `soldOut`: con filtro de talla o color, se refiere a esas combinaciones.
+- `filters`: categorías en su orden; tallas XS a XL, luego cintura y «Única»; colores por nombre.
+- Un precio vacío equivale a no enviarlo.
 - Precio no numérico, negativo o mínimo mayor que máximo: **400** `INVALID_PRICE_RANGE`,
   «Revisa el rango de precios.»
 

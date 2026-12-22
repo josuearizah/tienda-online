@@ -31,3 +31,7 @@ export function soldOutMessage(sizes: { size: string; available: boolean }[]): s
   if (soldOut.length === 1) return `Uy, la ${soldOut[0]} voló: está agotada.`
   return `Agotadas: ${soldOut.slice(0, -1).join(', ')} y ${soldOut.at(-1)}.`
 }
+
+export const NO_RESULTS_MESSAGE = 'No hay prendas con esos filtros.'
+
+export const INVALID_PRICE_MESSAGE = 'Revisa el rango de precios.'

@@ -2,19 +2,9 @@
 
 import { type ReactNode, useId, useState } from 'react'
 import type { ProductColor } from '@/lib/catalog-api'
+import { swatch } from '@/lib/colors'
 import { soldOutMessage } from '@/lib/copy'
 import { ProductPhoto } from './product-photo'
-
-/** How each catalog color is painted; an unknown one is shown gray. */
-const SWATCHES: Record<string, string> = {
-  negro: '#0b0b0b',
-  blanco: '#ffffff',
-  gris: '#8d8d8d',
-  beige: '#d7c3a0',
-  'verde-oliva': '#59622f',
-  vinotinto: '#6d1f2e',
-  azul: '#3566b0',
-}
 
 /** The input covers its drawing, so clicks and focus reach a real radio button. */
 const RADIO = 'peer absolute inset-0 z-10 cursor-pointer appearance-none disabled:cursor-not-allowed'
@@ -78,7 +68,7 @@ export function ProductOptions({ slug, name, colors, initialColor, children, det
                     />
                     <span
                       className={`size-8 rounded-full border border-input peer-checked:ring-2 peer-checked:ring-accent-red peer-checked:ring-offset-2 peer-checked:ring-offset-black ${FOCUS}`}
-                      style={{ background: SWATCHES[option.slug] ?? '#8d8d8d' }}
+                      style={{ background: swatch(option.slug) }}
                     />
                   </label>
                 ))}

@@ -68,12 +68,12 @@ Empieza con HU-5 adelantada (T013), para que el indicador no desaparezca al camb
 
 **Prueba independiente**: combinar filtros, copiar la dirección y abrirla en otra pestaña.
 
-- [ ] T024 [HU3] Recorrido en `frontend/e2e/filters.spec.ts` (filtrar, ordenar, recargar y volver) y verlo fallar — RF: RF-010 — Hecho cuando: la prueba existe y está en rojo.
-- [ ] T025 [HU3] Prueba primero `TEST/ProductFilterIntegrationTest.java` (cada filtro, varios a la vez, talla y color en la misma variante, agotados, color mostrado, tres órdenes, precio inválido 400, valores desconocidos, textos de ataque, `filters`) — RF: RF-007, RF-008, RF-009, RNF-004 — Hecho cuando: las pruebas existen y fallan.
-- [ ] T026 [HU3] Implementar filtros y orden con Specification en `JAVA/ProductSpecifications.java` y `CatalogService.java` (D5) — RF: RF-007, RF-008, RF-009 — Hecho cuando: las pruebas de T025 pasan.
-- [ ] T027 [P] [HU3] Prueba primero y después `frontend/src/lib/catalog-params.ts` (leer y escribir la dirección, pesos a centavos, ignorar lo mal formado, límites de `pagina`, volver a página 1) — RF: RF-010 — Hecho cuando: la dirección y los filtros siempre coinciden.
-- [ ] T028 [HU3] Prueba primero y después `frontend/src/components/catalog/filters.tsx` (panel lateral en móvil, orden, rango de precios con aviso, «quitar filtros») — RF: RF-007, RF-009, RNF-001, RNF-002 — Hecho cuando: se filtra con ratón, dedo y teclado.
-- [ ] T029 [HU3] Prueba primero y después integrar filtros en `/hombre` y `/mujer`, con color filtrado en tarjeta y ficha — RF: RF-008, RF-010 — Hecho cuando: filtrar negro abre en negro y el recorrido de T024 pasa.
+- [X] T024 [HU3] Recorrido en `frontend/e2e/filters.spec.ts` (filtrar, ordenar, recargar y volver) y verlo fallar — RF: RF-010 — Hecho cuando: la prueba existe y está en rojo.
+- [X] T025 [HU3] Prueba primero `TEST/ProductFilterIntegrationTest.java` (cada filtro, varios a la vez, talla y color en la misma variante, agotados, color mostrado, tres órdenes, precio inválido 400, valores desconocidos, textos de ataque, `filters`) — RF: RF-007, RF-008, RF-009, RNF-004 — Hecho cuando: las pruebas existen y fallan.
+- [X] T026 [HU3] Implementar filtros y orden con Specification en `JAVA/ProductSpecifications.java` y `CatalogService.java` (D5) — RF: RF-007, RF-008, RF-009 — Hecho cuando: las pruebas de T025 pasan.
+- [X] T027 [P] [HU3] Prueba primero y después `frontend/src/lib/catalog-params.ts` (leer y escribir la dirección, pesos a centavos, ignorar lo mal formado, límites de `pagina`, volver a página 1) — RF: RF-010 — Hecho cuando: la dirección y los filtros siempre coinciden.
+- [X] T028 [HU3] Prueba primero y después `frontend/src/components/catalog/filters.tsx` (panel lateral en móvil, orden, rango de precios con aviso, «quitar filtros») — RF: RF-007, RF-009, RNF-001, RNF-002 — Hecho cuando: se filtra con ratón, dedo y teclado.
+- [X] T029 [HU3] Prueba primero y después integrar filtros en `/hombre` y `/mujer`, con color filtrado en tarjeta y ficha — RF: RF-008, RF-010 — Hecho cuando: filtrar negro abre en negro y el recorrido de T024 pasa.
 
 ## Fase 6: HU-4 Buscar por nombre (P2)
 
