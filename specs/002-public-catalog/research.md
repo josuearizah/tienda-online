@@ -9,7 +9,7 @@ junto con el plan.
   `frontend/public/products/CREDITS.md`.
 - `LICENSE` reserva todos los derechos: se añade que las fotos de terceros conservan su propia
   licencia.
-- **Descartado**: almacén externo (cuenta y claves). La spec 004 decide las subidas.
+- **Descartado**: almacén externo (cuenta y claves). La spec de administración de productos decide las subidas.
 
 ## D2. Componentes: shadcn/ui **(aprobada)** — RNF-001, RNF-002
 - **Decisión**: se añaden solo los componentes usados (botón, casilla, campo, selector, grupo de

@@ -6,6 +6,7 @@
 El backend gana un módulo `catalog` (tablas, datos de ejemplo y dos consultas de solo lectura). El
 frontend gana portada de tienda, listados, búsqueda, ficha y `/estado`, con la marca RG4L Urban
 diseñada con Impeccable. Decisiones en [research.md](./research.md).
+Esta spec entrega la base visual; el rediseño y las animaciones van en una spec de diseño posterior.
 
 ## Contexto técnico
 **Lenguaje**: Java 21; TypeScript 5 sobre Node.js 24.

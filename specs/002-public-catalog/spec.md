@@ -12,6 +12,7 @@
 
 ### Sesión 2026-12-22
 
+- P: ¿El rediseño visual entra en esta spec? → R: No. Va en una spec de diseño posterior; esta entrega el catálogo funcionando con la base visual actual.
 - P: Tras pulsar «Ver más», sin abrir ningún producto, ¿qué hace «atrás»? → R: Sale del listado; no deshace el «Ver más».
 
 ### Sesión 2026-12-21
@@ -163,7 +164,7 @@ Como persona que evalúa el portafolio, quiero seguir pudiendo comprobar el esta
 - **RNF-003 (Rendimiento)**: La portada, los listados y la ficha DEBEN mostrarse en menos de 3 segundos con conexión móvil estándar.
 - **RNF-004 (Inyección SQL)**: La búsqueda, los filtros, el orden y las direcciones de producto NO DEBEN poder alterar las consultas a los datos.
 - **RNF-005 (XSS)**: Ningún texto escrito por el visitante ni contenido del catálogo DEBE ejecutarse como código en la página.
-- **RNF-006 (Diseño de marca)**: El diseño de RG4L Urban se define con Impeccable y la persona responsable lo aprueba con capturas.
+- **RNF-006 (Diseño de marca)**: La base visual de RG4L Urban se define con Impeccable y la persona responsable la aprueba con capturas.
 - **RNF-007 (Pruebas)**: Las pruebas de lógica y flujos DEBEN escribirse antes del código y verse fallar primero.
 
 ### Entidades clave
@@ -186,8 +187,11 @@ Como persona que evalúa el portafolio, quiero seguir pudiendo comprobar el esta
 ## Fuera de alcance
 
 - Cuentas, carrito, pedidos y pagos.
-- Crear o editar productos y stock (spec 004).
-- Cabeceras de seguridad (spec 003).
+- Crear o editar productos y stock (spec de administración de productos).
+- Cabeceras de seguridad (spec de cuentas).
+- Rediseño visual, animaciones y bloques nuevos en la portada, los listados y la ficha, y cambiar
+  las fotos de productos unisex: spec de diseño, posterior a esta. Esta spec usa la base visual
+  actual de `DESIGN.md`.
 - Ofertas y descuentos: en una spec posterior, aún sin asignar.
 - Cambiar el nombre de paquetes, bases de datos o repositorio.
 

@@ -1,7 +1,7 @@
 # Diseño de RG4L Urban
 
-**Estado**: base **provisional**, aprobada el 2026-12-21. Se revisa con las pantallas reales en
-celular y PC (T036 de la spec 002). Referencia visual: la «mezcla 1», gótico urbano con toques de
+**Estado**: base **provisional**, aprobada el 2026-12-21. La revisa y cambia la spec de diseño,
+posterior a la 002. Referencia visual: la «mezcla 1», gótico urbano con toques de
 grafiti.
 
 ## Idea

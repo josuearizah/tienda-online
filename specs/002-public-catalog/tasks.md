@@ -88,7 +88,7 @@ Empieza con HU-5 adelantada (T013), para que el indicador no desaparezca al camb
 
 - [ ] T034 Seguir quickstart.md completo, con el backend detenido incluido — RF: RF-001 a RF-017 — Hecho cuando: cada paso da el resultado esperado o queda anotado.
 - [ ] T035 Lighthouse (accesibilidad y modo móvil) en portada, listado y ficha, teclado y capturas a 320 px, escritorio y zoom 200 % — RF: RNF-001, RNF-002, RNF-003 — Hecho cuando: no hay errores A ni AA y cargan en menos de 3 s.
-- [ ] T036 [Responsable] Revisar las capturas; incluye decidir si se cambian las fotos de los unisex con modelo hombre que salen en `/mujer` — RF: RNF-002, RNF-006 — Hecho cuando: apruebas el aspecto o pides cambios.
+- [ ] T036 [Responsable] Revisar en las capturas que todo funciona con la base visual actual (el rediseño es de la spec de diseño) — RF: RNF-002, RNF-006 — Hecho cuando: apruebas el funcionamiento; los cambios de aspecto van a la spec de diseño.
 - [ ] T037 Actualizar `README.md` (marca, catálogo, pruebas) y `LICENSE` (fotos de terceros) — RF: RF-001, RF-015 — Hecho cuando: el repositorio describe la tienda real y sus fotos.
 - [ ] T038 Comprobar que no hay secretos ni `dangerouslySetInnerHTML`, y ejecutar todas las pruebas — RF: RNF-004, RNF-005, RNF-007 — Hecho cuando: todo en verde, con los resultados informados.
 - [ ] T039 Con tu permiso, `push` y pull request — RF: RF-001 — Hecho cuando: `backend`, `frontend` y `e2e` están en verde.

@@ -25,5 +25,5 @@ Migraciones: `V2__catalog_schema.sql` (tablas y extensión `unaccent`) y `V3__de
 - Talla y color filtrados juntos deben coincidir en la misma variante.
 - La API solo dice si hay disponibilidad, nunca cuántas unidades.
 - **Sección**: Hombre muestra `MEN` y `UNISEX`; Mujer, `WOMEN` y `UNISEX`.
-- Las reglas de tallas y unisex las comprueba una prueba sobre los datos de ejemplo. La spec 004
+- Las reglas de tallas y unisex las comprueba una prueba sobre los datos de ejemplo. La spec de administración de productos
   tendrá que validarlas al crear y editar productos.
