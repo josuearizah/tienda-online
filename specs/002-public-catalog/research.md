@@ -67,3 +67,5 @@ junto con el plan.
 - La herramienta intenta instalar el paquete `cn`, que no está aprobado. Tras cada
   `npx shadcn add`, cambiar el `import` a `@/lib/utils` y ejecutar `npm uninstall cn`.
 - `@playwright/test` 1.66.1 con Chromium (T002).
+- Diseño (T010 y T011): base provisional en `DESIGN.md`. Letras aprobadas el 2026-12-21: Pirata One,
+  Rubik Wet Paint, Anton y Archivo, desde Google Fonts con `next/font`, sin librerías nuevas.
