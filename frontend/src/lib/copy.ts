@@ -22,3 +22,12 @@ export const TEMPORARY_PROBLEM_MESSAGE = 'Hay un problema temporal. Inténtalo d
 export const HOME_HEADLINE = 'Lo más nuevo,'
 
 export const HOME_HEADLINE_ACCENT = 'parce'
+
+/** What to say about the sold out sizes of a color, or nothing when all are in stock. */
+export function soldOutMessage(sizes: { size: string; available: boolean }[]): string | null {
+  const soldOut = sizes.filter((size) => !size.available).map((size) => size.size)
+  if (soldOut.length === 0) return null
+  if (soldOut.length === sizes.length) return 'Color agotado.'
+  if (soldOut.length === 1) return `Uy, la ${soldOut[0]} voló: está agotada.`
+  return `Agotadas: ${soldOut.slice(0, -1).join(', ')} y ${soldOut.at(-1)}.`
+}

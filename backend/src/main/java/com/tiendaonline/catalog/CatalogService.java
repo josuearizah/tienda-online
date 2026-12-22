@@ -1,6 +1,7 @@
 package com.tiendaonline.catalog;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 import org.springframework.data.domain.Page;
@@ -28,6 +29,27 @@ class CatalogService {
 				PageRequest.of(0, limit, NEWEST));
 		List<ProductSummary> items = page.getContent().stream().map(CatalogService::summarize).toList();
 		return new ProductListResponse(page.getTotalElements(), items);
+	}
+
+	/** Empty when no product has exactly that address. */
+	Optional<ProductDetailResponse> detail(String slug) {
+		return products.findBySlug(slug).map(CatalogService::describe);
+	}
+
+	private static ProductDetailResponse describe(Product product) {
+		return new ProductDetailResponse(product.getSlug(), product.getName(), product.getDescription(),
+				product.getPriceCents(),
+				new ProductDetailResponse.CategoryRef(product.getCategory().getSlug(), product.getCategory().getName()),
+				product.getSection().name().toLowerCase(Locale.ROOT),
+				product.getColors().stream().map(CatalogService::describe).toList());
+	}
+
+	private static ProductDetailResponse.ColorDetail describe(ProductColor color) {
+		return new ProductDetailResponse.ColorDetail(color.getColor().getSlug(), color.getColor().getName(),
+				color.getImagePath(),
+				color.getVariants().stream()
+						.map(variant -> new ProductDetailResponse.SizeAvailability(variant.getSize(), variant.isAvailable()))
+						.toList());
 	}
 
 	/** Shows the first color with stock or, if the product is sold out, the first color. */

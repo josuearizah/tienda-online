@@ -12,6 +12,27 @@ export type ProductSummary = {
   soldOut: boolean
 }
 
+export type ProductColor = {
+  slug: string
+  name: string
+  imagePath: string | null
+  sizes: { size: string; available: boolean }[]
+}
+
+export type Product = {
+  slug: string
+  name: string
+  description: string
+  priceCents: number
+  category: { slug: string; name: string }
+  colors: ProductColor[]
+}
+
+export type ProductResult =
+  | { status: 'OK'; product: Product }
+  | { status: 'NOT_FOUND' }
+  | { status: 'UNAVAILABLE'; cause: CatalogCause }
+
 export type ProductQuery = { section?: 'men' | 'women'; limit?: number }
 
 export type CatalogCause = 'timeout' | 'network' | 'invalid-response' | 'configuration' | `http-${number}`
@@ -29,49 +50,62 @@ type Options = { baseUrl?: string; fetchImpl?: typeof fetch; timeoutMs?: number 
  * Call `await connection()` before this, so the catch below never swallows the errors Next.js
  * throws to stop a prerender.
  */
-export async function fetchProducts(query: ProductQuery = {}, options: Options = {}): Promise<ProductsResult> {
-  const result = await requestProducts(query, options)
-  if (result.status === 'UNAVAILABLE') {
-    console.warn(
-      `Lectura del catálogo fallida: pieza=backend, causa=${result.cause}, hora=${new Date().toISOString()}`,
-    )
-  }
-  return result
-}
-
-async function requestProducts(
-  { section, limit }: ProductQuery,
-  { baseUrl, fetchImpl = fetch, timeoutMs = CATALOG_TIMEOUT_MS }: Options,
-): Promise<ProductsResult> {
-  let url: string
-  try {
-    url = `${baseUrl ?? getBackendUrl()}/api/products`
-  } catch {
-    return { status: 'UNAVAILABLE', cause: 'configuration' }
-  }
-
+export async function fetchProducts({ section, limit }: ProductQuery = {}, options: Options = {}): Promise<ProductsResult> {
   const params = new URLSearchParams()
   if (section) params.set('section', section)
   if (limit !== undefined) params.set('limit', String(limit))
-  if (params.size > 0) url += `?${params}`
+
+  const answer = await request(params.size > 0 ? `?${params}` : '', options)
+  if ('cause' in answer) return unavailable(answer.cause)
+  if (answer.httpStatus !== 200) return unavailable(`http-${answer.httpStatus}`)
+  if (!isProductList(answer.body)) return unavailable('invalid-response')
+  return { status: 'OK', total: answer.body.total, items: answer.body.items }
+}
+
+/** Addresses the catalog can have; anything else is not even sent to the backend. */
+const SLUG = /^[a-z0-9-]+$/
+
+/** Asks the backend GET /api/products/{slug}, with the same rules as fetchProducts. */
+export async function fetchProduct(slug: string, options: Options = {}): Promise<ProductResult> {
+  if (!SLUG.test(slug)) return { status: 'NOT_FOUND' }
+
+  const answer = await request(`/${slug}`, options)
+  if ('cause' in answer) return unavailable(answer.cause)
+  if (answer.httpStatus === 404) return { status: 'NOT_FOUND' }
+  if (answer.httpStatus !== 200) return unavailable(`http-${answer.httpStatus}`)
+  if (!isProductDetail(answer.body)) return unavailable('invalid-response')
+  return { status: 'OK', product: answer.body }
+}
+
+function unavailable(cause: CatalogCause): { status: 'UNAVAILABLE'; cause: CatalogCause } {
+  console.warn(`Lectura del catálogo fallida: pieza=backend, causa=${cause}, hora=${new Date().toISOString()}`)
+  return { status: 'UNAVAILABLE', cause }
+}
+
+/** The HTTP status and body of a read, or why there is none. The body is only read when it is 200. */
+async function request(
+  path: string,
+  { baseUrl, fetchImpl = fetch, timeoutMs = CATALOG_TIMEOUT_MS }: Options,
+): Promise<{ httpStatus: number; body?: unknown } | { cause: CatalogCause }> {
+  let url: string
+  try {
+    url = `${baseUrl ?? getBackendUrl()}/api/products${path}`
+  } catch {
+    return { cause: 'configuration' }
+  }
 
   try {
     const response = await fetchImpl(url, { cache: 'no-store', signal: AbortSignal.timeout(timeoutMs) })
-    if (!response.ok) {
-      return { status: 'UNAVAILABLE', cause: `http-${response.status}` }
+    if (response.status !== 200) {
+      return { httpStatus: response.status }
     }
-
-    const body: unknown = await response.json()
-    if (!isProductList(body)) {
-      return { status: 'UNAVAILABLE', cause: 'invalid-response' }
-    }
-    return { status: 'OK', total: body.total, items: body.items }
+    return { httpStatus: 200, body: await response.json() }
   } catch (error) {
     // Checked by name, not by class: DOMException can come from different realms (Node, jsdom).
     if (isRecord(error) && error.name === 'TimeoutError') {
-      return { status: 'UNAVAILABLE', cause: 'timeout' }
+      return { cause: 'timeout' }
     }
-    return { status: 'UNAVAILABLE', cause: error instanceof SyntaxError ? 'invalid-response' : 'network' }
+    return { cause: error instanceof SyntaxError ? 'invalid-response' : 'network' }
   }
 }
 
@@ -97,4 +131,29 @@ function isProduct(value: unknown): value is ProductSummary {
 
 function isProductList(body: unknown): body is { total: number; items: ProductSummary[] } {
   return isRecord(body) && typeof body.total === 'number' && Array.isArray(body.items) && body.items.every(isProduct)
+}
+
+function isColor(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    typeof value.slug === 'string' &&
+    typeof value.name === 'string' &&
+    isTextOrNull(value.imagePath) &&
+    Array.isArray(value.sizes) &&
+    value.sizes.every((s) => isRecord(s) && typeof s.size === 'string' && typeof s.available === 'boolean')
+  )
+}
+
+function isProductDetail(value: unknown): value is Product {
+  return (
+    isRecord(value) &&
+    typeof value.slug === 'string' &&
+    typeof value.name === 'string' &&
+    typeof value.description === 'string' &&
+    typeof value.priceCents === 'number' &&
+    isRecord(value.category) &&
+    typeof value.category.name === 'string' &&
+    Array.isArray(value.colors) &&
+    value.colors.every(isColor)
+  )
 }

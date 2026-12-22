@@ -59,10 +59,10 @@ Empieza con HU-5 adelantada (T013), para que el indicador no desaparezca al camb
 
 **Prueba independiente**: abrir un producto, cambiar de color y revisar las tallas.
 
-- [ ] T020 [HU2] Recorrido en `frontend/e2e/product.spec.ts` (de la portada a una ficha en 3 pasos o menos, cambiar color, recargar, producto inexistente y volver atrás tras «Ver más») y verlo fallar — RF: RF-010, RF-012 — Hecho cuando: la prueba existe y está en rojo.
-- [ ] T021 [HU2] Prueba primero `TEST/ProductDetailIntegrationTest.java` (disponibilidad por talla sin revelar cantidades, 404 `PRODUCT_NOT_FOUND`, `slug` con texto de ataque) y después `GET /api/products/{slug}` en `JAVA/` — RF: RF-012, RF-013, RNF-004 — Hecho cuando: el servidor entrega la ficha completa.
-- [ ] T022 [HU2] Prueba primero y después `frontend/src/components/catalog/product-options.tsx` (color, talla sin preselección, «agotado» con texto, `?color=`, teclado) — RF: RF-012, RF-013, RNF-001 — Hecho cuando: cambiar de color cambia foto y tallas.
-- [ ] T023 [HU2] Prueba primero y después `frontend/src/app/producto/[slug]/page.tsx` con «no encontrada», problema temporal y título propio; enlazar las tarjetas — RF: RF-012, RF-016 — Hecho cuando: se abre la ficha desde un listado y el recorrido de T020 pasa.
+- [X] T020 [HU2] Recorrido en `frontend/e2e/product.spec.ts` (de la portada a una ficha en 3 pasos o menos, cambiar color, recargar, producto inexistente y volver atrás tras «Ver más») y verlo fallar — RF: RF-010, RF-012 — Hecho cuando: la prueba existe y está en rojo.
+- [X] T021 [HU2] Prueba primero `TEST/ProductDetailIntegrationTest.java` (disponibilidad por talla sin revelar cantidades, 404 `PRODUCT_NOT_FOUND`, `slug` con texto de ataque) y después `GET /api/products/{slug}` en `JAVA/` — RF: RF-012, RF-013, RNF-004 — Hecho cuando: el servidor entrega la ficha completa.
+- [X] T022 [HU2] Prueba primero y después `frontend/src/components/catalog/product-options.tsx` (color, talla sin preselección, «agotado» con texto, `?color=`, teclado) — RF: RF-012, RF-013, RNF-001 — Hecho cuando: cambiar de color cambia foto y tallas.
+- [X] T023 [HU2] Prueba primero y después `frontend/src/app/producto/[slug]/page.tsx` con «no encontrada», problema temporal y título propio; enlazar las tarjetas — RF: RF-012, RF-016 — Hecho cuando: se abre la ficha desde un listado y el recorrido de T020 pasa.
 
 ## Fase 5: HU-3 Filtrar y ordenar (P2)
 

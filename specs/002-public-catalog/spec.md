@@ -12,6 +12,9 @@
 
 ### Sesión 2026-12-22
 
+- P: Tras cambiar de color en la ficha, ¿qué hace «atrás»? → R: Vuelve a la página anterior; cambiar de color no crea pasos en el historial.
+- P: ¿Qué pasa con la talla elegida al cambiar de color? → R: Se conserva si en el nuevo color hay stock; si no, queda sin talla.
+- P: ¿Cómo se avisan varias tallas agotadas? → R: En texto claro: «Agotadas: S y M» o «Color agotado».
 - P: ¿El rediseño visual entra en esta spec? → R: No. Va en una spec de diseño posterior; esta entrega el catálogo funcionando con la base visual actual.
 - P: Tras pulsar «Ver más», sin abrir ningún producto, ¿qué hace «atrás»? → R: Sale del listado; no deshace el «Ver más».
 

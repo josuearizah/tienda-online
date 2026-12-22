@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
-import { CATALOG_TIMEOUT_MS, fetchProducts } from './catalog-api'
+import { CATALOG_TIMEOUT_MS, fetchProduct, fetchProducts } from './catalog-api'
 
 const baseUrl = 'https://backend.example.test'
 
@@ -120,5 +120,61 @@ describe('fetchProducts', () => {
     expect(console.warn).toHaveBeenCalledExactlyOnceWith(
       'Lectura del catálogo fallida: pieza=backend, causa=http-500, hora=2026-01-02T03:04:05.000Z',
     )
+  })
+})
+
+const product = {
+  slug: 'gorra-cumbre',
+  name: 'Gorra Cumbre',
+  description: 'Gorra de seis paneles.',
+  priceCents: 4_990_000,
+  category: { slug: 'accesorios', name: 'Accesorios' },
+  section: 'unisex',
+  colors: [{ slug: 'negro', name: 'Negro', imagePath: '/products/g.webp', sizes: [{ size: 'Única', available: true }] }],
+}
+
+describe('fetchProduct', () => {
+  test('asks for one product by its address, without cache', async () => {
+    let requested: { url: string; cache?: RequestCache } = { url: '' }
+    const fetchImpl: typeof fetch = async (input, init) => {
+      requested = { url: String(input), cache: init?.cache }
+      return new Response(JSON.stringify(product))
+    }
+
+    const result = await fetchProduct('gorra-cumbre', { baseUrl, fetchImpl })
+
+    expect(requested).toEqual({ url: `${baseUrl}/api/products/gorra-cumbre`, cache: 'no-store' })
+    expect(result).toEqual({ status: 'OK', product })
+  })
+
+  test('says it does not exist on a 404, without logging a failure', async () => {
+    const result = await fetchProduct('no-existe', { baseUrl, fetchImpl: respondWith(404, {}) })
+
+    expect(result).toEqual({ status: 'NOT_FOUND' })
+    expect(console.warn).not.toHaveBeenCalled()
+  })
+
+  test.each(['..', 'a/b', 'a?b=1', "' OR '1'='1", 'MAYUSCULAS', ''])(
+    'does not even ask the backend for the address %j',
+    async (slug) => {
+      const fetchImpl = vi.fn()
+
+      const result = await fetchProduct(slug, { baseUrl, fetchImpl })
+
+      expect(result).toEqual({ status: 'NOT_FOUND' })
+      expect(fetchImpl).not.toHaveBeenCalled()
+    },
+  )
+
+  test.each([
+    ['an HTTP error', respondWith(500, {}), 'http-500'],
+    ['a body without colors', respondWith(200, { ...product, colors: undefined }), 'invalid-response'],
+    ['a broken size', respondWith(200, { ...product, colors: [{ slug: 'x', name: 'X', imagePath: null, sizes: [{}] }] }), 'invalid-response'],
+    ['no connection', (async () => Promise.reject(new TypeError('fetch failed'))) as typeof fetch, 'network'],
+  ])('is unavailable and logs it on %s', async (_case, fetchImpl, cause) => {
+    const result = await fetchProduct('gorra-cumbre', { baseUrl, fetchImpl })
+
+    expect(result).toEqual({ status: 'UNAVAILABLE', cause })
+    expect(console.warn).toHaveBeenCalledOnce()
   })
 })

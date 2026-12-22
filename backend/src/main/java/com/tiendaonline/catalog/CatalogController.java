@@ -2,18 +2,25 @@ package com.tiendaonline.catalog;
 
 import java.math.BigInteger;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.tiendaonline.shared.api.ApiError;
+
 /**
- * GET /api/products (contracts/catalog-api.md). Reads the parameters; the rules live in
+ * GET /api/products and GET /api/products/{slug} (contracts/catalog-api.md). Reads the parameters; the rules live in
  * {@link CatalogService}.
  */
 @RestController
 @RequestMapping("/api/products")
 class CatalogController {
+
+	static final ApiError PRODUCT_NOT_FOUND = new ApiError("PRODUCT_NOT_FOUND", "No encontramos ese producto.");
 
 	private static final int DEFAULT_LIMIT = 12;
 
@@ -29,6 +36,12 @@ class CatalogController {
 	ProductListResponse list(@RequestParam(required = false) String section,
 			@RequestParam(required = false) String limit) {
 		return catalog.list(parseSection(section), parseLimit(limit));
+	}
+
+	@GetMapping("/{slug}")
+	ResponseEntity<?> detail(@PathVariable String slug) {
+		return catalog.detail(slug).<ResponseEntity<?>>map(ResponseEntity::ok)
+				.orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).body(PRODUCT_NOT_FOUND));
 	}
 
 	/** An unknown section is ignored, so the whole store is listed. */
