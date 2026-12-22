@@ -10,6 +10,10 @@
 
 ## Aclaraciones
 
+### Sesión 2026-12-22
+
+- P: Tras pulsar «Ver más», sin abrir ningún producto, ¿qué hace «atrás»? → R: Sale del listado; no deshace el «Ver más».
+
 ### Sesión 2026-12-21
 
 - P: ¿Qué nombre ve el visitante? → R: «RG4L Urban». Solo cambia lo visible (interfaz, títulos y README); paquetes, bases de datos y repositorio siguen como TiendaOnline.

@@ -23,6 +23,6 @@ export default defineConfig({
     env: { BACKEND_URL: process.env.BACKEND_URL ?? "http://localhost:8080" },
     url: BASE_URL,
     reuseExistingServer: false,
-    timeout: 180_000,
+    timeout: 300_000,
   },
 });

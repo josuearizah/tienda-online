@@ -15,6 +15,7 @@ Solo la llama el servidor del frontend. Errores con `code` en inglés y `message
 | `limit` | 1 a 240 | 12 |
 
 Un `limit` menor que 1 o mayor que 240 se ajusta al mínimo o al máximo.
+Si no es un número entero, se usa 12.
 
 Valores desconocidos en `section`, `category`, `size`, `color` o `sort` se ignoran.
 

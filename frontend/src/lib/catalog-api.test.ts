@@ -1,0 +1,124 @@
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { CATALOG_TIMEOUT_MS, fetchProducts } from './catalog-api'
+
+const baseUrl = 'https://backend.example.test'
+
+const item = {
+  slug: 'gorra-cumbre',
+  name: 'Gorra Cumbre',
+  priceCents: 4_990_000,
+  imagePath: '/products/gorra-cumbre-negro.webp',
+  colorSlug: 'negro',
+  soldOut: false,
+}
+
+function respondWith(status: number, body: unknown): typeof fetch {
+  return async () => new Response(JSON.stringify(body), { status })
+}
+
+function emptyList(onRequest: (url: string, init?: RequestInit) => void): typeof fetch {
+  return async (input, init) => {
+    onRequest(String(input), init)
+    return new Response(JSON.stringify({ total: 0, items: [] }))
+  }
+}
+
+beforeEach(() => {
+  vi.spyOn(console, 'warn').mockImplementation(() => {})
+})
+
+afterEach(() => {
+  vi.restoreAllMocks()
+  vi.unstubAllEnvs()
+  vi.useRealTimers()
+})
+
+describe('fetchProducts', () => {
+  test('waits at most 10 seconds for the backend by default', () => {
+    expect(CATALOG_TIMEOUT_MS).toBe(10_000)
+  })
+
+  test('asks for the section and limit, without cache', async () => {
+    let requested: { url: string; cache?: RequestCache } = { url: '' }
+    const fetchImpl = emptyList((url, init) => {
+      requested = { url, cache: init?.cache }
+    })
+
+    await fetchProducts({ section: 'women', limit: 24 }, { baseUrl, fetchImpl })
+
+    expect(requested).toEqual({ url: `${baseUrl}/api/products?section=women&limit=24`, cache: 'no-store' })
+  })
+
+  test('asks for the whole store when there are no parameters', async () => {
+    let requested = ''
+    const fetchImpl = emptyList((url) => {
+      requested = url
+    })
+
+    await fetchProducts({}, { baseUrl, fetchImpl })
+
+    expect(requested).toBe(`${baseUrl}/api/products`)
+  })
+
+  test('returns the products and the total, without logging anything', async () => {
+    const fetchImpl = respondWith(200, { total: 16, items: [item] })
+
+    const result = await fetchProducts({}, { baseUrl, fetchImpl })
+
+    expect(result).toEqual({ status: 'OK', total: 16, items: [item] })
+    expect(console.warn).not.toHaveBeenCalled()
+  })
+
+  test('accepts a product without photo', async () => {
+    const withoutPhoto = { ...item, imagePath: null, colorSlug: null, soldOut: true }
+    const fetchImpl = respondWith(200, { total: 1, items: [withoutPhoto] })
+
+    const result = await fetchProducts({}, { baseUrl, fetchImpl })
+
+    expect(result).toMatchObject({ status: 'OK', items: [withoutPhoto] })
+  })
+
+  test.each([
+    ['an HTTP error', respondWith(503, { code: 'X' }), 'http-503'],
+    ['a body without items', respondWith(200, { total: 1 }), 'invalid-response'],
+    ['a broken item', respondWith(200, { total: 1, items: [{ slug: 'x' }] }), 'invalid-response'],
+    ['text that is not JSON', (async () => new Response('<html>')) as typeof fetch, 'invalid-response'],
+    ['no connection', (async () => Promise.reject(new TypeError('fetch failed'))) as typeof fetch, 'network'],
+  ])('is unavailable on %s', async (_case, fetchImpl, cause) => {
+    const result = await fetchProducts({}, { baseUrl, fetchImpl })
+
+    expect(result).toEqual({ status: 'UNAVAILABLE', cause })
+    expect(console.warn).toHaveBeenCalledOnce()
+  })
+
+  test('is unavailable when the backend takes longer than the time limit', async () => {
+    const neverAnswers: typeof fetch = (_input, init) =>
+      new Promise((_resolve, reject) => {
+        init?.signal?.addEventListener('abort', () => reject(init.signal?.reason))
+      })
+
+    const result = await fetchProducts({}, { baseUrl, fetchImpl: neverAnswers, timeoutMs: 20 })
+
+    expect(result).toEqual({ status: 'UNAVAILABLE', cause: 'timeout' })
+  })
+
+  test('is unavailable, without throwing, when the backend address is missing in production', async () => {
+    // Outside production the address falls back to the local backend (env.ts).
+    vi.stubEnv('NODE_ENV', 'production')
+    vi.stubEnv('BACKEND_URL', '')
+
+    const result = await fetchProducts()
+
+    expect(result).toEqual({ status: 'UNAVAILABLE', cause: 'configuration' })
+  })
+
+  test('logs the cause and the time, but not the address nor what was asked', async () => {
+    vi.useFakeTimers({ now: new Date('2026-01-02T03:04:05Z') })
+
+    await fetchProducts({ section: 'men' }, { baseUrl, fetchImpl: respondWith(500, {}) })
+
+    expect(console.warn).toHaveBeenCalledExactlyOnceWith(
+      'Lectura del catálogo fallida: pieza=backend, causa=http-500, hora=2026-01-02T03:04:05.000Z',
+    )
+  })
+})

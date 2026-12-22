@@ -47,13 +47,13 @@ prueba y se ve fallar; lo visual se verifica con capturas y tu revisión.
 
 Empieza con HU-5 adelantada (T013), para que el indicador no desaparezca al cambiar la portada.
 
-- [ ] T013 [HU5] Prueba primero (página y `frontend/e2e/smoke.spec.ts` sobre `/estado`) y después `frontend/src/app/estado/page.tsx` con `system-status.tsx` — RF: RF-003 — Hecho cuando: el indicador de la spec 001 funciona en `/estado`.
-- [ ] T014 [HU1] Recorrido en `frontend/e2e/browse.spec.ts` (portada, sección y «Ver más») y verlo fallar — RF: RF-002, RF-006 — Hecho cuando: la prueba existe y está en rojo.
-- [ ] T015 [HU1] Prueba primero `TEST/ProductListIntegrationTest.java` (sección, unisex, novedades primero, `limit` y sus extremos, `total`, `soldOut`) y después el listado en `JAVA/CatalogController.java` y `CatalogService.java` según contracts/catalog-api.md — RF: RF-002, RF-004, RF-005, RF-006 — Hecho cuando: el servidor entrega los productos de cada sección.
-- [ ] T016 [P] [HU1] Prueba primero y después `frontend/src/lib/money.ts` (centavos a pesos) y `frontend/src/lib/catalog-api.ts` (espera máxima de 10 s, sin lanzar errores, registra causa y hora del fallo sin datos sensibles, D9) — RF: RF-005 — Hecho cuando: la tienda pide productos, distingue un fallo y lo registra.
-- [ ] T017 [HU1] Prueba primero y después `frontend/src/components/catalog/product-card.tsx` y `product-grid.tsx` (foto o marcador con texto alternativo, precio, «agotado», lista vacía y problema temporal) — RF: RF-005 — Hecho cuando: las tarjetas se ven bien y avisan de los fallos en español.
-- [ ] T018 [HU1] Prueba primero y después `frontend/src/app/hombre/page.tsx` y `mujer/page.tsx` con «Ver más» y `?pagina=` (D10) — RF: RF-004, RF-006, RF-016 — Hecho cuando: se ven 12 y el botón añade más.
-- [ ] T019 [HU1] Prueba primero y después la portada en `frontend/src/app/page.tsx`: accesos y 4 productos nuevos, sin el indicador — RF: RF-002, RF-003 — Hecho cuando: la portada es de tienda y el recorrido de T014 pasa.
+- [X] T013 [HU5] Prueba primero (página y `frontend/e2e/smoke.spec.ts` sobre `/estado`) y después `frontend/src/app/estado/page.tsx` con `system-status.tsx` — RF: RF-003 — Hecho cuando: el indicador de la spec 001 funciona en `/estado`.
+- [X] T014 [HU1] Recorrido en `frontend/e2e/browse.spec.ts` (portada, sección y «Ver más») y verlo fallar — RF: RF-002, RF-006 — Hecho cuando: la prueba existe y está en rojo.
+- [X] T015 [HU1] Prueba primero `TEST/ProductListIntegrationTest.java` (sección, unisex, novedades primero, `limit` y sus extremos, `total`, `soldOut`) y después el listado en `JAVA/CatalogController.java` y `CatalogService.java` según contracts/catalog-api.md — RF: RF-002, RF-004, RF-005, RF-006 — Hecho cuando: el servidor entrega los productos de cada sección.
+- [X] T016 [P] [HU1] Prueba primero y después `frontend/src/lib/money.ts` (centavos a pesos) y `frontend/src/lib/catalog-api.ts` (espera máxima de 10 s, sin lanzar errores, registra causa y hora del fallo sin datos sensibles, D9) — RF: RF-005 — Hecho cuando: la tienda pide productos, distingue un fallo y lo registra.
+- [X] T017 [HU1] Prueba primero y después `frontend/src/components/catalog/product-card.tsx` y `product-grid.tsx` (foto o marcador con texto alternativo, precio, «agotado», lista vacía y problema temporal) — RF: RF-005 — Hecho cuando: las tarjetas se ven bien y avisan de los fallos en español.
+- [X] T018 [HU1] Prueba primero y después `frontend/src/app/hombre/page.tsx` y `mujer/page.tsx` con «Ver más» y `?pagina=` (D10) — RF: RF-004, RF-006, RF-016 — Hecho cuando: se ven 12 y el botón añade más.
+- [X] T019 [HU1] Prueba primero y después la portada en `frontend/src/app/page.tsx`: accesos y 4 productos nuevos, sin el indicador — RF: RF-002, RF-003 — Hecho cuando: la portada es de tienda y el recorrido de T014 pasa.
 
 ## Fase 4: HU-2 Ficha de producto (P1)
 
@@ -88,7 +88,7 @@ Empieza con HU-5 adelantada (T013), para que el indicador no desaparezca al camb
 
 - [ ] T034 Seguir quickstart.md completo, con el backend detenido incluido — RF: RF-001 a RF-017 — Hecho cuando: cada paso da el resultado esperado o queda anotado.
 - [ ] T035 Lighthouse (accesibilidad y modo móvil) en portada, listado y ficha, teclado y capturas a 320 px, escritorio y zoom 200 % — RF: RNF-001, RNF-002, RNF-003 — Hecho cuando: no hay errores A ni AA y cargan en menos de 3 s.
-- [ ] T036 [Responsable] Revisar las capturas — RF: RNF-002, RNF-006 — Hecho cuando: apruebas el aspecto o pides cambios.
+- [ ] T036 [Responsable] Revisar las capturas; incluye decidir si se cambian las fotos de los unisex con modelo hombre que salen en `/mujer` — RF: RNF-002, RNF-006 — Hecho cuando: apruebas el aspecto o pides cambios.
 - [ ] T037 Actualizar `README.md` (marca, catálogo, pruebas) y `LICENSE` (fotos de terceros) — RF: RF-001, RF-015 — Hecho cuando: el repositorio describe la tienda real y sus fotos.
 - [ ] T038 Comprobar que no hay secretos ni `dangerouslySetInnerHTML`, y ejecutar todas las pruebas — RF: RNF-004, RNF-005, RNF-007 — Hecho cuando: todo en verde, con los resultados informados.
 - [ ] T039 Con tu permiso, `push` y pull request — RF: RF-001 — Hecho cuando: `backend`, `frontend` y `e2e` están en verde.

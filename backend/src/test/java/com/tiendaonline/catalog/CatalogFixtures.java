@@ -1,5 +1,8 @@
 package com.tiendaonline.catalog;
 
+import java.sql.Timestamp;
+import java.time.Instant;
+
 import org.springframework.jdbc.core.JdbcTemplate;
 
 /**
@@ -30,6 +33,11 @@ class CatalogFixtures {
 		return insert("INSERT INTO products (slug, name, description, price_cents, category_id, section) "
 				+ "VALUES (?, ?, ?, ?, ?, ?) RETURNING id", slug, name, "Descripción de " + name, priceCents, category,
 				section.name());
+	}
+
+	/** Every row of a test transaction gets the same now(), so the order is set by hand. */
+	void createdAt(long product, Instant createdAt) {
+		jdbc.update("UPDATE products SET created_at = ? WHERE id = ?", Timestamp.from(createdAt), product);
 	}
 
 	long color(String slug, String name) {
