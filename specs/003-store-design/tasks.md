@@ -26,8 +26,8 @@ prueba y se ve fallar; lo visual se verifica con capturas y tu revisión.
 
 ## Fase 1: Base visual
 
-- [ ] T001 Actualizar `DESIGN.md` como guía vigente (colores, letras, rejilla, controles, iconos, fotos y movimiento), partiendo de `.impeccable/mocks/design-proposal.md` y de research.md D7 — RF: RF-001, RF-018 — Hecho cuando: el documento ya no dice «provisional» y no contradice la spec.
-- [ ] T002 Variables de color y de letra, botones y foco comunes en `FE/app/globals.css` y `FE/components/ui/button.tsx`, con su prueba actualizada — RF: RF-001, RNF-001 — Hecho cuando: lint, tipos y pruebas pasan y el foco se ve.
+- [X] T001 Actualizar `DESIGN.md` como guía vigente (colores, letras, rejilla, controles, iconos, fotos y movimiento), partiendo de `.impeccable/mocks/design-proposal.md` y de research.md D7 — RF: RF-001, RF-018 — Hecho cuando: el documento ya no dice «provisional» y no contradice la spec.
+- [X] T002 Variables de color y de letra, botones y foco comunes en `FE/app/globals.css` y `FE/components/ui/button.tsx`, con su prueba actualizada — RF: RF-001, RNF-001 — Hecho cuando: lint, tipos y pruebas pasan y el foco se ve.
 
 ## Fase 2: Datos y tarjeta (bloquea las historias)
 
