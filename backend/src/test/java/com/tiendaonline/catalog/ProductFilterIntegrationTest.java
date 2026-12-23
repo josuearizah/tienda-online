@@ -203,6 +203,16 @@ class ProductFilterIntegrationTest {
 	}
 
 	@ParameterizedTest
+	@CsvSource({ "category, camisetas-y\u0000-tops, oversize basica", "size, \u0000L, oversize basica",
+			"color, bei\u0000ge, cargo basica" })
+	void theNullCharacterTheDatabaseRejectsIsDropped(String filter, String value, String slugs) {
+		MvcTestResult result = mvc.get().uri("/api/products").param("section", "men").param(filter, value).exchange();
+
+		assertThat(result).hasStatus(HttpStatus.OK);
+		assertSlugs(result, slugs);
+	}
+
+	@ParameterizedTest
 	@ValueSource(strings = { "", "color=beige&size=M&maxPriceCents=1" })
 	void offersTheOptionsOfTheSectionWhateverIsApplied(String applied) {
 		MvcTestResult result = men(applied);

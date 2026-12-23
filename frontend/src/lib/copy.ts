@@ -35,3 +35,10 @@ export function soldOutMessage(sizes: { size: string; available: boolean }[]): s
 export const NO_RESULTS_MESSAGE = 'No hay prendas con esos filtros.'
 
 export const INVALID_PRICE_MESSAGE = 'Revisa el rango de precios.'
+
+export const NO_MATCH_MESSAGE = 'No encontramos prendas con ese nombre.'
+
+/** Title of the results page: what was searched or, without text, the whole store. */
+export function searchTitle(query: string): string {
+  return query ? `Resultados para «${query}»` : 'Toda la tienda'
+}

@@ -23,17 +23,17 @@ public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpec
 	@Query("select distinct v.size from Variant v where v.size in :values")
 	List<String> knownSizes(Collection<String> values);
 
-	/* Options offered by the filters: what the products of those sections have. */
+	/* Options offered by the filters: what those products have. */
 
-	@Query("select distinct c from Product p join p.category c where p.section in :sections order by c.position")
-	List<Category> categoriesIn(Collection<Section> sections);
+	@Query("select distinct c from Product p join p.category c where p.id in :ids order by c.position")
+	List<Category> categoriesOf(Collection<Long> ids);
 
 	@Query("select distinct c from Variant v join v.productColor pc join pc.color c join pc.product p "
-			+ "where p.section in :sections order by c.name")
-	List<Color> colorsIn(Collection<Section> sections);
+			+ "where p.id in :ids order by c.name")
+	List<Color> colorsOf(Collection<Long> ids);
 
 	@Query("select distinct new com.tiendaonline.catalog.SizeOption(c.sizeType, v.sizePosition, v.size) "
-			+ "from Variant v join v.productColor pc join pc.product p join p.category c where p.section in :sections")
-	List<SizeOption> sizesIn(Collection<Section> sections);
+			+ "from Variant v join v.productColor pc join pc.product p join p.category c where p.id in :ids")
+	List<SizeOption> sizesOf(Collection<Long> ids);
 
 }

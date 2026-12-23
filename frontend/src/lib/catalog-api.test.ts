@@ -77,6 +77,17 @@ describe('fetchProducts', () => {
     )
   })
 
+  test('sends what is searched as text, whatever it holds', async () => {
+    let requested = ''
+    const fetchImpl = emptyList((url) => {
+      requested = url
+    })
+
+    await fetchProducts({ q: 'a&limit=240 #' }, { baseUrl, fetchImpl })
+
+    expect(requested).toBe(`${baseUrl}/api/products?q=a%26limit%3D240+%23`)
+  })
+
   test('asks for the whole store when there are no parameters', async () => {
     let requested = ''
     const fetchImpl = emptyList((url) => {

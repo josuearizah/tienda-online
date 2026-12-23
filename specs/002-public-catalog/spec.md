@@ -12,6 +12,9 @@
 
 ### Sesión 2026-12-22
 
+- P: ¿Cómo aparece la búsqueda en la cabecera? → R: Un botón «Buscar» que abre el campo debajo de la cabecera.
+- P: ¿Qué pasa al buscar sin texto? → R: `/buscar` muestra toda la tienda, con filtros y orden.
+- P: ¿Qué mensaje hay sin coincidencias? → R: «No encontramos prendas con ese nombre.», con accesos a Hombre y Mujer.
 - P: Si la dirección trae un mínimo mayor que el máximo, ¿qué se ve con el aviso? → R: Los productos con los demás filtros, ignorando el precio.
 - P: ¿En qué orden aparecen las opciones de filtro? → R: Categorías en su orden; tallas XS a XL, luego cintura de menor a mayor y «Única»; colores por nombre.
 - P: Al filtrar solo por talla, ¿qué color muestra la tarjeta? → R: Uno que tenga la talla filtrada, con stock si lo hay.

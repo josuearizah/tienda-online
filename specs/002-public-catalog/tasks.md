@@ -79,10 +79,10 @@ Empieza con HU-5 adelantada (T013), para que el indicador no desaparezca al camb
 
 **Prueba independiente**: buscar desde distintas páginas, con y sin tildes.
 
-- [ ] T030 [HU4] Recorrido en `frontend/e2e/search.spec.ts`, con `<script>` como búsqueda, y verlo fallar — RF: RF-011, RNF-005 — Hecho cuando: la prueba existe y está en rojo.
-- [ ] T031 [HU4] Prueba primero `TEST/ProductSearchIntegrationTest.java` (tildes, mayúsculas, parte del nombre, `%`, `_`, `\`, texto de ataque y de más de 100 caracteres) y después el parámetro `q` (D6) — RF: RF-011, RNF-004 — Hecho cuando: «pantalon» encuentra «Pantalón».
-- [ ] T032 [HU4] Prueba primero y después `frontend/src/components/catalog/search-form.tsx` en la cabecera de todas las páginas — RF: RF-011, RNF-001, RNF-005 — Hecho cuando: se puede buscar desde cualquier página.
-- [ ] T033 [HU4] Prueba primero y después `frontend/src/app/buscar/page.tsx` con filtros, orden, «Ver más» y sin resultados — RF: RF-006, RF-007, RF-009, RF-011 — Hecho cuando: se comporta como un listado y el recorrido de T030 pasa.
+- [X] T030 [HU4] Recorrido en `frontend/e2e/search.spec.ts`, con `<script>` como búsqueda, y verlo fallar — RF: RF-011, RNF-005 — Hecho cuando: la prueba existe y está en rojo.
+- [X] T031 [HU4] Prueba primero `TEST/ProductSearchIntegrationTest.java` (tildes, mayúsculas, parte del nombre, `%`, `_`, `\`, texto de ataque y de más de 100 caracteres) y después el parámetro `q` (D6) — RF: RF-011, RNF-004 — Hecho cuando: «pantalon» encuentra «Pantalón».
+- [X] T032 [HU4] Prueba primero y después `frontend/src/components/catalog/search-form.tsx` en la cabecera de todas las páginas — RF: RF-011, RNF-001, RNF-005 — Hecho cuando: se puede buscar desde cualquier página.
+- [X] T033 [HU4] Prueba primero y después `frontend/src/app/buscar/page.tsx` con filtros, orden, «Ver más» y sin resultados — RF: RF-006, RF-007, RF-009, RF-011 — Hecho cuando: se comporta como un listado y el recorrido de T030 pasa.
 
 ## Fase 7: Calidad y cierre
 

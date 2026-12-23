@@ -56,9 +56,21 @@ export function parseFilters(params: SearchParams): Filters {
   }
 }
 
-/** The query string of those filters, with its «?», or nothing when all are the defaults. */
-export function toSearch({ categories, sizes, colors, minPrice, maxPrice, sort, page }: Filters): string {
+/** Longest text the search takes, the same as the backend (contracts/catalog-api.md). */
+export const MAX_QUERY_LENGTH = 100
+
+/** Reads `?q=`: trimmed and no longer than the search takes, without splitting characters. */
+export function parseQuery(value: string | string[] | undefined): string {
+  return [...(first(value) ?? '').trim()].slice(0, MAX_QUERY_LENGTH).join('')
+}
+
+/**
+ * The query string of those filters, after the searched text if any, with its «?», or nothing when
+ * all are the defaults.
+ */
+export function toSearch({ categories, sizes, colors, minPrice, maxPrice, sort, page }: Filters, query = ''): string {
   const params = new URLSearchParams()
+  if (query) params.set('q', query)
   for (const value of categories) params.append('categoria', value)
   for (const value of sizes) params.append('talla', value)
   for (const value of colors) params.append('color', value)

@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.data.jpa.domain.Specification;
 
+import jakarta.persistence.criteria.Expression;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Subquery;
@@ -24,6 +25,22 @@ final class ProductSpecifications {
 			return Specification.unrestricted();
 		}
 		return (product, query, builder) -> product.get("section").in(section, Section.UNISEX);
+	}
+
+	/**
+	 * Names containing the text, ignoring accents and case (RF-011, research.md D6). Empty text means
+	 * no search. It looks for the position of the text, so «%», «_» and «\\» are ordinary characters.
+	 */
+	static Specification<Product> nameContains(String text) {
+		if (text.isEmpty()) {
+			return Specification.unrestricted();
+		}
+		return (product, query, builder) -> {
+			Expression<String> name = builder.function("unaccent", String.class, builder.lower(product.get("name")));
+			Expression<String> wanted = builder.function("unaccent", String.class,
+					builder.lower(builder.literal(text)));
+			return builder.greaterThan(builder.locate(name, wanted), 0);
+		};
 	}
 
 	/** An empty list of categories means no filter. */

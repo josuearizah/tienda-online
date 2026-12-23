@@ -25,8 +25,8 @@ junto con el plan.
 
 ## D5. Consultas y protección contra inyección — RF-007, RF-009, RNF-004
 - **Decisión**: Criteria/Specification de Spring Data JPA (ya incluido): todos los valores van como
-  parámetros. El orden sale de una lista cerrada, nunca del texto recibido. En la búsqueda se
-  escapan `%`, `_` y `\`.
+  parámetros. El orden sale de una lista cerrada, nunca del texto recibido. La búsqueda localiza el
+  texto dentro del nombre (`position`), así `%`, `_` y `\` no tienen significado especial.
 - **Descartado**: SQL armado concatenando textos.
 
 ## D6. Búsqueda sin tildes — RF-011

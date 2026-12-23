@@ -34,6 +34,8 @@ export type ProductResult =
   | { status: 'UNAVAILABLE'; cause: CatalogCause }
 
 export type ProductQuery = {
+  /** Part of a product name. */
+  q?: string
   section?: 'men' | 'women'
   category?: string[]
   size?: string[]
@@ -67,8 +69,9 @@ type Options = { baseUrl?: string; fetchImpl?: typeof fetch; timeoutMs?: number 
  * throws to stop a prerender.
  */
 export async function fetchProducts(query: ProductQuery = {}, options: Options = {}): Promise<ProductsResult> {
-  const { section, category = [], size = [], color = [], minPriceCents, maxPriceCents, sort, limit } = query
+  const { q, section, category = [], size = [], color = [], minPriceCents, maxPriceCents, sort, limit } = query
   const params = new URLSearchParams()
+  if (q) params.set('q', q)
   if (section) params.set('section', section)
   for (const value of category) params.append('category', value)
   for (const value of size) params.append('size', value)

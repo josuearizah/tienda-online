@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { changeFilters, parseFilters, parsePage, toProductFilters, toSearch } from './catalog-params'
+import { changeFilters, parseFilters, parsePage, parseQuery, toProductFilters, toSearch } from './catalog-params'
 
 describe('parsePage', () => {
   test.each([
@@ -128,5 +128,22 @@ describe('toProductFilters', () => {
 
   test('sends no price nor order when they are not chosen', () => {
     expect(toProductFilters(none)).toEqual({ category: [], size: [], color: [] })
+  })
+})
+
+describe('search text', () => {
+  test.each([
+    [undefined, ''],
+    ['  gorra ', 'gorra'],
+    [['uno', 'dos'], 'uno'],
+    ['a'.repeat(150), 'a'.repeat(100)],
+    ['😀'.repeat(101), '😀'.repeat(100)],
+  ])('reads %j', (value, expected) => {
+    expect(parseQuery(value)).toBe(expected)
+  })
+
+  test('goes first in the address, before filters and page', () => {
+    expect(toSearch({ ...none, colors: ['negro'], page: 2 }, 'a&b')).toBe('?q=a%26b&color=negro&pagina=2')
+    expect(toSearch(none, 'gorra')).toBe('?q=gorra')
   })
 })

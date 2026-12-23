@@ -32,7 +32,7 @@ class CatalogService {
 	}
 
 	/** What a listing is asked for. Empty lists and {@code null} mean no restriction. */
-	record ListingQuery(Section section, List<String> categories, List<String> sizes, List<String> colors,
+	record ListingQuery(Section section, String search, List<String> categories, List<String> sizes, List<String> colors,
 			Long minimumPriceCents, Long maximumPriceCents, String sort, int limit) {
 	}
 
@@ -41,8 +41,10 @@ class CatalogService {
 		List<String> sizes = known(query.sizes(), products::knownSizes);
 		List<String> colors = known(query.colors(), products::knownColors);
 
-		Specification<Product> matching = ProductSpecifications.inSection(query.section())
-				.and(ProductSpecifications.inCategories(categories))
+		// The section and the search decide which options exist; the filters only narrow the list.
+		Specification<Product> found = ProductSpecifications.inSection(query.section())
+				.and(ProductSpecifications.nameContains(query.search()));
+		Specification<Product> matching = found.and(ProductSpecifications.inCategories(categories))
 				.and(ProductSpecifications.priceBetween(query.minimumPriceCents(), query.maximumPriceCents()))
 				.and(ProductSpecifications.offering(colors, sizes));
 		Sort order = query.sort() == null ? NEWEST : ORDERS.getOrDefault(query.sort(), NEWEST);
@@ -50,7 +52,7 @@ class CatalogService {
 
 		List<ProductSummary> items = page.getContent().stream()
 				.map(product -> summarize(product, colors, sizes)).toList();
-		return new ProductListResponse(page.getTotalElements(), items, options(query.section()));
+		return new ProductListResponse(page.getTotalElements(), items, options(found));
 	}
 
 	/** The values that exist in the catalog; unknown ones are ignored (contracts/catalog-api.md). */
@@ -58,14 +60,17 @@ class CatalogService {
 		return values.isEmpty() ? values : search.apply(values);
 	}
 
-	private ProductListResponse.FilterOptions options(Section section) {
-		List<Section> sections = section == null ? List.of(Section.values()) : List.of(section, Section.UNISEX);
+	private ProductListResponse.FilterOptions options(Specification<Product> found) {
+		List<Long> ids = products.findAll(found).stream().map(Product::getId).toList();
+		if (ids.isEmpty()) {
+			return new ProductListResponse.FilterOptions(List.of(), List.of(), List.of());
+		}
 		return new ProductListResponse.FilterOptions(
-				products.categoriesIn(sections).stream()
+				products.categoriesOf(ids).stream()
 						.map(category -> new ProductListResponse.Option(category.getSlug(), category.getName()))
 						.toList(),
-				products.sizesIn(sections).stream().sorted(SizeOption.ORDER).map(SizeOption::size).distinct().toList(),
-				products.colorsIn(sections).stream()
+				products.sizesOf(ids).stream().sorted(SizeOption.ORDER).map(SizeOption::size).distinct().toList(),
+				products.colorsOf(ids).stream()
 						.map(color -> new ProductListResponse.Option(color.getSlug(), color.getName()))
 						.toList());
 	}

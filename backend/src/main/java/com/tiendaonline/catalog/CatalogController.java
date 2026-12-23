@@ -27,6 +27,8 @@ class CatalogController {
 
 	private static final int DEFAULT_LIMIT = 12;
 
+	private static final int MAX_SEARCH_LENGTH = 100;
+
 	private static final int MAX_LIMIT = 240;
 
 	private final CatalogService catalog;
@@ -36,7 +38,7 @@ class CatalogController {
 	}
 
 	@GetMapping
-	ResponseEntity<?> list(@RequestParam(required = false) String section,
+	ResponseEntity<?> list(@RequestParam(required = false) String section, @RequestParam(required = false) String q,
 			@RequestParam(required = false) List<String> category, @RequestParam(required = false) List<String> size,
 			@RequestParam(required = false) List<String> color, @RequestParam(required = false) String minPriceCents,
 			@RequestParam(required = false) String maxPriceCents, @RequestParam(required = false) String sort,
@@ -53,12 +55,26 @@ class CatalogController {
 		if (minimum != null && maximum != null && minimum > maximum) {
 			return ResponseEntity.badRequest().body(INVALID_PRICE_RANGE);
 		}
-		return ResponseEntity.ok(catalog.list(new CatalogService.ListingQuery(parseSection(section), values(category),
+		return ResponseEntity.ok(catalog.list(new CatalogService.ListingQuery(parseSection(section), parseSearch(q), values(category),
 				values(size), values(color), minimum, maximum, sort, parseLimit(limit))));
 	}
 
+	/** The database rejects the NUL character, so it never reaches a query. */
+	private static String withoutNul(String value) {
+		return value.replace("\u0000", "");
+	}
+
+	/** The first 100 characters of the trimmed text. */
+	private static String parseSearch(String value) {
+		if (value == null) {
+			return "";
+		}
+		return withoutNul(value).strip().codePoints().limit(MAX_SEARCH_LENGTH)
+				.collect(StringBuilder::new, StringBuilder::appendCodePoint, StringBuilder::append).toString();
+	}
+
 	private static List<String> values(List<String> parameter) {
-		return parameter == null ? List.of() : parameter;
+		return parameter == null ? List.of() : parameter.stream().map(CatalogController::withoutNul).toList();
 	}
 
 	/** Empty means no limit; anything but a whole number of 0 or more is rejected. */

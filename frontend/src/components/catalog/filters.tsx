@@ -60,6 +60,8 @@ type Props = {
   basePath: string
   /** Products found with those filters. */
   total: number
+  /** The searched text, kept in the address by every change. */
+  query?: string
   children: ReactNode
 }
 
@@ -68,7 +70,7 @@ type Props = {
  * applies at once; phones a panel that waits for «Ver resultados». Everything goes to the address,
  * replacing the history entry, so «atrás» leaves the listing.
  */
-export function Filters({ options, filters, basePath, total, children }: Props) {
+export function Filters({ options, filters, basePath, total, query, children }: Props) {
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [column, setColumn] = useState(() => toDraft(filters))
@@ -84,7 +86,7 @@ export function Filters({ options, filters, basePath, total, children }: Props) 
 
   function apply(next: Applied) {
     setColumn(toDraft(next))
-    router.replace(basePath + toSearch(changeFilters(next, {})), { scroll: false })
+    router.replace(basePath + toSearch(changeFilters(next, {}), query), { scroll: false })
   }
 
   /** The marks of the column, keeping prices already applied rather than half typed ones. */
