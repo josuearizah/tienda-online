@@ -93,7 +93,7 @@ Empieza con HU-5 adelantada (T013), para que el indicador no desaparezca al camb
 - [X] T038 Comprobar que no hay secretos ni `dangerouslySetInnerHTML`, y ejecutar todas las pruebas — RF: RNF-004, RNF-005, RNF-007 — Hecho cuando: todo en verde, con los resultados informados.
 - [X] T039 Con tu permiso, `push` y pull request — RF: RF-001 — Hecho cuando: `backend`, `frontend` y `e2e` están en verde.
 - [X] T040 [Responsable] Añadir `e2e` a las comprobaciones obligatorias de `main` en GitHub — RF: RNF-007 — Hecho cuando: una pull request con `e2e` en rojo no se puede fusionar.
-- [ ] T041 [Responsable] Revisar y fusionar la pull request — RF: RF-001 — Hecho cuando: la spec 002 está en `main`.
+- [X] T041 [Responsable] Revisar y fusionar la pull request — RF: RF-001 — Hecho cuando: la spec 002 está en `main`.
 
 ---
 
