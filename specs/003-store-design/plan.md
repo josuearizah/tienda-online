@@ -13,7 +13,10 @@ Decisiones en [research.md](./research.md), contrato en
 **Dependencias actuales**: Spring Boot 4.2.1, Next.js 16.5.3 (`cacheComponents`), React 19, Tailwind CSS 4, shadcn/ui (`radix-ui`), `lucide-react`.
 **Dependencias nuevas**: ninguna.
 **Almacenamiento**: PostgreSQL 18, sin migraciones nuevas; fotos en `frontend/public/`.
-**Pruebas**: JUnit 6, Vitest y Playwright; Lighthouse a mano.
+**Pruebas**: JUnit 6, Vitest y Playwright (Chrome, WebKit y Firefox; D16); Lighthouse a mano.
+**Navegadores**: las dos últimas versiones de Chrome, Safari, Firefox, Edge y Samsung Internet (RNF-009).
+**Configuración nueva**: variable `SITE_URL`, dirección pública de la tienda (D12).
+**Descargas**: los motores WebKit y Firefox de Playwright, con permiso previo.
 **Rendimiento**: contenido principal en menos de 3 s (RNF-004).
 **Escala**: unos 24 productos.
 
@@ -37,6 +40,9 @@ backend/src/main/java/com/tiendaonline/catalog/   # CatalogController, CatalogSe
 backend/src/test/java/com/tiendaonline/catalog/
 frontend/src/app/{layout,page,not-found}.tsx, globals.css
 frontend/src/app/api/products/count/route.ts      # nuevo: «Ver N prendas»
+frontend/src/app/{error,global-error}.tsx         # nuevos
+frontend/src/app/{icon,apple-icon}.png, manifest.ts  # nuevos; sustituyen favicon.ico
+frontend/playwright.config.ts, .github/workflows/ci.yml
 frontend/src/components/{site-header,site-footer}.tsx
 frontend/src/components/{navigation,home,motion}/ # nuevos
 frontend/src/components/catalog/                  # tarjeta, filtros, listado, ficha, siluetas
@@ -64,6 +70,12 @@ Se reutiliza: `components/ui/sheet.tsx` (menú, buscador y filtros), `catalog/pr
 | RF-015, RF-016 | `public/home/`, `public/products/`, `CREDITS.md` |
 | RF-017, CE-006 | Pruebas existentes actualizadas |
 | RNF-001 a RNF-006 | `motion/`, Lighthouse, capturas y orden de las tareas |
+| RF-020, RF-021 | `layout.tsx`, `section-listing`, `search-results` (D11) |
+| RF-022, RF-024, RF-026 | Metadatos de `layout.tsx` y de cada página (D12) |
+| RF-023 | `app/icon.png`, `app/apple-icon.png`, `app/manifest.ts`, `viewport` en `layout.tsx` (D13) |
+| RF-025 | `app/error.tsx`, `app/global-error.tsx` (D14) |
+| RNF-007, RNF-008 | `globals.css` y componentes (D15) |
+| RNF-009 | `playwright.config.ts`, `.github/workflows/ci.yml` (D16) |
 
 ## Orden propuesto
 1. Base visual: colores, letras, controles y `DESIGN.md`.
@@ -75,11 +87,17 @@ Se reutiliza: `components/ui/sheet.tsx` (menú, buscador y filtros), `catalog/pr
 7. Movimiento.
 8. Estados de carga y error, accesibilidad, rendimiento, textos definitivos y documentación.
 
+La ampliación se reparte así: los perfiles de navegador, antes de la cabecera, para que cada
+recorrido nuevo nazca probado en todos; «Saltar al contenido» y los iconos, con la fase 3; el aviso
+de prendas, con el listado; uso táctil y acabado, en cada pantalla; compartir, icono, buscadores y
+error inesperado, en la fase de calidad.
+
 ## Acciones de la persona responsable
 1. Aprobar las fotos antes de descargarlas y las 6 prendas de «La calle manda».
 2. Aprobar capturas de cada pantalla.
 3. Entregar o aprobar los textos definitivos (RF-019).
 4. Permitir commits, `push` y pull request, y fusionarla.
+5. Permitir la descarga de WebKit y Firefox, aprobar el icono y probar en sus dispositivos.
 
 ## Seguimiento de complejidad
 Sin violaciones de la constitución.

@@ -43,5 +43,30 @@
 ## D10. Estados
 - Siluetas como `fallback` de `Suspense`. «Reintentar» vuelve a pedir la página (`router.refresh()`).
 
+## D11. Saltar al contenido y avisos
+- **Decisión**: el enlace va primero en `layout.tsx` y apunta a un único contenedor del contenido en ese mismo archivo, no a cada `<main>` (con `cacheComponents` quedan páginas ocultas y se repetiría el identificador). El aviso de prendas es una región `role="status"` que permanece en la página y solo cambia su texto.
+
+## D12. Compartir, títulos y buscadores
+- **Decisión**: la API de metadatos de Next. Portada y secciones comparten una foto de portada; la ficha, la foto de su prenda. «No indexar» con `robots` en los metadatos. La dirección pública se lee de una variable nueva, `SITE_URL` (no es secreta; sin ella, `http://localhost:3000`, y la compilación no la exige).
+- **Descartado**: bloquear con `robots.txt` (impide al buscador leer la orden de no indexar); generar imágenes compuestas.
+- **Límite**: la vista previa real en WhatsApp solo se comprueba con la tienda publicada. Aquí se comprueban las etiquetas. Si WhatsApp no muestra las fotos `webp`, habrá que hacer copias `jpg`.
+
+## D13. Icono y color de la barra
+- **Decisión**: `app/icon.png` y `app/apple-icon.png` con las letras del nombre en la letra de la marca, que la responsable aprueba; no es el logo del negocio. Sustituyen a `favicon.ico`. `app/manifest.ts` declara el nombre, el icono y el color para Android. `themeColor` negro en `viewport`.
+
+## D14. Error inesperado
+- **Decisión**: `app/error.tsx` y `app/global-error.tsx` (este cubre los fallos del `layout`), con «Reintentar» mediante la función `retry` que entrega esta versión de Next.
+
+## D15. Uso táctil y acabado
+- **Decisión**: `viewportFit: 'cover'` con `env(safe-area-inset-*)` en cabecera, barra de filtros, paneles y pie; `overscroll-behavior: contain` en los paneles; estado `active:` en los controles; `tabular-nums` en precios y `text-wrap: balance` en titulares. No se desactiva el zoom.
+
+## D16. Navegadores y dispositivos
+- **Decisión**: Playwright con cinco perfiles: Chrome en celular y PC, Safari (WebKit) en celular y tableta, y Firefox en PC. La integración continua instala los tres motores.
+- **Límites**: las pruebas usan la versión actual de cada motor, no la anterior; Edge y Samsung Internet se cubren por usar el motor de Chrome; WebKit en Windows no es un iPhone real.
+- **Descartado**: un servicio de pago con dispositivos reales.
+
+## D17. Iconos
+- **Decisión**: solo `lucide-react`, según `DESIGN.md`, con nombre accesible cuando van sin texto.
+
 ## Comprobar al implementar
 - Con `cacheComponents`, Next.js conserva estado entre páginas: revisar la guía incluida en `node_modules/next/dist/docs/` antes de tocar navegación y siluetas.

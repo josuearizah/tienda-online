@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-23
 
-**Estado**: Aprobada (2026-12-23)
+**Estado**: Aprobada (2026-12-23); ampliación RF-020 a RF-026 y RNF-007 a RNF-009 aprobada el mismo día
 
 **Entrada**: Descripción de la persona responsable: "Spec 003: diseño y experiencia de la tienda." Elegido el 2026-12-23: estilo gótico negro mejorado, movimiento intermedio sin librerías nuevas y el alcance recomendado.
 
@@ -20,6 +20,8 @@
 - P: ¿Se quedan los textos del prototipo? → R: No gustan y se van a cambiar; sirven provisionalmente para ver algo básico.
 - P: ¿«También te puede gustar» mezcla secciones? → R: No: una prenda de hombre muestra hombre y unisex; una de mujer, mujer y unisex; una unisex, cualquiera de la categoría.
 - P: ¿De dónde salen las 4 prendas nuevas cuando no hay resultados? → R: De la sección en la que está el visitante; en la búsqueda o una categoría, de toda la tienda.
+- P: ¿La tienda debe aparecer en los buscadores? → R: No: los productos son inventados. Se abre y se comparte por su enlace.
+- P: ¿Qué más necesita una buena tienda? → R: La responsable pide que no quede nada fuera; tras revisar la interfaz, la accesibilidad y los buscadores se añaden RF-020 a RF-026 y RNF-007 a RNF-009.
 
 ## Historias de usuario y pruebas *(obligatorio)*
 
@@ -38,6 +40,7 @@ Como visitante, quiero una cabecera, un menú, un buscador y un pie claros en to
 3. **Dado** un PC, **cuando** abro «Categorías», **entonces** veo un panel con las categorías y su foto.
 4. **Dado** un menú o el buscador abierto, **cuando** pulso Escape o cierro, **entonces** se cierra y el foco vuelve al botón que lo abrió.
 5. **Dado** el final de una página, **cuando** miro el pie, **entonces** veo accesos a la tienda y las categorías, el estado, el aviso de demostración, los créditos de las fotos y «Volver arriba».
+6. **Dado** que uso el teclado, **cuando** pulso Tab al entrar, **entonces** aparece «Saltar al contenido» y me lleva a él.
 
 ---
 
@@ -75,6 +78,7 @@ Como visitante, quiero un listado cómodo, con filtros a la mano, para encontrar
 5. **Dado** unos filtros sin resultados, **cuando** se muestran, **entonces** veo un mensaje, «Quitar filtros» y 4 prendas nuevas.
 6. **Dado** un PC con puntero, **cuando** paso sobre una tarjeta, **entonces** veo la foto de su segundo color, si lo tiene.
 7. **Dado** una tarjeta con varios colores, **cuando** elijo otro, **entonces** cambia la foto sin salir del listado.
+8. **Dado** un lector de pantalla, **cuando** filtro u ordeno, **entonces** oigo cuántas prendas quedan y el foco no se mueve.
 
 ---
 
@@ -114,11 +118,19 @@ Como visitante, quiero que la tienda se sienta viva sin que el movimiento me fre
 - Cargando un listado o una ficha: siluetas con la forma del contenido, sin saltos al llegar.
 - Página no encontrada: titular grande, buscador y accesos a las secciones.
 - Problema temporal: mensaje claro en español y botón «Reintentar».
+- Error inesperado: mensaje en español con «Reintentar» y acceso a la portada, sin detalles técnicos.
+- Enlace compartido de una prenda sin foto o que no carga: se ve con el título y la descripción.
 - Una foto no carga: marcador con texto alternativo y sin descuadrar.
 - Búsqueda por nombre sin coincidencias: mensaje y accesos a Hombre y Mujer, como en la spec 002.
 - Menos prendas de las que pide un bloque: se muestran las que haya; sin ninguna, el bloque no aparece.
 - Si el movimiento no llega a ejecutarse, todo el contenido se ve igual.
 - Pantalla de 320 px o texto al 200 %: cabecera, menú, filtros y bloques siguen usables y sin desplazamiento lateral de la página.
+
+### Escenarios comunes a toda la tienda
+
+1. **Dado** el enlace de la portada, una sección o una ficha, **cuando** se leen sus etiquetas, **entonces** hay título, descripción, imagen y la orden de no indexar (RF-022, RF-026).
+2. **Dado** cualquier página, **cuando** miro la pestaña, **entonces** veo su título y el icono de la tienda (RF-023, RF-024).
+3. **Dado** un error inesperado, **cuando** ocurre, **entonces** veo un mensaje en español, «Reintentar» y acceso a la portada (RF-025).
 
 ## Requisitos *(obligatorio)*
 
@@ -143,6 +155,13 @@ Como visitante, quiero que la tienda se sienta viva sin que el movimiento me fre
 - **RF-017**: Los filtros, el orden, «Ver más», la posición al volver, las direcciones en español y el aviso de demostración DEBEN seguir funcionando como en la spec 002.
 - **RF-018**: `DESIGN.md` DEBE quedar como la guía vigente de colores, letras, rejilla, controles, fotos y movimiento.
 - **RF-019**: Los textos de marca (titular, títulos de bloques, franja y frase final) son provisionales: DEBEN estar reunidos en un solo lugar, y antes de cerrar esta spec la persona responsable DEBE entregar o aprobar los definitivos.
+- **RF-020**: Cada página DEBE ofrecer, como primer elemento al usar el teclado, «Saltar al contenido».
+- **RF-021**: Al filtrar u ordenar, los lectores de pantalla DEBEN anunciar cuántas prendas quedan, sin mover el foco.
+- **RF-022**: Al compartir el enlace de la portada, una sección o una ficha, la vista previa DEBE mostrar título, descripción e imagen; en la ficha, la foto de la prenda.
+- **RF-023**: La tienda DEBE tener icono propio en la pestaña y en la pantalla de inicio del celular, y la barra del navegador DEBE verse negra donde el navegador lo permita.
+- **RF-024**: Cada página DEBE tener su propio título y descripción en español.
+- **RF-025**: Ante un error inesperado DEBE verse una pantalla en español con el estilo de la tienda, «Reintentar» y acceso a la portada.
+- **RF-026**: La tienda DEBE pedir a los buscadores que no la incluyan en sus resultados, sin impedir abrirla ni compartirla por su enlace.
 
 ### Requisitos no funcionales
 
@@ -152,6 +171,9 @@ Como visitante, quiero que la tienda se sienta viva sin que el movimiento me fre
 - **RNF-004 (Rendimiento)**: La portada, los listados y la ficha DEBEN mostrar su contenido principal en menos de 3 segundos con conexión móvil estándar, y no saltar al cargar.
 - **RNF-005 (Sin librerías de animación)**: El movimiento se hace sin añadir librerías nuevas.
 - **RNF-006 (Aprobación visual y pruebas)**: La persona responsable aprueba cada pantalla con capturas de celular y PC; la lógica y los flujos se prueban antes del código.
+- **RNF-007 (Uso táctil)**: En el celular, la muesca y las barras del sistema no tapan contenido ni botones, el fondo no se mueve con un panel o el menú abiertos y todo control responde visiblemente al tocarlo.
+- **RNF-008 (Acabado)**: Los precios se ven alineados y los titulares no dejan una palabra sola en la última línea, donde el navegador lo permita.
+- **RNF-009 (Navegadores y dispositivos)**: La tienda DEBE verse y funcionar en las dos últimas versiones de Chrome, Safari, Firefox, Edge y Samsung Internet, en celular, tableta y PC, en vertical y horizontal, desde 320 px de ancho hasta pantallas grandes, con dedo, ratón o teclado. Lo que un navegador no admita (acabados o color de su barra) no puede impedir ver ni usar nada. La versión actual se prueba de forma automática; la anterior y Samsung Internet, solo en los dispositivos reales que la responsable tenga.
 
 ### Entidades clave
 
@@ -164,10 +186,12 @@ Como visitante, quiero que la tienda se sienta viva sin que el movimiento me fre
 
 - **CE-001**: Desde cualquier página se llega a Hombre, Mujer, una categoría o la búsqueda en 2 pasos o menos.
 - **CE-002**: Una auditoría automática de accesibilidad de portada, listado, ficha y menú no encuentra errores de nivel A ni AA.
-- **CE-003**: A 320, 768 y 1280 px no hay desplazamiento lateral ni texto cortado en ninguna pantalla.
+- **CE-003**: A 320, 768, 1280 y 1920 px, y en un celular en horizontal, no hay desplazamiento lateral ni texto cortado en ninguna pantalla.
 - **CE-004**: Con «reducir movimiento» el 100 % del contenido es visible y nada se mueve solo.
 - **CE-005**: Portada, listado y ficha muestran su contenido principal en menos de 3 segundos con conexión móvil estándar.
 - **CE-006**: Los recorridos de la spec 002 siguen pasando.
+- **CE-007**: La ficha entrega las etiquetas de vista previa con el nombre, la descripción y la foto de la prenda. Verlo en WhatsApp y redes exige la tienda publicada y será requisito de la spec de publicación.
+- **CE-008**: El 100 % de los recorridos pasan en la versión actual de los motores de Chrome, Safari y Firefox con tamaños de celular, tableta y PC, y la responsable la confirma en los dispositivos reales que tenga, anotando cuáles.
 
 ## Fuera de alcance
 
@@ -177,6 +201,9 @@ Como visitante, quiero que la tienda se sienta viva sin que el movimiento me fre
 - Bloque Hombre y Mujer a pantalla partida (descartado: repite accesos).
 - Cabeceras de seguridad (spec de cuentas y roles).
 - Video, carrusel automático y ventanas emergentes.
+- Aparecer en buscadores: mapa del sitio y datos estructurados de producto.
+- Publicar la tienda. La spec de publicación DEBE incluir como requisito comprobar la vista previa real al compartir (RF-022).
+- Páginas de envíos, cambios o contacto, y analítica: exigirían inventar datos o recoger información de visitantes.
 
 ## Supuestos
 

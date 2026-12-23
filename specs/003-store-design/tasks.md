@@ -19,6 +19,8 @@ prueba y se ve fallar; lo visual se verifica con capturas y tu revisión.
 - **[Responsable]**: la haces tú o necesita tu aprobación; Claude se detiene.
 - **Ritmo**: una tarea, resumen y espera de tu «sigue».
 - **Commits**: al cerrar cada fase, pidiendo permiso para commit y `push`.
+- **Numeración**: T041 a T049 se añadieron con la ampliación; van colocadas donde se ejecutan.
+- **En cada tarea de pantalla**: uso táctil y acabado (RNF-007, RNF-008) e iconos con nombre accesible.
 - Rutas cortas: `JAVA` = `backend/src/main/java/com/tiendaonline/catalog`, `TEST` =
   `backend/src/test/java/com/tiendaonline/catalog`, `FE` = `frontend/src`.
 
@@ -41,11 +43,13 @@ prueba y se ve fallar; lo visual se verifica con capturas y tu revisión.
 
 **Prueba independiente**: en celular y PC, llegar a Hombre, Mujer, una categoría y la búsqueda, también solo con teclado.
 
+- [ ] T041 [HU1] Cinco perfiles en `frontend/playwright.config.ts` (Chrome celular y PC, WebKit celular y tableta, Firefox PC) y sus motores en `.github/workflows/ci.yml`; la descarga de WebKit y Firefox se pide antes — RF: RNF-009 — Hecho cuando: los recorridos actuales pasan en los cinco.
 - [ ] T008 [HU1] Recorrido en `frontend/e2e/navigation.spec.ts` (menú, «Categorías», buscador, Escape, foco, pie) y verlo fallar — RF: RF-002, RF-003, RF-004, RF-005 — Hecho cuando: la prueba está en rojo.
-- [ ] T009 [HU1] Prueba primero y después la cabecera fija que se reduce en `FE/components/site-header.tsx` — RF: RF-002, RF-014 — Hecho cuando: sigue visible al bajar y no tapa el foco.
-- [ ] T010 [HU1] Prueba primero y después el menú en `FE/components/navigation/` (celular a pantalla completa; PC panel de categorías con foto) y las 4 categorías con su foto en `FE/lib/home-content.ts`, con accesos `/buscar?categoria=` y cierre al cambiar de página (D5) — RF: RF-003, RF-009 — Hecho cuando: se usa con teclado y devuelve el foco.
-- [ ] T011 [HU1] Prueba primero y después el buscador nuevo en `FE/components/catalog/search-form.tsx` (pantalla completa en celular, panel en PC) — RF: RF-004 — Hecho cuando: `frontend/e2e/search.spec.ts` sigue pasando.
-- [ ] T012 [HU1] Prueba primero y después `FE/components/site-footer.tsx` en `FE/app/layout.tsx`: tienda, categorías, `/estado`, aviso, «Fotos: Unsplash» con enlace a la licencia (D9), nombre en grande y «Volver arriba» — RF: RF-005, RF-014, RF-017 — Hecho cuando: está en todas las páginas y el recorrido de T008 pasa.
+- [ ] T009 [HU1] Prueba primero y después la cabecera fija que se reduce en `FE/components/site-header.tsx`; iconos de buscar y menú (`lucide-react`) — RF: RF-002, RF-014 — Hecho cuando: sigue visible al bajar y no tapa el foco.
+- [ ] T010 [HU1] Prueba primero y después el menú en `FE/components/navigation/` (celular a pantalla completa; PC panel de categorías con foto) y las 4 categorías con su foto en `FE/lib/home-content.ts`, con accesos `/buscar?categoria=` y cierre al cambiar de página (D5); iconos de menú y cerrar — RF: RF-003, RF-009 — Hecho cuando: se usa con teclado y devuelve el foco.
+- [ ] T011 [HU1] Prueba primero y después el buscador nuevo en `FE/components/catalog/search-form.tsx` (pantalla completa en celular, panel en PC); icono de buscar — RF: RF-004 — Hecho cuando: `frontend/e2e/search.spec.ts` sigue pasando.
+- [ ] T012 [HU1] Prueba primero y después `FE/components/site-footer.tsx` en `FE/app/layout.tsx`: tienda, categorías, `/estado`, aviso, «Fotos: Unsplash» con enlace a la licencia (D9), nombre en grande y «Volver arriba»; flecha en «Volver arriba» — RF: RF-005, RF-014, RF-017 — Hecho cuando: está en todas las páginas y el recorrido de T008 pasa.
+- [ ] T042 [HU1] Prueba primero y después «Saltar al contenido» en `FE/app/layout.tsx`, con un solo contenedor de destino (D11) — RF: RF-020 — Hecho cuando: es lo primero al pulsar Tab y lleva al contenido.
 - [ ] T013 [HU1] [Responsable] Aprobar las capturas de cabecera, menú, buscador y pie — RF: RNF-006 — Hecho cuando: das el visto bueno.
 
 ## Fase 4: HU-2 Portada (P1)
@@ -56,8 +60,8 @@ prueba y se ve fallar; lo visual se verifica con capturas y tu revisión.
 - [ ] T015 [HU2] Descargar las fotos aprobadas a `frontend/public/home/` y sustituir las unisex en `frontend/public/products/` sin cambiar nombres; anotar origen y licencia en `CREDITS.md` — RF: RF-015 — Hecho cuando: Mujer se ve de mujer y cada foto tiene crédito.
 - [ ] T016 [HU2] Recorrido en `frontend/e2e/home.spec.ts` (orden de bloques, 8 «Nuevo», 6 y 4 prendas, pausa) y actualizar en `frontend/e2e/browse.spec.ts` la portada de 4 productos; verlo fallar — RF: RF-006, RF-007 — Hecho cuando: está en rojo.
 - [ ] T017 [HU2] Prueba primero y después las 6 prendas (3 de mujer y 3 de hombre) en `FE/lib/home-content.ts` y los textos de marca en `FE/lib/copy.ts` — RF: RF-008, RF-019 — Hecho cuando: ningún texto de marca queda escrito en un componente.
-- [ ] T018 [HU2] Prueba primero y después la portada principal con tinte azul y la franja con botón de pausa en `FE/components/home/`, usadas en `FE/app/page.tsx`, con marcador y texto alternativo si una foto no carga — RF: RF-006, RF-007, RF-016 — Hecho cuando: la franja se pausa y se reanuda.
-- [ ] T019 [HU2] Prueba primero y después «Recién llegado» (8), categorías con foto, «Pa’l frío» (4) y la frase de marca; un bloque sin prendas no aparece y una foto de categoría que no carga muestra un marcador — RF: RF-006, RF-009 — Hecho cuando: cada acceso lleva a su sitio.
+- [ ] T018 [HU2] Prueba primero y después la portada principal con tinte azul y la franja con botón de pausa en `FE/components/home/`, usadas en `FE/app/page.tsx`, con marcador y texto alternativo si una foto no carga; iconos de pausa y reproducir — RF: RF-006, RF-007, RF-016 — Hecho cuando: la franja se pausa y se reanuda.
+- [ ] T019 [HU2] Prueba primero y después «Recién llegado» (8), categorías con foto, «Pa’l frío» (4) y la frase de marca; un bloque sin prendas no aparece y una foto de categoría que no carga muestra un marcador; flecha en los accesos — RF: RF-006, RF-009 — Hecho cuando: cada acceso lleva a su sitio.
 - [ ] T020 [HU2] Prueba primero y después «La calle manda»: deslizable en celular; en PC avanza con el scroll y el foco del teclado muestra la prenda (D6) — RF: RF-006, RF-008, RNF-001, RNF-003 — Hecho cuando: las 6 se alcanzan con dedo, ratón y teclado, y T016 pasa.
 - [ ] T021 [HU2] [Responsable] Aprobar las capturas de la portada — RF: RNF-006 — Hecho cuando: das el visto bueno.
 
@@ -67,8 +71,9 @@ prueba y se ve fallar; lo visual se verifica con capturas y tu revisión.
 
 - [ ] T022 [HU3] Ampliar `frontend/e2e/filters.spec.ts` (accesos por categoría, «Viendo X de Y», «Ver N prendas», sin resultados con 4 nuevas) y verlo fallar — RF: RF-012 — Hecho cuando: está en rojo.
 - [ ] T023 [HU3] Prueba primero y después `FE/app/api/products/count/route.ts` (D4 y contrato) — RF: RF-012, RF-017 — Hecho cuando: devuelve el total o `503` con código y mensaje.
-- [ ] T024 [HU3] Prueba primero y después `FE/components/catalog/filters.tsx`: barra fija «Filtrar» y «Ordenar», panel con «Ver N prendas», columna fija en PC y controles nuevos — RF: RF-012, RF-017, RNF-001, RNF-002 — Hecho cuando: el número coincide con los resultados.
+- [ ] T024 [HU3] Prueba primero y después `FE/components/catalog/filters.tsx`: barra fija «Filtrar» y «Ordenar», panel con «Ver N prendas», columna fija en PC y controles nuevos; iconos de filtrar y ordenar (con texto en PC) — RF: RF-012, RF-017, RNF-001, RNF-002 — Hecho cuando: el número coincide con los resultados.
 - [ ] T025 [HU3] Prueba primero y después `FE/components/catalog/section-listing.tsx` y `search-results.tsx`: título (nombre de la categoría si hay una y no hay texto), número de prendas, accesos por categoría, «Viendo X de Y» y 4 nuevas de su sección cuando los filtros no dan resultados (una búsqueda por nombre sin coincidencias sigue como en la spec 002) — RF: RF-009, RF-012 — Hecho cuando: T022 pasa.
+- [ ] T043 [HU3] Prueba primero y después el anuncio de cuántas prendas quedan al filtrar u ordenar, en `FE/components/catalog/section-listing.tsx` y `search-results.tsx` (D11) — RF: RF-021 — Hecho cuando: el texto cambia sin mover el foco.
 - [ ] T026 [HU3] [Responsable] Aprobar las capturas del listado y los filtros — RF: RNF-006 — Hecho cuando: das el visto bueno.
 
 ## Fase 6: HU-4 Ficha (P2)
@@ -91,8 +96,14 @@ prueba y se ve fallar; lo visual se verifica con capturas y tu revisión.
 ## Fase 8: Estados, calidad y cierre
 
 - [ ] T034 Prueba primero y después siluetas de carga, «Reintentar» (D10), «no encontrada» con buscador y accesos, y `/estado` con el estilo nuevo, en `FE/components/catalog/` y `FE/app/` — RF: RF-001, RF-014 — Hecho cuando: con el backend detenido se ve el mensaje y «Reintentar» funciona al volver.
+- [ ] T044 Prueba primero y después título y descripción de cada página, vista previa al compartir, «no indexar» y `SITE_URL` en `FE/app/` (D12), documentada en `README.md` — RF: RF-022, RF-024, RF-026 — Hecho cuando: las etiquetas de portada, sección y ficha son las esperadas, también sin foto.
+- [ ] T045 Icono `FE/app/icon.png` y `apple-icon.png` en lugar de `favicon.ico`, `FE/app/manifest.ts` para la pantalla de inicio en Android, y color de la barra en `FE/app/layout.tsx` (D13) — RF: RF-023 — Hecho cuando: la pestaña muestra el icono nuevo y el `manifest` lo declara.
+- [ ] T046 [Responsable] Aprobar el icono — RF: RF-023 — Hecho cuando: das el visto bueno.
+- [ ] T047 Prueba primero y después `FE/app/error.tsx` y `global-error.tsx` (D14) — RF: RF-025 — Hecho cuando: un error forzado muestra el mensaje en español y «Reintentar».
+- [ ] T048 Repaso de uso táctil y acabado en todas las pantallas: muescas, fondo quieto con paneles, respuesta al tocar, precios alineados y titulares (D15) — RF: RNF-007, RNF-008 — Hecho cuando: cada punto se comprueba en los perfiles de celular y PC.
 - [ ] T035 Seguir quickstart.md completo, incluidos todos los recorridos de la spec 002 — RF: RF-017 — Hecho cuando: cada paso da el resultado esperado o queda anotado.
-- [ ] T036 Lighthouse en portada, listado, ficha y menú abierto, contraste, teclado, 320, 768 y 1280 px y texto al 200 % — RF: RNF-001, RNF-002, RNF-004 — Hecho cuando: no hay errores A ni AA, no hay desplazamiento lateral y el contenido principal carga en menos de 3 s sin saltos.
+- [ ] T036 Lighthouse en portada, listado, ficha y menú abierto, contraste, teclado, 320, 768, 1280 y 1920 px, celular en horizontal y texto al 200 % — RF: RNF-001, RNF-002, RNF-004 — Hecho cuando: no hay errores A ni AA, no hay desplazamiento lateral y el contenido principal carga en menos de 3 s sin saltos.
+- [ ] T049 [Responsable] Probar la tienda en los dispositivos y navegadores reales que tengas y anotar cuáles en quickstart.md — RF: RNF-009 — Hecho cuando: queda la lista con su resultado.
 - [ ] T037 [Responsable] Entregar o aprobar los textos definitivos; aplicarlos en `FE/lib/copy.ts` y sus pruebas — RF: RF-019 — Hecho cuando: ningún texto es provisional.
 - [ ] T038 Actualizar `README.md` y `PRODUCT.md` si algo cambió, comprobar que no hay secretos y ejecutar todas las pruebas — RF: RNF-006 — Hecho cuando: todo en verde, con los resultados informados.
 - [ ] T039 Con tu permiso, `push` y pull request — RF: RF-017 — Hecho cuando: `backend`, `frontend` y `e2e` están en verde.
@@ -102,7 +113,7 @@ prueba y se ve fallar; lo visual se verifica con capturas y tu revisión.
 
 ## Dependencias y orden
 
-- Fase 1 → Fase 2 → HU-1 → HU-2. T003 → T004 → T005 → T006. T014 → T015 → T018.
+- Fase 1 → Fase 2 → HU-1 → HU-2. T041 antes de T008. T003 → T004 → T005 → T006. T014 → T015 → T018.
 - T010 crea `home-content.ts` (categorías) y T017 le añade las 6 prendas.
 - HU-3 y HU-4 necesitan las fases 2 y 3; HU-5 va después de HU-2, HU-3 y HU-4.
 - T037 antes de T039.
