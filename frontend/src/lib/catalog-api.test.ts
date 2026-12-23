@@ -10,6 +10,8 @@ const item = {
   imagePath: '/products/gorra-cumbre-negro.webp',
   colorSlug: 'negro',
   soldOut: false,
+  isNew: true,
+  colors: [{ slug: 'negro', name: 'Negro', imagePath: '/products/gorra-cumbre-negro.webp', soldOut: false }],
 }
 
 function respondWith(status: number, body: unknown): typeof fetch {
@@ -97,6 +99,29 @@ describe('fetchProducts', () => {
     await fetchProducts({}, { baseUrl, fetchImpl })
 
     expect(requested).toBe(`${baseUrl}/api/products`)
+  })
+
+  test('asks for each product by its slug', async () => {
+    let requested = ''
+    const fetchImpl = emptyList((url) => {
+      requested = url
+    })
+
+    await fetchProducts({ slug: ['gorra-cumbre', 'pantalon-cargo'] }, { baseUrl, fetchImpl })
+
+    expect(requested).toBe(`${baseUrl}/api/products?slug=gorra-cumbre&slug=pantalon-cargo`)
+  })
+
+  test.each([
+    ['the new mark', { ...item, isNew: undefined }],
+    ['the colors', { ...item, colors: undefined }],
+    ['a whole color', { ...item, colors: [{ slug: 'negro', name: 'Negro', imagePath: null }] }],
+  ])('is unavailable when an item comes without %s', async (_case, broken) => {
+    const fetchImpl = respondWith(200, { total: 1, items: [broken], filters })
+
+    const result = await fetchProducts({}, { baseUrl, fetchImpl })
+
+    expect(result).toEqual({ status: 'UNAVAILABLE', cause: 'invalid-response' })
   })
 
   test('returns the products and the total, without logging anything', async () => {

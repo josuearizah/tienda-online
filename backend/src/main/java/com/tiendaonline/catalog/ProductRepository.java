@@ -12,6 +12,9 @@ public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpec
 
 	Optional<Product> findBySlug(String slug);
 
+	/** The newest products of the whole store; the id breaks ties, as in the listings. */
+	List<Product> findTop8ByOrderByCreatedAtDescIdDesc();
+
 	/* Filter values that exist in the catalog; the others are ignored. */
 
 	@Query("select c.slug from Category c where c.slug in :values")

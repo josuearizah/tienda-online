@@ -19,6 +19,8 @@ function found(shown: number, total: number): ProductsResult {
     imagePath: null,
     colorSlug: null,
     soldOut: false,
+    isNew: false,
+    colors: [],
   }))
   const filters = total
     ? { categories: [{ slug: 'accesorios', name: 'Accesorios' }], sizes: ['Única'], colors: [{ slug: 'negro', name: 'Negro' }] }

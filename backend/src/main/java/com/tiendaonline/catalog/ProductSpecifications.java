@@ -51,6 +51,14 @@ final class ProductSpecifications {
 		return (product, query, builder) -> product.get("category").get("slug").in(slugs);
 	}
 
+	/** Only the products with these addresses; an empty list means no filter. */
+	static Specification<Product> withSlugs(List<String> slugs) {
+		if (slugs.isEmpty()) {
+			return Specification.unrestricted();
+		}
+		return (product, query, builder) -> product.get("slug").in(slugs);
+	}
+
 	/** Price limits in COP cents, both included; {@code null} means no limit. */
 	static Specification<Product> priceBetween(Long minimum, Long maximum) {
 		return (product, query, builder) -> {

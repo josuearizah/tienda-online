@@ -9,6 +9,8 @@ const item = (slug: string) => ({
   imagePath: null,
   colorSlug: null,
   soldOut: false,
+  isNew: false,
+  colors: [],
 })
 
 const filters = { categories: [], sizes: [], colors: [] }

@@ -140,6 +140,85 @@ class ProductListIntegrationTest {
 	}
 
 	@Test
+	void onlyTheEightNewestOfTheWholeStoreAreNewWhateverIsFiltered() {
+		for (int age = 1; age <= 10; age++) {
+			// Ages 1 and 2 are the two oldest; the odd ones are for men.
+			product("producto-" + age, age % 2 == 0 ? Section.WOMEN : Section.MEN, age, 5);
+		}
+
+		assertThat(list("")).bodyJson().extractingPath("$.items[*].isNew").asArray()
+				.containsExactly(true, true, true, true, true, true, true, true, false, false);
+		// Among the men's products (9, 7, 5, 3, 1) only the oldest is outside the eight of the store.
+		assertThat(list("?section=men")).bodyJson().extractingPath("$.items[*].isNew").asArray()
+				.containsExactly(true, true, true, true, false);
+	}
+
+	@Test
+	void eachItemCarriesAllItsColorsInOrderWithTheirOwnStock() {
+		long product = product("dos-colores", Section.MEN, 1, 0);
+		fixtures.variant(fixtures.productColor(product, white, 2), "M", 1, 3);
+
+		MvcTestResult result = list("");
+
+		assertThat(result).bodyJson().extractingPath("$.items[0].colors[*].slug").asArray()
+				.containsExactly("negro", "blanco");
+		assertThat(result).bodyJson().extractingPath("$.items[0].colors[*].name").asArray()
+				.containsExactly("Negro", "Blanco");
+		assertThat(result).bodyJson().extractingPath("$.items[0].colors[0].imagePath").asString()
+				.startsWith("/products/");
+		assertThat(result).bodyJson().extractingPath("$.items[0].colors[*].soldOut").asArray()
+				.containsExactly(true, false);
+	}
+
+	@Test
+	void withASizeFilterAColorIsSoldOutWhenThatSizeHasNoStock() {
+		long product = product("por-talla", Section.MEN, 1, 2);
+		long inWhite = fixtures.productColor(product, white, 2);
+		fixtures.variant(inWhite, "M", 1, 0);
+		fixtures.variant(inWhite, "L", 2, 4);
+
+		assertThat(list("?size=M")).bodyJson().extractingPath("$.items[0].colors[*].soldOut").asArray()
+				.containsExactly(false, true);
+	}
+
+	@Test
+	void slugBringsExactlyTheAskedProductsNewestFirst() {
+		for (int age = 1; age <= 8; age++) {
+			product("producto-" + age, Section.MEN, age, 5);
+		}
+
+		MvcTestResult result = list(
+				"?slug=producto-1&slug=producto-2&slug=producto-3&slug=producto-5&slug=producto-6&slug=producto-8");
+
+		assertThat(result).bodyJson().extractingPath("$.total").isEqualTo(6);
+		assertThat(result).bodyJson().extractingPath("$.items[*].slug").asArray().containsExactly("producto-8",
+				"producto-6", "producto-5", "producto-3", "producto-2", "producto-1");
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "?slug=no-existe&slug=basica, 1", "?slug=no-existe, 0", "?slug=%00, 0" })
+	void anUnknownSlugBringsNothingInsteadOfBeingIgnored(String query, int expected) {
+		product("basica", Section.MEN, 1, 5);
+		product("otra", Section.MEN, 2, 5);
+
+		assertThat(list(query)).bodyJson().extractingPath("$.items").asArray().hasSize(expected);
+	}
+
+	@Test
+	void onlyTheFirstTwentyFourSlugsAreUsed() {
+		StringBuilder query = new StringBuilder("?limit=240");
+		for (int age = 1; age <= 25; age++) {
+			product("producto-" + age, Section.MEN, age, 5);
+			query.append("&slug=producto-").append(age);
+		}
+
+		MvcTestResult result = list(query.toString());
+
+		assertThat(result).bodyJson().extractingPath("$.total").isEqualTo(24);
+		assertThat(result).bodyJson().extractingPath("$.items[*].slug").asArray().doesNotContain("producto-25");
+	}
+
+	@Test
 	void aProductWithoutColorsHasNoPhotoAndIsSoldOut() {
 		fixtures.product("sin-colores", "Sin colores", category, 4_990_000, Section.MEN);
 

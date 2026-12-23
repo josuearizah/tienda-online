@@ -31,11 +31,11 @@ prueba y se ve fallar; lo visual se verifica con capturas y tu revisión.
 
 ## Fase 2: Datos y tarjeta (bloquea las historias)
 
-- [ ] T003 Prueba primero en `TEST/ProductListIntegrationTest.java` (`isNew` en los 8 más recientes con y sin filtros; `colors` en orden, con `soldOut` por color y con filtro de talla) y después `JAVA/ProductSummary.java` y `CatalogService.java` según contracts/catalog-api.md y data-model.md — RF: RF-010, RF-011 — Hecho cuando: el servidor entrega los campos nuevos.
-- [ ] T004 Prueba primero y después el parámetro `slug` (repetible, máximo 24, uno inexistente no trae nada) en `JAVA/CatalogController.java`, `CatalogService.java` y `ProductSpecifications.java` — RF: RF-008 — Hecho cuando: pedir 6 `slug` devuelve esas 6 prendas.
-- [ ] T005 Prueba primero y después `isNew`, `colors` y `slug` en `FE/lib/catalog-api.ts` — RF: RF-008, RF-010, RF-011 — Hecho cuando: una respuesta sin esos campos se trata como fallo.
-- [ ] T006 Prueba primero y después `FE/components/catalog/product-card.tsx` y `product-photo.tsx`: círculos de color fuera del enlace, cambio de foto y de «Agotado», marca «Nuevo», segunda foto al pasar en PC, enlace con el color elegido y áreas de 44 px — RF: RF-010, RF-011, RNF-001, RNF-002 — Hecho cuando: se cambia de color con dedo y teclado sin salir de la página.
-- [ ] T007 [Responsable] Aprobar las capturas de la tarjeta en celular y PC — RF: RNF-006 — Hecho cuando: das el visto bueno.
+- [X] T003 Prueba primero en `TEST/ProductListIntegrationTest.java` (`isNew` en los 8 más recientes con y sin filtros; `colors` en orden, con `soldOut` por color y con filtro de talla) y después `JAVA/ProductSummary.java` y `CatalogService.java` según contracts/catalog-api.md y data-model.md — RF: RF-010, RF-011 — Hecho cuando: el servidor entrega los campos nuevos.
+- [X] T004 Prueba primero y después el parámetro `slug` (repetible, máximo 24, uno inexistente no trae nada) en `JAVA/CatalogController.java`, `CatalogService.java` y `ProductSpecifications.java` — RF: RF-008 — Hecho cuando: pedir 6 `slug` devuelve esas 6 prendas.
+- [X] T005 Prueba primero y después `isNew`, `colors` y `slug` en `FE/lib/catalog-api.ts` — RF: RF-008, RF-010, RF-011 — Hecho cuando: una respuesta sin esos campos se trata como fallo.
+- [X] T006 Prueba primero y después `FE/components/catalog/product-card.tsx` y `product-photo.tsx`: círculos de color fuera del enlace, cambio de foto y de «Agotado», marca «Nuevo», segunda foto al pasar en PC, enlace con el color elegido y áreas de 44 px — RF: RF-010, RF-011, RNF-001, RNF-002 — Hecho cuando: se cambia de color con dedo y teclado sin salir de la página.
+- [X] T007 [Responsable] Aprobar las capturas de la tarjeta en celular y PC — RF: RNF-006 — Hecho cuando: das el visto bueno.
 
 ## Fase 3: HU-1 Moverme por la tienda (P1) 🎯 MVP
 

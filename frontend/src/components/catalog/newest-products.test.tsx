@@ -21,6 +21,8 @@ describe('NewestProducts', () => {
       imagePath: null,
       colorSlug: null,
       soldOut: false,
+      isNew: false,
+      colors: [],
     }
     vi.mocked(fetchProducts).mockResolvedValue({ status: 'OK', total: 24, items: [item], filters: { categories: [], sizes: [], colors: [] } })
 

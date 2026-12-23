@@ -4,7 +4,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -33,7 +35,7 @@ class CatalogService {
 
 	/** What a listing is asked for. Empty lists and {@code null} mean no restriction. */
 	record ListingQuery(Section section, String search, List<String> categories, List<String> sizes, List<String> colors,
-			Long minimumPriceCents, Long maximumPriceCents, String sort, int limit) {
+			Long minimumPriceCents, Long maximumPriceCents, String sort, int limit, List<String> slugs) {
 	}
 
 	ProductListResponse list(ListingQuery query) {
@@ -46,12 +48,15 @@ class CatalogService {
 				.and(ProductSpecifications.nameContains(query.search()));
 		Specification<Product> matching = found.and(ProductSpecifications.inCategories(categories))
 				.and(ProductSpecifications.priceBetween(query.minimumPriceCents(), query.maximumPriceCents()))
-				.and(ProductSpecifications.offering(colors, sizes));
+				.and(ProductSpecifications.offering(colors, sizes))
+				.and(ProductSpecifications.withSlugs(query.slugs()));
 		Sort order = query.sort() == null ? NEWEST : ORDERS.getOrDefault(query.sort(), NEWEST);
 		Page<Product> page = products.findAll(matching, PageRequest.of(0, query.limit(), order));
 
+		Set<Long> newest = products.findTop8ByOrderByCreatedAtDescIdDesc().stream().map(Product::getId)
+				.collect(Collectors.toSet());
 		List<ProductSummary> items = page.getContent().stream()
-				.map(product -> summarize(product, colors, sizes)).toList();
+				.map(product -> summarize(product, colors, sizes, newest.contains(product.getId()))).toList();
 		return new ProductListResponse(page.getTotalElements(), items, options(found));
 	}
 
@@ -80,7 +85,7 @@ class CatalogService {
 	 * sold out when none of the filtered combinations has stock (RF-008). Without filters that is the
 	 * first color with stock.
 	 */
-	private static ProductSummary summarize(Product product, List<String> colors, List<String> sizes) {
+	private static ProductSummary summarize(Product product, List<String> colors, List<String> sizes, boolean isNew) {
 		List<ProductColor> matching = product.getColors().stream()
 				.filter(color -> colors.isEmpty() || colors.contains(color.getColor().getSlug()))
 				.filter(color -> sizes.isEmpty() || color.getVariants().stream().anyMatch(v -> sizes.contains(v.getSize())))
@@ -89,7 +94,13 @@ class CatalogService {
 		Optional<ProductColor> shown = available.or(() -> matching.stream().findFirst());
 		return new ProductSummary(product.getSlug(), product.getName(), product.getPriceCents(),
 				shown.map(ProductColor::getImagePath).orElse(null),
-				shown.map(color -> color.getColor().getSlug()).orElse(null), available.isEmpty());
+				shown.map(color -> color.getColor().getSlug()).orElse(null), available.isEmpty(), isNew,
+				product.getColors().stream().map(color -> swatch(color, sizes)).toList());
+	}
+
+	private static ProductSummary.Swatch swatch(ProductColor color, List<String> sizes) {
+		return new ProductSummary.Swatch(color.getColor().getSlug(), color.getColor().getName(), color.getImagePath(),
+				!hasStock(color, sizes));
 	}
 
 	private static boolean hasStock(ProductColor color, List<String> sizes) {

@@ -22,6 +22,8 @@ function products(shown: number, total: number): ProductsResult {
     imagePath: null,
     colorSlug: null,
     soldOut: false,
+    isNew: false,
+    colors: [],
   }))
   return { status: 'OK', total, items, filters: options }
 }

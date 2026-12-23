@@ -31,6 +31,8 @@ class CatalogController {
 
 	private static final int MAX_LIMIT = 240;
 
+	private static final int MAX_SLUGS = 24;
+
 	private final CatalogService catalog;
 
 	CatalogController(CatalogService catalog) {
@@ -42,7 +44,7 @@ class CatalogController {
 			@RequestParam(required = false) List<String> category, @RequestParam(required = false) List<String> size,
 			@RequestParam(required = false) List<String> color, @RequestParam(required = false) String minPriceCents,
 			@RequestParam(required = false) String maxPriceCents, @RequestParam(required = false) String sort,
-			@RequestParam(required = false) String limit) {
+			@RequestParam(required = false) String limit, @RequestParam(required = false) List<String> slug) {
 		Long minimum;
 		Long maximum;
 		try {
@@ -56,7 +58,8 @@ class CatalogController {
 			return ResponseEntity.badRequest().body(INVALID_PRICE_RANGE);
 		}
 		return ResponseEntity.ok(catalog.list(new CatalogService.ListingQuery(parseSection(section), parseSearch(q), values(category),
-				values(size), values(color), minimum, maximum, sort, parseLimit(limit))));
+				values(size), values(color), minimum, maximum, sort, parseLimit(limit),
+				values(slug).stream().limit(MAX_SLUGS).toList())));
 	}
 
 	/** The database rejects the NUL character, so it never reaches a query. */

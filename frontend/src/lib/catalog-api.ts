@@ -10,7 +10,13 @@ export type ProductSummary = {
   imagePath: string | null
   colorSlug: string | null
   soldOut: boolean
+  /** One of the 8 newest products of the store. */
+  isNew: boolean
+  /** Every color of the product, in its own order. */
+  colors: ColorSwatch[]
 }
+
+export type ColorSwatch = { slug: string; name: string; imagePath: string | null; soldOut: boolean }
 
 export type ProductColor = {
   slug: string
@@ -44,6 +50,8 @@ export type ProductQuery = {
   maxPriceCents?: number
   sort?: 'price_asc' | 'price_desc'
   limit?: number
+  /** Only these products, at most 24. */
+  slug?: string[]
 }
 
 export type CatalogCause = 'timeout' | 'network' | 'invalid-response' | 'configuration' | `http-${number}`
@@ -69,7 +77,8 @@ type Options = { baseUrl?: string; fetchImpl?: typeof fetch; timeoutMs?: number 
  * throws to stop a prerender.
  */
 export async function fetchProducts(query: ProductQuery = {}, options: Options = {}): Promise<ProductsResult> {
-  const { q, section, category = [], size = [], color = [], minPriceCents, maxPriceCents, sort, limit } = query
+  const { q, section, category = [], size = [], color = [], slug = [] } = query
+  const { minPriceCents, maxPriceCents, sort, limit } = query
   const params = new URLSearchParams()
   if (q) params.set('q', q)
   if (section) params.set('section', section)
@@ -80,6 +89,7 @@ export async function fetchProducts(query: ProductQuery = {}, options: Options =
   if (maxPriceCents !== undefined) params.set('maxPriceCents', String(maxPriceCents))
   if (sort) params.set('sort', sort)
   if (limit !== undefined) params.set('limit', String(limit))
+  for (const value of slug) params.append('slug', value)
 
   const answer = await request(params.size > 0 ? `?${params}` : '', options)
   if ('cause' in answer) return unavailable(answer.cause)
@@ -152,6 +162,19 @@ function isProduct(value: unknown): value is ProductSummary {
     typeof value.priceCents === 'number' &&
     isTextOrNull(value.imagePath) &&
     isTextOrNull(value.colorSlug) &&
+    typeof value.soldOut === 'boolean' &&
+    typeof value.isNew === 'boolean' &&
+    Array.isArray(value.colors) &&
+    value.colors.every(isSwatch)
+  )
+}
+
+function isSwatch(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    typeof value.slug === 'string' &&
+    typeof value.name === 'string' &&
+    isTextOrNull(value.imagePath) &&
     typeof value.soldOut === 'boolean'
   )
 }
