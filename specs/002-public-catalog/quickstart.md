@@ -5,7 +5,7 @@ Preparación y comandos: `README.md`. Arrancar backend y frontend; las migracion
 | Paso | Qué hacer | Resultado esperado | Cubre |
 |---|---|---|---|
 | 1 | Abrir `/` | Marca RG4L Urban, aviso, Hombre, Mujer y 4 productos | RF-001, RF-002, RF-017 |
-| 2 | En `/mujer`, «Ver más» dos veces, abrir un producto, volver | Mismos productos y posición | RF-006, RF-010 |
+| 2 | En `/mujer`, «Ver más» (con 18 productos solo hay uno), abrir un producto, volver | Mismos productos y posición | RF-006, RF-010 |
 | 3 | Filtrar talla M y color negro, copiar la dirección en otra pestaña | Mismos resultados, fotos negras | RF-007, RF-008 |
 | 4 | Ordenar por precio | Orden correcto en ambos sentidos | RF-009 |
 | 5 | Buscar `pantalon` y `CARGO` desde `/mujer` | Resultados de toda la tienda | RF-011 |

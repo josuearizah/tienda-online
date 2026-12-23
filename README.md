@@ -1,15 +1,21 @@
-# TiendaOnline
+# RG4L Urban
 
-Tienda de ropa online para Colombia, para hombre y mujer, hecha desde cero como proyecto de
-portafolio.
+Tienda de ropa urbana online para Colombia, para hombre y mujer, hecha desde cero como proyecto de
+portafolio. El repositorio, los paquetes y las bases de datos se llaman `tienda`/`TiendaOnline`.
 
 > **Tienda de demostración: no se hacen envíos ni cobros reales.**
 
 ## Estado
 
-En construcción. Ya está lista la **spec 001, esqueleto del proyecto**: la tienda web, el servidor y
-la base de datos funcionan juntos. La portada muestra el aviso de demostración y un indicador que
-comprueba si todo responde. Todavía no hay catálogo, cuentas, carrito ni pagos.
+En construcción. Ya están listas:
+
+- **Spec 001, esqueleto del proyecto**: la tienda web, el servidor y la base de datos funcionan
+  juntos, y la página `/estado` comprueba si todo responde.
+- **Spec 002, catálogo público**: portada, secciones Hombre y Mujer, ficha con color y talla,
+  filtros, orden y búsqueda por nombre, con 24 productos de ejemplo.
+
+El diseño actual es una base sencilla; su rediseño tendrá una spec propia. Todavía no hay cuentas,
+carrito, pedidos ni pagos, y los productos no se pueden editar desde la tienda.
 
 El proyecto se desarrolla con especificaciones (Spec Kit): cada funcionalidad tiene su spec, plan y
 tareas en [`specs/`](specs/).
@@ -96,9 +102,11 @@ npm install
 npm run dev
 ```
 
-Abre <http://localhost:3000>. La portada debe mostrar el aviso de demostración y, en «Estado del
-sistema», **Todo funciona**. Si muestra un problema temporal, comprueba que el servidor y
-PostgreSQL estén en marcha y pulsa «Volver a comprobar».
+Abre <http://localhost:3000>. La portada debe mostrar el aviso de demostración, los accesos a
+Hombre y Mujer y 4 productos. El catálogo de ejemplo se carga solo al arrancar el servidor.
+
+Si aparece un problema temporal, comprueba que el servidor y PostgreSQL estén en marcha;
+<http://localhost:3000/estado> debe decir **Todo funciona**.
 
 Para detener cada parte, pulsa `Ctrl+C` en su terminal.
 
@@ -156,3 +164,7 @@ $env:BACKEND_URL = "http://localhost:8080"; npm run build
 Todos los derechos reservados. Puedes descargar el proyecto y ejecutarlo en tu equipo solo para
 evaluarlo. Cualquier otro uso, copia, distribución o venta necesita autorización. Ver
 [LICENSE](LICENSE).
+
+Las fotos de productos son de terceros, de [Unsplash](https://unsplash.com), y conservan su propia
+licencia: ver sus [créditos](frontend/public/products/CREDITS.md). Los productos y precios son
+inventados.
