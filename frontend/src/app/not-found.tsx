@@ -6,12 +6,12 @@ import Link from 'next/link'
  */
 export default function NotFound() {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-start justify-center gap-4 px-4 py-16">
-      <h1 className="text-2xl font-semibold">Página no encontrada</h1>
+    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center text-center gap-4 px-4 py-16">
+      <h1 className="font-graffiti text-4xl">Página no encontrada</h1>
       <p>La dirección que buscas no existe o ya no está disponible.</p>
       <Link
         href="/"
-        className="rounded underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="border-2 border-white px-6 py-3 font-button uppercase tracking-widest focus-visible:outline-2 focus-visible:outline-offset-4"
       >
         Volver a la portada
       </Link>

@@ -1,32 +1,30 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Anton, Archivo, Pirata_One, Rubik_Wet_Paint } from "next/font/google";
 import "./globals.css";
 import { DemoBanner } from "@/components/demo-banner";
+import { SiteHeader } from "@/components/site-header";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/copy";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// Typefaces approved for the brand (DESIGN.md). next/font serves them from the store itself.
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"] });
+const pirata = Pirata_One({ variable: "--font-pirata", weight: "400", subsets: ["latin"] });
+const graffiti = Rubik_Wet_Paint({ variable: "--font-graffiti-face", weight: "400", subsets: ["latin"] });
+const anton = Anton({ variable: "--font-anton", weight: "400", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "TiendaOnline — tienda de demostración",
-  description:
-    "Tienda de ropa online para Colombia, para hombre y mujer. Tienda de demostración: no se hacen envíos ni cobros reales.",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${archivo.variable} ${pirata.variable} ${graffiti.variable} ${anton.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <DemoBanner />
+        <SiteHeader />
         {children}
       </body>
     </html>
