@@ -91,8 +91,8 @@ Empieza con HU-5 adelantada (T013), para que el indicador no desaparezca al camb
 - [X] T036 [Responsable] Revisar en las capturas que todo funciona con la base visual actual (el rediseño es de la spec de diseño) — RF: RNF-002, RNF-006 — Hecho cuando: apruebas el funcionamiento; los cambios de aspecto van a la spec de diseño.
 - [X] T037 Actualizar `README.md` (marca, catálogo, pruebas) y `LICENSE` (fotos de terceros) — RF: RF-001, RF-015 — Hecho cuando: el repositorio describe la tienda real y sus fotos.
 - [X] T038 Comprobar que no hay secretos ni `dangerouslySetInnerHTML`, y ejecutar todas las pruebas — RF: RNF-004, RNF-005, RNF-007 — Hecho cuando: todo en verde, con los resultados informados.
-- [ ] T039 Con tu permiso, `push` y pull request — RF: RF-001 — Hecho cuando: `backend`, `frontend` y `e2e` están en verde.
-- [ ] T040 [Responsable] Añadir `e2e` a las comprobaciones obligatorias de `main` en GitHub — RF: RNF-007 — Hecho cuando: una pull request con `e2e` en rojo no se puede fusionar.
+- [X] T039 Con tu permiso, `push` y pull request — RF: RF-001 — Hecho cuando: `backend`, `frontend` y `e2e` están en verde.
+- [X] T040 [Responsable] Añadir `e2e` a las comprobaciones obligatorias de `main` en GitHub — RF: RNF-007 — Hecho cuando: una pull request con `e2e` en rojo no se puede fusionar.
 - [ ] T041 [Responsable] Revisar y fusionar la pull request — RF: RF-001 — Hecho cuando: la spec 002 está en `main`.
 
 ---
