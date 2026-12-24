@@ -144,8 +144,8 @@ Como visitante, quiero que la tienda se sienta viva sin que el movimiento me fre
 - **RF-003**: El menú DEBE abrirse a pantalla completa en celular y como panel de categorías con foto en PC. A pantalla completa muestra el aviso de demostración; el panel de PC se cierra también al pulsar fuera o al salir de él con el teclado.
 - **RF-004**: El buscador DEBE abrirse a pantalla completa en celular y como panel bajo la cabecera en PC, con el comportamiento de búsqueda de la spec 002. A pantalla completa muestra el aviso de demostración; el panel de PC se cierra también al pulsar fuera o al salir de él con el teclado.
 - **RF-005**: El pie DEBE incluir la tienda, las categorías, el estado, el aviso de demostración, los créditos de las fotos, el nombre en grande y «Volver arriba».
-- **RF-006**: La portada DEBE mostrar los bloques y el orden del escenario 1 de HU-2. Reemplaza el RF-002 de la spec 002 (4 productos).
-- **RF-007**: La franja en movimiento DEBE tener un botón para pausarla y reanudarla.
+- **RF-006**: La portada DEBE mostrar los bloques y el orden del escenario 1 de HU-2. Reemplaza el RF-002 de la spec 002 (4 productos). «Recién llegado» tiene «Ver todo», que abre toda la tienda por novedades; «Pa’l frío», los 4 buzos y chaquetas más nuevos, tiene «Ver todo» a esa categoría; cada categoría abre su categoría; «La calle manda» no tiene enlace propio.
+- **RF-007**: La franja en movimiento DEBE tener un botón para pausarla y reanudarla. También se detiene mientras el ratón está encima.
 - **RF-008**: «La calle manda» DEBE mostrar una lista fija de 6 prendas, 3 de mujer y 3 de hombre, aprobada por la persona responsable.
 - **RF-009**: Los accesos por categoría de la portada, el menú y el pie DEBEN llevar a toda la tienda filtrada por esa categoría, con su nombre como título. Los accesos por categoría dentro de un listado filtran ese mismo listado.
 - **RF-010**: La tarjeta DEBE mostrar foto, nombre, precio, «agotado» si corresponde y los colores disponibles; elegir un color cambia la foto y en PC al pasar se ve el segundo color.

@@ -56,14 +56,14 @@ prueba y se ve fallar; lo visual se verifica con capturas y tu revisión.
 
 **Prueba independiente**: recorrer la portada de arriba abajo en celular y PC y usar cada acceso.
 
-- [ ] T016 [HU2] [Responsable] Aprobar las 6 prendas de «La calle manda» y las fotos nuevas (autor, enlace y tamaño) antes de descargarlas — RF: RF-008, RF-015 — Hecho cuando: das el visto bueno a las dos listas.
-- [ ] T017 [HU2] Descargar las fotos aprobadas a `frontend/public/home/` y sustituir las unisex en `frontend/public/products/` sin cambiar nombres; anotar origen y licencia en `CREDITS.md` — RF: RF-015 — Hecho cuando: Mujer se ve de mujer y cada foto tiene crédito.
-- [ ] T018 [HU2] Recorrido en `frontend/e2e/home.spec.ts` (orden de bloques, 8 «Nuevo», 6 y 4 prendas, pausa) y actualizar en `frontend/e2e/browse.spec.ts` la portada de 4 productos; verlo fallar — RF: RF-006, RF-007 — Hecho cuando: está en rojo.
-- [ ] T019 [HU2] Prueba primero y después las 6 prendas (3 de mujer y 3 de hombre) en `FE/lib/home-content.ts` y los textos de marca en `FE/lib/copy.ts` — RF: RF-008, RF-019 — Hecho cuando: ningún texto de marca queda escrito en un componente.
-- [ ] T020 [HU2] Prueba primero y después la portada principal con tinte azul y la franja con botón de pausa en `FE/components/home/`, usadas en `FE/app/page.tsx`, con marcador y texto alternativo si una foto no carga; iconos de pausa y reproducir — RF: RF-006, RF-007, RF-016 — Hecho cuando: la franja se pausa y se reanuda.
-- [ ] T021 [HU2] Prueba primero y después «Recién llegado» (8), categorías con foto, «Pa’l frío» (4) y la frase de marca; un bloque sin prendas no aparece y una foto de categoría que no carga muestra un marcador; flecha en los accesos — RF: RF-006, RF-009 — Hecho cuando: cada acceso lleva a su sitio.
-- [ ] T022 [HU2] Prueba primero y después «La calle manda»: deslizable en celular; en PC avanza con el scroll y el foco del teclado muestra la prenda (D6) — RF: RF-006, RF-008, RNF-001, RNF-003 — Hecho cuando: las 6 se alcanzan con dedo, ratón y teclado, y T018 pasa.
-- [ ] T023 [HU2] [Responsable] Aprobar las capturas de la portada — RF: RNF-006 — Hecho cuando: das el visto bueno.
+- [X] T016 [HU2] [Responsable] Aprobar las 6 prendas de «La calle manda» y las fotos nuevas (autor, enlace y tamaño) antes de descargarlas — RF: RF-008, RF-015 — Hecho cuando: das el visto bueno a las dos listas.
+- [X] T017 [HU2] Descargar las fotos aprobadas a `frontend/public/home/` y sustituir las unisex en `frontend/public/products/` sin cambiar nombres; anotar origen y licencia en `CREDITS.md` — RF: RF-015 — Hecho cuando: Mujer se ve de mujer y cada foto tiene crédito.
+- [X] T018 [HU2] Recorrido en `frontend/e2e/home.spec.ts` (orden de bloques, 8 «Nuevo», 6 y 4 prendas, pausa) y actualizar en `frontend/e2e/browse.spec.ts` la portada de 4 productos; verlo fallar — RF: RF-006, RF-007 — Hecho cuando: está en rojo.
+- [X] T019 [HU2] Prueba primero y después las 6 prendas (3 de mujer y 3 de hombre) en `FE/lib/home-content.ts` y los textos de marca en `FE/lib/copy.ts` — RF: RF-008, RF-019 — Hecho cuando: ningún texto de marca queda escrito en un componente.
+- [X] T020 [HU2] Prueba primero y después la portada principal con tinte azul y la franja con botón de pausa en `FE/components/home/`, usadas en `FE/app/page.tsx`, con marcador y texto alternativo si una foto no carga; iconos de pausa y reproducir — RF: RF-006, RF-007, RF-016 — Hecho cuando: la franja se pausa y se reanuda.
+- [X] T021 [HU2] Prueba primero y después «Recién llegado» (8), categorías con foto, «Pa’l frío» (4) y la frase de marca; un bloque sin prendas no aparece y una foto de categoría que no carga muestra un marcador; flecha en los accesos — RF: RF-006, RF-009 — Hecho cuando: cada acceso lleva a su sitio.
+- [X] T022 [HU2] Prueba primero y después «La calle manda»: deslizable en celular; en PC avanza con el scroll y el foco del teclado muestra la prenda (D6) — RF: RF-006, RF-008, RNF-001, RNF-003 — Hecho cuando: las 6 se alcanzan con dedo, ratón y teclado, y T018 pasa.
+- [X] T023 [HU2] [Responsable] Aprobar las capturas de la portada — RF: RNF-006 — Hecho cuando: das el visto bueno.
 
 ## Fase 5: HU-3 Listado (P2)
 

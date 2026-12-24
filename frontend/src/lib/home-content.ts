@@ -9,6 +9,16 @@ export const HOME_CATEGORIES = [
   { slug: 'accesorios', name: 'Accesorios', photo: '/products/morral-jornada-negro.webp' },
 ]
 
+/** «La calle manda» (RF-008): three for women and three for men, approved on 2026-12-24. */
+export const STREET_SLUGS = [
+  'top-acanalado-luna',
+  'pantalon-cargo-parque',
+  'short-denim-verano',
+  'chaqueta-bomber-metro',
+  'camiseta-manga-larga-neon',
+  'bermuda-cancha',
+]
+
 /** A category opens the whole store filtered by it (RF-009). */
 export function categoryHref(slug: string): string {
   return `/buscar?categoria=${slug}`

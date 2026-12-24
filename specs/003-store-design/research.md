@@ -9,6 +9,7 @@
 - **Decisión**: cada bloque es una consulta a `GET /api/products`. «La calle manda» usa un parámetro nuevo `slug`, y la lista fija vive en `lib/home-content.ts`, que también guarda la foto de cada categoría.
 - **Motivo**: es contenido editorial, no una regla de negocio.
 - **Descartado**: una tabla y una migración para 6 elementos.
+- **Aprobado el 2026-12-24**: «La calle manda» lleva `top-acanalado-luna`, `pantalon-cargo-parque` y `short-denim-verano` (mujer) y `chaqueta-bomber-metro`, `camiseta-manga-larga-neon` y `bermuda-cancha` (hombre). La portada usa `home/portada-mujer.webp` (la única en celular), `portada-hombre.webp` y `portada-pareja.webp`.
 
 ## D3. «También te puede gustar» y «sin resultados»
 - **Decisión**: con los parámetros que ya existen (`category`, `section`, `limit`); se pide una de más y se quita la prenda actual. Para una prenda unisex no se envía `section`.

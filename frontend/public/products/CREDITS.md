@@ -2,7 +2,7 @@
 
 Fotos de [Unsplash](https://unsplash.com), bajo la [licencia de Unsplash](https://unsplash.com/license)
 (uso gratuito, también comercial). Conservan la licencia de sus autores: no las cubre la licencia del
-proyecto. Se descargaron el 2026-12-21, recortadas a 800 × 1000 px y en formato WebP.
+proyecto. Se descargaron el 2026-12-21, recortadas a 800 × 1000 px y en formato WebP. Seis se cambiaron el 2026-12-24 para que la sección Mujer se vea de mujer.
 
 | Archivo | Autor | Foto |
 |---|---|---|
@@ -10,10 +10,10 @@ proyecto. Se descargaron el 2026-12-21, recortadas a 800 × 1000 px y en formato
 | `bolso-cruzado-paso-negro.webp` | [Rendy Risman](https://unsplash.com/@rtchwork) | <https://unsplash.com/photos/K_CF0Ub5p0w> |
 | `buzo-con-capota-nocturno-beige.webp` | [Julee Juu](https://unsplash.com/@julee_juu) | <https://unsplash.com/photos/Q7p4G1eInWw> |
 | `buzo-con-capota-nocturno-gris.webp` | [Khalid Boutchich](https://unsplash.com/@khalidboutchich) | <https://unsplash.com/photos/p_CAhGaMf8M> |
-| `buzo-con-capota-nocturno-negro.webp` | [Rafay Ansari](https://unsplash.com/@rafayyansari) | <https://unsplash.com/photos/lETfyhB8g4Q> |
+| `buzo-con-capota-nocturno-negro.webp` | [Jabari Timothy](https://unsplash.com/@jabarib) | <https://unsplash.com/photos/M62XCcWoP0> |
 | `buzo-corto-brisa-beige.webp` | [pedram sedghi](https://unsplash.com/@pedram_sedghi) | <https://unsplash.com/photos/BnYQ5Pqt_LE> |
 | `buzo-corto-brisa-blanco.webp` | [John Lord Vicente](https://unsplash.com/@john_vicente26) | <https://unsplash.com/photos/wax4UIouNJc> |
-| `buzo-cuello-redondo-plaza-gris.webp` | [Filip Baotić](https://unsplash.com/@filipbaotic) | <https://unsplash.com/photos/6fQ3I_rjuVo> |
+| `buzo-cuello-redondo-plaza-gris.webp` | [Ivan Kazlouskij](https://unsplash.com/@ivankazlouskij) | <https://unsplash.com/photos/4GTAFCWIN78> |
 | `buzo-cuello-redondo-plaza-vinotinto.webp` | [Taylor](https://unsplash.com/@xoutcastx) | <https://unsplash.com/photos/QPOFrbtoyOQ> |
 | `camiseta-basica-barrio-blanco.webp` | [Mediamodifier](https://unsplash.com/@mediamodifier) | <https://unsplash.com/photos/bcRtywoae40> |
 | `camiseta-basica-barrio-negro.webp` | [Or Hakim](https://unsplash.com/@orhakim) | <https://unsplash.com/photos/54nNRfM6qZo> |
@@ -22,16 +22,16 @@ proyecto. Se descargaron el 2026-12-21, recortadas a 800 × 1000 px y en formato
 | `camiseta-manga-larga-neon-negro.webp` | [Ryan Hoffman](https://unsplash.com/@ryanhoffman007) | <https://unsplash.com/photos/A7f7XRKgUWc> |
 | `camiseta-oversize-asfalto-blanco.webp` | [Ernest Flowers](https://unsplash.com/@ernestflowerss) | <https://unsplash.com/photos/KgxrePavTcQ> |
 | `camiseta-oversize-asfalto-gris.webp` | [amirreza momennia](https://unsplash.com/@amirreza_momennia) | <https://unsplash.com/photos/zVDKs3kVrJw> |
-| `camiseta-oversize-asfalto-negro.webp` | [mehrab zahedbeigi](https://unsplash.com/@estoymhrb) | <https://unsplash.com/photos/KnuZoFu59y8> |
-| `camiseta-rayas-esquina-azul.webp` | [Ahmed Sheraz](https://unsplash.com/@sheraz_official__) | <https://unsplash.com/photos/R7J9dV7Dprc> |
+| `camiseta-oversize-asfalto-negro.webp` | [Ali Muhammad](https://unsplash.com/@aali_jaffry) | <https://unsplash.com/photos/vkTjN8Asujg> |
+| `camiseta-rayas-esquina-azul.webp` | [Surojit Das](https://unsplash.com/@madartist1) | <https://unsplash.com/photos/OGVqg-aijj8> |
 | `chaqueta-bomber-metro-negro.webp` | [Chris Lynch](https://unsplash.com/@chris_lynch_) | <https://unsplash.com/photos/8ZGZXJkwXOc> |
 | `chaqueta-denim-calle-azul.webp` | [Apostolos Vamvouras](https://unsplash.com/@apostolosv) | <https://unsplash.com/photos/UA3oq96JO6s> |
 | `chaqueta-rompevientos-cerro-negro.webp` | [William Larsen](https://unsplash.com/@wx7tech) | <https://unsplash.com/photos/yIdYg7FoU0A> |
 | `chaqueta-rompevientos-cerro-verde-oliva.webp` | [Kazi Mizan](https://unsplash.com/@kaziminmizan) | <https://unsplash.com/photos/U7kQWiOVhkc> |
 | `gorra-cumbre-beige.webp` | [Benjamin R.](https://unsplash.com/@dapperprofessional) | <https://unsplash.com/photos/gcZcCqpGEw0> |
-| `gorra-cumbre-negro.webp` | [Maksym Tymchyk](https://unsplash.com/@maksym_tymchyk) | <https://unsplash.com/photos/tQHbLO9ErgM> |
+| `gorra-cumbre-negro.webp` | [Divaris Shirichena](https://unsplash.com/@divaris) | <https://unsplash.com/photos/9Q9jZZXo8Ts> |
 | `gorro-tejido-niebla-gris.webp` | [Anna Evans](https://unsplash.com/@anevans) | <https://unsplash.com/photos/JzM_CKHErRE> |
-| `gorro-tejido-niebla-negro.webp` | [Spencer Quast](https://unsplash.com/@sqencer) | <https://unsplash.com/photos/b46qhdnHnrM> |
+| `gorro-tejido-niebla-negro.webp` | [Collins Lesulie](https://unsplash.com/@clesulie) | <https://unsplash.com/photos/8EM9lor8nUo> |
 | `jean-ancho-avenida-azul.webp` | [McFollis](https://unsplash.com/@thisismcfollis) | <https://unsplash.com/photos/QhR0sJYvMxU> |
 | `jean-ancho-avenida-negro.webp` | [Anastasia](https://unsplash.com/@anastasia__ph) | <https://unsplash.com/photos/ElamT1Z7RL0> |
 | `jogger-trote-gris.webp` | [engin akyurt](https://unsplash.com/@enginakyurt) | <https://unsplash.com/photos/y2WnRJssfZw> |

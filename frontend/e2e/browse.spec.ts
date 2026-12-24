@@ -5,16 +5,18 @@ import { expect, test, type Page } from "@playwright/test";
 
 const productLinks = (page: Page) => page.getByRole("main").locator('a[href^="/producto/"]');
 
-test("the home page leads to both sections and shows the 4 newest products", async ({ page }) => {
+test("the home page leads to both sections and shows the 8 newest products", async ({ page }) => {
   await page.goto("/");
   const main = page.getByRole("main");
 
   await expect(main.getByRole("link", { name: "Hombre" })).toHaveAttribute("href", "/hombre");
   await expect(main.getByRole("link", { name: "Mujer" })).toHaveAttribute("href", "/mujer");
 
-  await expect(productLinks(page)).toHaveCount(4);
-  await expect(productLinks(page).first()).toContainText("Camiseta oversize Asfalto");
-  await expect(main).toContainText("Gorra Cumbre");
+  // «Recién llegado» (RF-006 of spec 003 replaces the 4 of spec 002).
+  const newest = main.getByRole("region", { name: "Recién llegado" }).locator('a[href^="/producto/"]');
+  await expect(newest).toHaveCount(8);
+  await expect(newest.first()).toContainText("Camiseta oversize Asfalto");
+  await expect(newest.filter({ hasText: "Gorra Cumbre" })).toHaveCount(1);
 });
 
 for (const section of [
