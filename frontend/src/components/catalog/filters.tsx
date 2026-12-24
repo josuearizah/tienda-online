@@ -29,6 +29,20 @@ const toDraft = (filters: Applied): Draft => ({
   invalid: false,
 })
 
+/**
+ * The draft for a new address. A price typed and not yet applied stays: the list of the previous
+ * mark can arrive while the visitor is writing it.
+ */
+function followAddress(draft: Draft, before: Applied, now: Applied): Draft {
+  const was = toDraft(before)
+  const next = toDraft(now)
+  return {
+    ...next,
+    minimum: draft.minimum === was.minimum ? next.minimum : draft.minimum,
+    maximum: draft.maximum === was.maximum ? next.maximum : draft.maximum,
+  }
+}
+
 /** Pesos as people write them («$ 150.000»): `null` when empty, `undefined` when not an amount. */
 function readPesos(text: string): number | null | undefined {
   const digits = text.replace(/[\s.$]/g, '')
@@ -77,11 +91,10 @@ export function Filters({ options, filters, basePath, total, query, children }: 
   const [panel, setPanel] = useState(() => toDraft(filters))
 
   // When the address changes, the controls follow it (React's «adjust state while rendering»).
-  const address = toSearch(filters)
-  const [seen, setSeen] = useState(address)
-  if (seen !== address) {
-    setSeen(address)
-    setColumn(toDraft(filters))
+  const [seen, setSeen] = useState(filters)
+  if (toSearch(seen) !== toSearch(filters)) {
+    setSeen(filters)
+    setColumn(followAddress(column, seen, filters))
   }
 
   function apply(next: Applied) {

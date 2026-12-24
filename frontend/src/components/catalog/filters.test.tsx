@@ -30,6 +30,39 @@ function renderFilters(params: SearchParams = {}, total = 5) {
   )
 }
 
+/** The same listing once the address has changed, as when the new list arrives. */
+function listing(params: SearchParams) {
+  return (
+    <Filters options={options} filters={parseFilters(params)} basePath="/hombre" total={5}>
+      <p>productos</p>
+    </Filters>
+  )
+}
+
+describe('Filters while the list is still loading', () => {
+  const maximum = () => column().getByRole('textbox', { name: 'Precio máximo' })
+
+  test('keeps the price being typed when the list of the previous mark arrives', () => {
+    const { rerender } = render(listing({}))
+    fireEvent.click(column().getByRole('checkbox', { name: 'Negro' }))
+    fireEvent.change(maximum(), { target: { value: '150000' } })
+
+    rerender(listing({ color: 'negro' }))
+
+    expect(maximum()).toHaveValue('150000')
+    fireEvent.keyDown(maximum(), { key: 'Enter' })
+    goesTo('/hombre?color=negro&precio_max=150000')
+  })
+
+  test('follows the price of the address when nothing was being typed', () => {
+    const { rerender } = render(listing({ precio_max: '90000' }))
+
+    rerender(listing({}))
+
+    expect(maximum()).toHaveValue('')
+  })
+})
+
 /** The column of wide screens, where every change applies at once. */
 const column = () => within(screen.getByRole('complementary', { name: 'Filtros' }))
 
