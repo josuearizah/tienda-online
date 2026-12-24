@@ -17,6 +17,10 @@ export default defineConfig({
   projects: [
     { name: "mobile", use: { ...devices["Pixel 7"] } },
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
+    // RNF-009 (specs/003-store-design, research.md D16): Safari's engine and Firefox too.
+    { name: "mobile-safari", use: { ...devices["iPhone 14"] } },
+    { name: "tablet-safari", use: { ...devices["iPad (gen 7)"] } },
+    { name: "desktop-firefox", use: { ...devices["Desktop Firefox"] } },
   ],
   webServer: {
     command: `npm run build && npm run start -- --port ${PORT}`,

@@ -13,7 +13,7 @@ La preparación inicial (bases de datos y `.env`) está en `README.md`. En Windo
 |---|---|---|
 | Arrancar | `./gradlew bootRun` (puerto 8080) | `npm install` y `npm run dev` (puerto 3000) |
 | Probar | `./gradlew test` | `npm run lint`, `npm run typecheck` y `npm test` |
-| Recorridos en navegador | en marcha (`bootRun`) | `npm run test:e2e` (la primera vez, `npx playwright install chromium`) |
+| Recorridos en navegador | en marcha (`bootRun`) | `npm run test:e2e` (la primera vez, `npx playwright install chromium firefox webkit`) |
 | Compilar | `./gradlew build` | `npm run build`, con `BACKEND_URL` definida |
 
 Las pruebas del backend necesitan PostgreSQL en marcha y usan solo `TEST_DB_URL`. Si cambia un

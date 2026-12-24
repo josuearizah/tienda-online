@@ -112,5 +112,7 @@
   }
   html {
     @apply font-sans;
+    /* The notice and the header stay on top, so what gets the focus stops below them. */
+    scroll-padding-top: 9rem;
   }
 }

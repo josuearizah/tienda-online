@@ -20,6 +20,9 @@
 - P: ¿Se quedan los textos del prototipo? → R: No gustan y se van a cambiar; sirven provisionalmente para ver algo básico.
 - P: ¿«También te puede gustar» mezcla secciones? → R: No: una prenda de hombre muestra hombre y unisex; una de mujer, mujer y unisex; una unisex, cualquiera de la categoría.
 - P: ¿De dónde salen las 4 prendas nuevas cuando no hay resultados? → R: De la sección en la que está el visitante; en la búsqueda o una categoría, de toda la tienda.
+- P: ¿Qué cabecera, menú y buscador usa la tableta (768 a 1023 px)? → R: Los del celular. La responsable dejó la decisión a Claude.
+- P: ¿Cómo se cierran los paneles de PC? → R: Con Escape, al elegir un enlace o enviar la búsqueda, al cambiar de página, al pulsar fuera y al salir de ellos con el teclado.
+- P: El menú y el buscador a pantalla completa tapan el aviso de demostración, ¿se repite dentro? → R: Sí, en los dos.
 - P: ¿La tienda debe aparecer en los buscadores? → R: No: los productos son inventados. Se abre y se comparte por su enlace.
 - P: ¿Qué más necesita una buena tienda? → R: La responsable pide que no quede nada fuera; tras revisar la interfaz, la accesibilidad y los buscadores se añaden RF-020 a RF-026 y RNF-007 a RNF-009.
 
@@ -138,8 +141,8 @@ Como visitante, quiero que la tienda se sienta viva sin que el movimiento me fre
 
 - **RF-001**: Portada, listados, búsqueda, ficha, filtros, `/estado`, «no encontrada» y error DEBEN usar el estilo gótico negro: fondo negro, letra gótica en la marca y los titulares, grafiti solo en acentos grandes, rojo y azul con poca presencia y esquinas rectas salvo los círculos de color.
 - **RF-002**: La cabecera DEBE quedar fija, reducirse al bajar y dar acceso a Hombre, Mujer, categorías y búsqueda.
-- **RF-003**: El menú DEBE abrirse a pantalla completa en celular y como panel de categorías con foto en PC.
-- **RF-004**: El buscador DEBE abrirse a pantalla completa en celular y como panel bajo la cabecera en PC, con el comportamiento de búsqueda de la spec 002.
+- **RF-003**: El menú DEBE abrirse a pantalla completa en celular y como panel de categorías con foto en PC. A pantalla completa muestra el aviso de demostración; el panel de PC se cierra también al pulsar fuera o al salir de él con el teclado.
+- **RF-004**: El buscador DEBE abrirse a pantalla completa en celular y como panel bajo la cabecera en PC, con el comportamiento de búsqueda de la spec 002. A pantalla completa muestra el aviso de demostración; el panel de PC se cierra también al pulsar fuera o al salir de él con el teclado.
 - **RF-005**: El pie DEBE incluir la tienda, las categorías, el estado, el aviso de demostración, los créditos de las fotos, el nombre en grande y «Volver arriba».
 - **RF-006**: La portada DEBE mostrar los bloques y el orden del escenario 1 de HU-2. Reemplaza el RF-002 de la spec 002 (4 productos).
 - **RF-007**: La franja en movimiento DEBE tener un botón para pausarla y reanudarla.
@@ -155,7 +158,7 @@ Como visitante, quiero que la tienda se sienta viva sin que el movimiento me fre
 - **RF-017**: Los filtros, el orden, «Ver más», la posición al volver, las direcciones en español y el aviso de demostración DEBEN seguir funcionando como en la spec 002.
 - **RF-018**: `DESIGN.md` DEBE quedar como la guía vigente de colores, letras, rejilla, controles, fotos y movimiento.
 - **RF-019**: Los textos de marca (titular, títulos de bloques, franja y frase final) son provisionales: DEBEN estar reunidos en un solo lugar, y antes de cerrar esta spec la persona responsable DEBE entregar o aprobar los definitivos.
-- **RF-020**: Cada página DEBE ofrecer, como primer elemento al usar el teclado, «Saltar al contenido».
+- **RF-020**: Cada página DEBE ofrecer, como primer elemento al usar el teclado, «Saltar al contenido»: oculto hasta recibir el foco, arriba a la izquierda, rojo con letra blanca. «Volver arriba» DEBE llevar también el foco al inicio del contenido.
 - **RF-021**: Al filtrar u ordenar, los lectores de pantalla DEBEN anunciar cuántas prendas quedan, sin mover el foco.
 - **RF-022**: Al compartir el enlace de la portada, una sección o una ficha, la vista previa DEBE mostrar título, descripción e imagen; en la ficha, la foto de la prenda.
 - **RF-023**: La tienda DEBE tener icono propio en la pestaña y en la pantalla de inicio del celular, y la barra del navegador DEBE verse negra donde el navegador lo permita.

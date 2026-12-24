@@ -106,6 +106,8 @@ Con «reducir movimiento» todo queda quieto y visible. Sin librerías de animac
 | Ficha | Ruta, foto, datos y parecidas | Foto a un lado, datos fijos al otro y parecidas |
 | Pie | Columnas apiladas | 4 columnas y el nombre en grande |
 
+La tableta (768 a 1023 px) usa la cabecera, el menú, el buscador y el pie apilado del celular.
+
 Arriba de todas, el aviso de tienda de demostración.
 
 ## Voz

@@ -131,11 +131,12 @@ npm test
 ```
 
 **Recorridos en el navegador** (Playwright). Necesitan el servidor en marcha (paso 4). La tienda web
-se compila y se arranca sola en el puerto 3100. La primera vez hay que descargar el navegador:
+se compila y se arranca sola en el puerto 3100. Se prueban en Chrome, Safari (WebKit) y Firefox,
+con tamaños de celular, tableta y PC. La primera vez hay que descargar los navegadores:
 
 ```bash
 cd frontend
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npm run test:e2e
 ```
 

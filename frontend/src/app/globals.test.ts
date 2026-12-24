@@ -29,6 +29,10 @@ describe('store palette', () => {
     }
   })
 
+  it('leaves room under the fixed header for what receives the focus', () => {
+    expect(css).toMatch(/html\s*\{[^}]*scroll-padding-top: 9rem;/)
+  })
+
   it('draws the same visible focus everywhere', () => {
     expect(css).toMatch(/:focus-visible\s*\{\s*outline: 2px solid var\(--ring\);/)
   })

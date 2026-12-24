@@ -8,7 +8,8 @@ const productLinks = (page: Page) => page.getByRole("main").locator('a[href^="/p
 /** Opens the header search, writes and sends it with Enter. */
 async function search(page: Page, text: string) {
   await page.getByRole("banner").getByRole("button", { name: "Buscar", exact: true }).click();
-  const field = page.getByRole("banner").getByRole("searchbox", { name: "Buscar en la tienda" });
+  // On phones and tablets the field opens full screen, outside the header.
+  const field = page.getByRole("searchbox", { name: "Buscar en la tienda" });
   await field.fill(text);
   await field.press("Enter");
 }

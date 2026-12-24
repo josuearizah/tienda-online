@@ -19,7 +19,7 @@
 - **Descartado**: calcularlo en el navegador (duplica las reglas de filtro).
 
 ## D5. Menú y buscador
-- **Decisión**: en celular, `Sheet` (ya maneja Escape, foco atrapado y devolución del foco). En PC, paneles propios con `aria-expanded`. Ambos se cierran al cambiar de página.
+- **Decisión**: en celular, `Sheet` (ya maneja Escape, foco atrapado y devolución del foco). En PC, paneles propios con `aria-expanded`. Ambos se cierran al cambiar de página. Los paneles de PC se cierran además al pulsar fuera o al salir con el teclado, para no tapar lo que tiene el foco; los de pantalla completa repiten el aviso de demostración.
 
 ## D6. Movimiento sin librerías
 - **Decisión**: CSS dentro de `prefers-reduced-motion: no-preference` e `IntersectionObserver`.
@@ -33,7 +33,7 @@
 - El azul de marca no se usa para texto (2,6:1 sobre negro). El acento «manda» del prototipo, en azul, pasa a rojo.
 
 ## D8. Fotos
-- **Decisión**: Unsplash, como en la spec 002. Portada en `public/home/` a mayor resolución. Las unisex que cambian conservan el nombre del archivo, así no hace falta migración. Las categorías reutilizan fotos de producto.
+- **Decisión**: Unsplash, como en la spec 002. Portada en `public/home/` a mayor resolución. Las unisex que cambian conservan el nombre del archivo, así no hace falta migración. Las categorías reutilizan fotos de producto: camiseta oversize Asfalto blanca, chaqueta bomber Metro negra, pantalón cargo Parque beige y morral Jornada negro.
 - Cada descarga se aprueba antes y se anota en `CREDITS.md`.
 
 ## D9. Créditos en el pie

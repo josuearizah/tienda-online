@@ -9,9 +9,10 @@ export const BRAND_WORDMARK = 'Rg4l Urban'
 
 export const SITE_TITLE = `${BRAND_NAME} — tienda de demostración`
 
-export const SITE_DESCRIPTION =
-  `${BRAND_NAME}: ropa urbana para hombre y mujer, en Colombia. ` +
-  'Tienda de demostración: no se hacen envíos ni cobros reales.'
+/** Shown on every page while payments are not real (constitution, «Flujo de trabajo»). */
+export const DEMO_NOTICE = 'Tienda de demostración: no se hacen envíos ni cobros reales.'
+
+export const SITE_DESCRIPTION = `${BRAND_NAME}: ropa urbana para hombre y mujer, en Colombia. ${DEMO_NOTICE}`
 
 /** Listing messages: errors and states are said plainly (DESIGN.md, «Voz»). */
 export const EMPTY_LIST_MESSAGE = 'Todavía no hay productos aquí.'
