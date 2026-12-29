@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { connection } from 'next/server'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 import { fetchProducts, type ProductsResult } from '@/lib/catalog-api'
@@ -30,7 +30,7 @@ function products(shown: number, total: number): ProductsResult {
 
 async function renderSection(address: string | Record<string, string> = {}) {
   const searchParams = Promise.resolve(typeof address === 'string' ? { pagina: address } : address)
-  render(await SectionProducts({ section: 'men', basePath: '/hombre', searchParams }))
+  render(await SectionProducts({ title: 'Hombre', section: 'men', basePath: '/hombre', searchParams }))
 }
 
 const moreLink = () => screen.queryByRole('link', { name: 'Ver más' })
@@ -120,5 +120,67 @@ describe('SectionProducts', () => {
 
     expect(screen.getByRole('alert')).toHaveTextContent('Revisa el rango de precios.')
     expect(fetchProducts).toHaveBeenCalledWith({ section: 'men', limit: 12, category: [], size: ['M'], color: [] })
+  })
+})
+
+describe('SectionProducts header and counters', () => {
+  const accesses = () => within(screen.getByRole('navigation', { name: 'Filtrar por categoría' }))
+  const heading = () => screen.getByRole('heading', { level: 1 })
+
+  test('names the section, counts its products and offers every category', async () => {
+    vi.mocked(fetchProducts).mockResolvedValue(products(12, 16))
+
+    await renderSection()
+
+    expect(heading()).toHaveTextContent('Hombre')
+    expect(screen.getByText('16 prendas')).toBeInTheDocument()
+    expect(accesses().getAllByRole('link').map((link) => link.textContent)).toEqual([
+      'Todo',
+      'Camisetas y tops',
+      'Buzos y chaquetas',
+      'Pantalones y shorts',
+      'Accesorios',
+    ])
+    expect(accesses().getByRole('link', { name: 'Todo' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByText('Viendo 12 de 16')).toBeInTheDocument()
+  })
+
+  test('takes the name of the only chosen category and keeps color, price and order, not sizes', async () => {
+    vi.mocked(fetchProducts).mockResolvedValue(products(1, 1))
+
+    await renderSection({ categoria: 'accesorios', talla: 'M', color: 'negro', precio_max: '90000', orden: 'precio-asc' })
+
+    expect(heading()).toHaveTextContent('Accesorios')
+    expect(screen.getByText('1 prenda')).toBeInTheDocument()
+    expect(accesses().getByRole('link', { name: 'Accesorios' })).toHaveAttribute('aria-current', 'page')
+    expect(accesses().getByRole('link', { name: 'Todo' })).not.toHaveAttribute('aria-current')
+    expect(accesses().getByRole('link', { name: 'Buzos y chaquetas' })).toHaveAttribute(
+      'href',
+      '/hombre?categoria=buzos-y-chaquetas&color=negro&precio_max=90000&orden=precio-asc',
+    )
+    expect(accesses().getByRole('link', { name: 'Todo' })).toHaveAttribute(
+      'href',
+      '/hombre?color=negro&precio_max=90000&orden=precio-asc',
+    )
+  })
+
+  test('marks no category when several are chosen', async () => {
+    vi.mocked(fetchProducts).mockResolvedValue(products(2, 2))
+
+    await renderSection({ categoria: ['accesorios', 'buzos-y-chaquetas'] as unknown as string })
+
+    expect(heading()).toHaveTextContent('Hombre')
+    expect(accesses().queryByRole('link', { current: 'page' })).not.toBeInTheDocument()
+  })
+
+  test('without results, shows the 4 newest of its section under their own title', async () => {
+    vi.mocked(fetchProducts).mockResolvedValueOnce(products(0, 0)).mockResolvedValueOnce(products(4, 30))
+
+    await renderSection({ precio_max: '1000' })
+
+    expect(fetchProducts).toHaveBeenLastCalledWith({ section: 'men', limit: 4 })
+    const newest = within(screen.getByRole('region', { name: 'Lo más nuevo' }))
+    expect(newest.getAllByRole('link')).toHaveLength(4)
+    expect(screen.queryByText(/^Viendo/)).not.toBeInTheDocument()
   })
 })

@@ -1,12 +1,10 @@
 'use client'
 
 import { type FocusEvent, type ReactNode, useEffect, useRef, useState } from 'react'
+import { headerBottom } from '@/lib/header'
 
 /** Wide screens tall enough for a whole card, whose visitor accepts movement (research.md, D6). */
 const PINS = '(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)'
-
-/** Where the fixed notice and header end. */
-const headerBottom = () => document.querySelector('header')?.parentElement?.getBoundingClientRect().bottom ?? 0
 
 type Props = { title: string; heading?: ReactNode; children: ReactNode }
 

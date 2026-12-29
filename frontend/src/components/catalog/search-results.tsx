@@ -6,10 +6,5 @@ import { SectionProducts } from './section-listing'
 export async function SearchResults({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const query = parseQuery((await searchParams).q)
 
-  return (
-    <>
-      <h1 className="text-center font-graffiti text-3xl break-words md:text-4xl">{searchTitle(query)}</h1>
-      {await SectionProducts({ basePath: '/buscar', searchParams, query })}
-    </>
-  )
+  return SectionProducts({ title: searchTitle(query), basePath: '/buscar', searchParams, query })
 }

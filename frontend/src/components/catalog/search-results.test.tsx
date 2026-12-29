@@ -59,6 +59,22 @@ describe('SearchResults', () => {
     expect(screen.getByRole('link', { name: 'Ver más' })).toHaveAttribute('href', '/buscar?pagina=2')
   })
 
+  test('keeps the searched text in the category accesses', async () => {
+    vi.mocked(fetchProducts).mockResolvedValue(found(1, 1))
+
+    await renderResults({ q: 'gorra' })
+
+    expect(screen.getByRole('link', { name: 'Accesorios' })).toHaveAttribute('href', '/buscar?q=gorra&categoria=accesorios')
+  })
+
+  test('names the only chosen category when nothing was searched', async () => {
+    vi.mocked(fetchProducts).mockResolvedValue(found(1, 1))
+
+    await renderResults({ categoria: 'accesorios' })
+
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Accesorios')
+  })
+
   test('keeps what was searched in «Ver más», filters and order', async () => {
     vi.mocked(fetchProducts).mockResolvedValue(found(12, 24))
 
@@ -81,6 +97,8 @@ describe('SearchResults', () => {
     expect(screen.getByRole('link', { name: 'Hombre' })).toHaveAttribute('href', '/hombre')
     expect(screen.getByRole('link', { name: 'Mujer' })).toHaveAttribute('href', '/mujer')
     expect(screen.queryByRole('complementary')).not.toBeInTheDocument()
+    expect(screen.queryByRole('navigation', { name: 'Filtrar por categoría' })).not.toBeInTheDocument()
+    expect(screen.queryByText(/prendas?$/)).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('<script>alert(1)</script>')
     expect(document.querySelector('script')).toBeNull()
   })
@@ -91,7 +109,9 @@ describe('SearchResults', () => {
 
     await renderResults({ q: 'gorra', color: 'negro' })
 
-    expect(screen.getByRole('status')).toHaveTextContent('No hay prendas con esos filtros.')
+    expect(screen.getByText('No hay prendas con esos filtros.')).toBeInTheDocument()
+    // The newest ones come from the whole store, not from what was searched.
+    expect(fetchProducts).toHaveBeenLastCalledWith({ limit: 4 })
   })
 
   test('shows the temporary problem when the catalog fails', async () => {

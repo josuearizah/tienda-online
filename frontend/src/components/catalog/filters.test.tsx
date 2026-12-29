@@ -1,6 +1,6 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { useRouter } from 'next/navigation'
-import { beforeEach, describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { parseFilters, type SearchParams } from '@/lib/catalog-params'
 import { Filters } from './filters'
 
@@ -18,6 +18,8 @@ const options = {
 }
 
 beforeEach(() => {
+  // The panel counts its results; unless a test says otherwise, the answer never comes.
+  vi.stubGlobal('fetch', () => new Promise(() => {}))
   replace.mockReset()
   vi.mocked(useRouter).mockReturnValue({ replace } as unknown as ReturnType<typeof useRouter>)
 })
@@ -191,6 +193,53 @@ describe('Filters on phones', () => {
     renderFilters({ color: 'negro', talla: ['M', 'L'], precio_min: '1000' })
 
     expect(screen.getByRole('button', { name: 'Filtrar · 4' })).toBeInTheDocument()
+  })
+})
+
+describe('Filters panel count', () => {
+  const counted = (body: unknown, status = 200) => {
+    const fetch = vi.fn<typeof globalThis.fetch>(async () => new Response(JSON.stringify(body), { status }))
+    vi.stubGlobal('fetch', fetch)
+    return fetch
+  }
+  afterEach(() => vi.unstubAllGlobals())
+
+  test('says how many the marks would find, asking again when they change', async () => {
+    const fetch = counted({ total: 3 })
+    renderFilters()
+    const panel = openPanel()
+
+    expect(await panel.findByRole('button', { name: 'Ver 3 prendas' })).toBeInTheDocument()
+    expect(fetch).toHaveBeenLastCalledWith('/api/products/count?section=men', expect.anything())
+
+    fireEvent.click(panel.getByRole('checkbox', { name: 'Negro' }))
+
+    await waitFor(() =>
+      expect(fetch).toHaveBeenLastCalledWith('/api/products/count?color=negro&section=men', expect.anything()),
+    )
+    expect(replace).not.toHaveBeenCalled()
+  })
+
+  test('says «prenda» for one, and «Ver resultados» when the count is not known', async () => {
+    counted({ total: 1 })
+    renderFilters()
+    expect(await openPanel().findByRole('button', { name: 'Ver 1 prenda' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Cerrar' }))
+
+    counted({ code: 'CATALOG_UNAVAILABLE' }, 503)
+
+    expect(await openPanel().findByRole('button', { name: 'Ver resultados' })).toBeInTheDocument()
+  })
+
+  test('has icons for filtering and ordering, and a titled column on wide screens', () => {
+    counted({ total: 3 })
+    renderFilters()
+
+    const filter = screen.getByRole('button', { name: 'Filtrar' })
+    expect(filter).toHaveClass('size-11', 'md:hidden')
+    expect(filter.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+    expect(screen.getByRole('combobox', { name: 'Ordenar' }).parentElement!.querySelector('svg')).toBeInTheDocument()
+    expect(column().getByRole('heading', { name: 'Filtrar' })).toBeInTheDocument()
   })
 })
 

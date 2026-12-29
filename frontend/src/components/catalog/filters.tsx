@@ -1,12 +1,14 @@
 'use client'
 
+import { ArrowUpDown, SlidersHorizontal } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import type { FilterOptions } from '@/lib/catalog-api'
 import { changeFilters, type Filters as Applied, type SortOrder, toSearch } from '@/lib/catalog-params'
 import { swatch } from '@/lib/colors'
 import { INVALID_PRICE_MESSAGE, NO_RESULTS_MESSAGE } from '@/lib/copy'
+import { headerBottom } from '@/lib/header'
 import { formatPrice } from '@/lib/money'
 
 type Option = { slug: string; name: string }
@@ -17,7 +19,7 @@ type Group = 'categories' | 'sizes' | 'colors'
 type Draft = { filters: Applied; minimum: string; maximum: string; invalid: boolean }
 
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-4'
-const BOX_INPUT = 'peer absolute inset-0 z-10 cursor-pointer appearance-none'
+const BOX_INPUT = 'peer absolute inset-0 z-10 cursor-pointer appearance-none focus-visible:outline-hidden'
 const BOX_FOCUS = 'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-white'
 
 const NOTHING = { categories: [], sizes: [], colors: [], minPrice: null, maxPrice: null }
@@ -76,6 +78,8 @@ type Props = {
   total: number
   /** The searched text, kept in the address by every change. */
   query?: string
+  /** What follows the notice when the filters leave nothing. */
+  empty?: ReactNode
   children: ReactNode
 }
 
@@ -84,7 +88,7 @@ type Props = {
  * applies at once; phones a panel that waits for «Ver resultados». Everything goes to the address,
  * replacing the history entry, so «atrás» leaves the listing.
  */
-export function Filters({ options, filters, basePath, total, query, children }: Props) {
+export function Filters({ options, filters, basePath, total, query, empty, children }: Props) {
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [column, setColumn] = useState(() => toDraft(filters))
@@ -133,10 +137,20 @@ export function Filters({ options, filters, basePath, total, query, children }: 
   }
 
   const active = count(current)
+  const below = useHeaderBottom()
+  const marked = useCount(open ? countAddress(panel, basePath, query) : null)
 
   return (
-    <div className="flex flex-col gap-6 md:grid md:grid-cols-[13rem_1fr] md:items-start md:gap-8">
-      <aside aria-label="Filtros" className="hidden flex-col gap-6 md:flex">
+    <div className="flex flex-col gap-4 md:grid md:grid-cols-[13rem_1fr] md:items-start md:gap-8">
+      <aside
+        aria-label="Filtros"
+        style={{ top: below + 16, maxHeight: `calc(100vh - ${below + 32}px)` }}
+        className="hidden flex-col gap-6 md:sticky md:flex md:overflow-y-auto md:overscroll-contain"
+      >
+        <h2 className="flex items-center gap-2 text-[13px] font-extrabold uppercase">
+          <SlidersHorizontal aria-hidden="true" className="size-5" />
+          Filtrar
+        </h2>
         <Fields
           id="column"
           options={options}
@@ -149,16 +163,32 @@ export function Filters({ options, filters, basePath, total, query, children }: 
       </aside>
 
       <div className="flex min-w-0 flex-col gap-5">
-        <div className="flex flex-wrap items-center justify-center gap-2 md:justify-end">
+        {/* On phones the bar stays under the header, so filtering and ordering are always at hand. */}
+        <div
+          style={{ top: below }}
+          className="sticky z-30 flex flex-wrap items-center justify-between gap-2 border-b border-border bg-black py-2 md:static md:justify-end md:border-0"
+        >
           <Sheet open={open} onOpenChange={openPanel}>
             <SheetTrigger
-              className={`border-2 border-white px-4 py-2 text-xs font-black uppercase md:hidden ${active > 0 ? 'bg-white text-black' : ''} ${FOCUS}`}
+              aria-label={active > 0 ? `Filtrar · ${active}` : 'Filtrar'}
+              className={`relative grid size-11 cursor-pointer place-items-center border-2 border-white md:hidden ${active > 0 ? 'bg-white text-black' : ''} ${FOCUS}`}
             >
-              {active > 0 ? `Filtrar · ${active}` : 'Filtrar'}
+              <SlidersHorizontal aria-hidden="true" className="size-5" />
+              {active > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-2 -right-2 grid size-5 place-items-center bg-action-red text-xs font-bold text-white"
+                >
+                  {active}
+                </span>
+              )}
             </SheetTrigger>
-            <SheetContent side="bottom" className="max-h-[85svh] gap-6 overflow-y-auto p-4">
+            <SheetContent
+              side="bottom"
+              className="max-h-[85svh] gap-6 overflow-y-auto overscroll-contain p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
+            >
               <SheetTitle className="font-display text-3xl font-normal">Filtrar</SheetTitle>
-              <SheetDescription className="sr-only">Elige y pulsa «Ver resultados».</SheetDescription>
+              <SheetDescription className="sr-only">Elige y confirma abajo.</SheetDescription>
               <Fields
                 id="panel"
                 options={options}
@@ -172,7 +202,7 @@ export function Filters({ options, filters, basePath, total, query, children }: 
                 onClick={applyPanel}
                 className={`bg-action-red py-3 font-button tracking-widest text-white uppercase ${FOCUS}`}
               >
-                Ver resultados
+                {marked === null ? 'Ver resultados' : `Ver ${marked} ${marked === 1 ? 'prenda' : 'prendas'}`}
               </button>
               {active > 0 && (
                 <ClearButton
@@ -185,31 +215,94 @@ export function Filters({ options, filters, basePath, total, query, children }: 
             </SheetContent>
           </Sheet>
 
-          <Chips options={options} filters={current} onRemove={apply} />
+          {active > 0 && (
+            <div className="order-last flex basis-full flex-wrap gap-2 md:order-none md:flex-1 md:basis-0">
+              <Chips options={options} filters={current} onRemove={apply} />
+            </div>
+          )}
 
-          <select
-            aria-label="Ordenar"
-            value={current.sort}
-            onChange={(event) => apply({ ...current, sort: event.target.value as SortOrder })}
-            className={`border-2 border-white bg-black px-2 py-2 text-xs font-black uppercase ${FOCUS}`}
-          >
-            <option value="novedades">Novedades</option>
-            <option value="precio-asc">Precio: menor a mayor</option>
-            <option value="precio-desc">Precio: mayor a menor</option>
-          </select>
+          {/* On phones only the icon shows, with the native list over it. */}
+          <label className="relative grid size-11 place-items-center border-2 border-white focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-white md:flex md:size-auto md:gap-2 md:border-0 md:focus-within:outline-0">
+            <ArrowUpDown aria-hidden="true" className="size-5" />
+            <span className="hidden text-[13px] font-extrabold uppercase md:inline">Ordenar</span>
+            <select
+              aria-label="Ordenar"
+              value={current.sort}
+              onChange={(event) => apply({ ...current, sort: event.target.value as SortOrder })}
+              className="absolute inset-0 cursor-pointer bg-black text-xs font-black uppercase opacity-0 md:static md:border-2 md:border-white md:px-2 md:py-2 md:opacity-100"
+            >
+              <option value="novedades">Novedades</option>
+              <option value="precio-asc">Precio: menor a mayor</option>
+              <option value="precio-desc">Precio: mayor a menor</option>
+            </select>
+          </label>
         </div>
 
         {total === 0 && count(filters) > 0 ? (
-          <div role="status" className="flex flex-col items-center gap-4 py-8 text-center">
-            <p>{NO_RESULTS_MESSAGE}</p>
-            <ClearButton onClick={clear} />
-          </div>
+          <>
+            <div role="status" className="flex flex-col items-center gap-4 py-8 text-center">
+              <p>{NO_RESULTS_MESSAGE}</p>
+              <ClearButton onClick={clear} />
+            </div>
+            {empty}
+          </>
         ) : (
           children
         )}
       </div>
     </div>
   )
+}
+
+/** Where the fixed header ends, which changes when it gets smaller. */
+function useHeaderBottom() {
+  const [bottom, setBottom] = useState(0)
+
+  useEffect(() => {
+    const measure = () => setBottom(Math.round(headerBottom()))
+    // The header finishes shrinking a moment after the scroll that started it.
+    const later = () => {
+      measure()
+      window.setTimeout(measure, 350)
+    }
+    later()
+    window.addEventListener('scroll', later, { passive: true })
+    window.addEventListener('resize', later)
+    return () => {
+      window.removeEventListener('scroll', later)
+      window.removeEventListener('resize', later)
+    }
+  }, [])
+
+  return bottom
+}
+
+/** The address that counts what the panel has marked, or nothing when its prices make no sense. */
+function countAddress(panel: Draft, basePath: string, query?: string): string | null {
+  const marked = withPrices(panel)
+  if (!marked) return null
+  const params = new URLSearchParams(toSearch(changeFilters(marked, {}), query))
+  params.delete('orden')
+  if (basePath === '/hombre') params.set('section', 'men')
+  if (basePath === '/mujer') params.set('section', 'women')
+  return `/api/products/count${params.size > 0 ? `?${params}` : ''}`
+}
+
+/** The total the store answers for that address, or nothing while it is not known. */
+function useCount(address: string | null): number | null {
+  const [answer, setAnswer] = useState<{ address: string; total: number | null } | null>(null)
+
+  useEffect(() => {
+    if (!address) return
+    const controller = new AbortController()
+    fetch(address, { signal: controller.signal })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body) => setAnswer({ address, total: typeof body?.total === 'number' ? body.total : null }))
+      .catch(() => {})
+    return () => controller.abort()
+  }, [address])
+
+  return answer && answer.address === address ? answer.total : null
 }
 
 function ClearButton({ onClick }: { onClick: () => void }) {
@@ -295,7 +388,7 @@ function Fields({ id, options, draft, onToggle, onPrice, onPriceDone, onEnter }:
       <fieldset>
         <legend className={legend}>Categoría</legend>
         {options.categories.map(({ slug, name }) => (
-          <label key={slug} className="flex cursor-pointer items-center gap-2 py-1.5 text-sm">
+          <label key={slug} className="flex min-h-11 cursor-pointer items-center gap-2 text-sm">
             <input
               type="checkbox"
               checked={filters.categories.includes(slug)}
@@ -311,7 +404,7 @@ function Fields({ id, options, draft, onToggle, onPrice, onPriceDone, onEnter }:
         <legend className={legend}>Talla</legend>
         <div className="flex flex-wrap gap-2">
           {options.sizes.map((size) => (
-            <label key={size} className="relative grid h-11 min-w-11">
+            <label key={size} className="relative grid h-12 min-w-12">
               <input
                 type="checkbox"
                 aria-label={size}
@@ -342,7 +435,7 @@ function Fields({ id, options, draft, onToggle, onPrice, onPriceDone, onEnter }:
                 className={BOX_INPUT}
               />
               <span
-                className={`size-7 rounded-full border border-input peer-checked:ring-2 peer-checked:ring-accent-red peer-checked:ring-offset-2 peer-checked:ring-offset-black ${BOX_FOCUS}`}
+                className={`size-6 rounded-full border border-input peer-checked:ring-2 peer-checked:ring-accent-red peer-checked:ring-offset-2 peer-checked:ring-offset-black ${BOX_FOCUS}`}
                 style={{ background: swatch(slug) }}
               />
             </label>

@@ -93,7 +93,7 @@ test("each access leads to its place", async ({ page }) => {
   );
 });
 
-test("all six of the street are reached by scrolling and with the keyboard", async ({ page }) => {
+test("all six of the street are reached by scrolling and with the keyboard", async ({ page, context }) => {
   await page.goto("/");
   const products = cards(page, "La calle manda");
   await expect(products).toHaveCount(6);
@@ -105,17 +105,31 @@ test("all six of the street are reached by scrolling and with the keyboard", asy
   await last.focus();
   await expect(last).toBeInViewport({ ratio: 0.9 });
 
-  // By scrolling: the finger sideways on phones, the page down on wide screens.
-  await page.goto("/");
-  await expect(products).toHaveCount(6);
-  if ((await block(page, "La calle manda").getAttribute("data-pinned")) === "true") {
-    await block(page, "La calle manda").evaluate((section) =>
+  // By scrolling: the finger sideways on phones, the page down on wide screens. A new tab whose
+  // code arrives late, so this never depends on how fast the computer is.
+  const late = await context.newPage();
+  await late.route("**/_next/static/**/*.js", async (route) => {
+    await new Promise((done) => setTimeout(done, 2000));
+    await route.continue();
+  });
+  await late.goto("/", { waitUntil: "commit" });
+  const street = block(late, "La calle manda");
+  const lastOne = cards(late, "La calle manda").last();
+  await expect(cards(late, "La calle manda")).toHaveCount(6);
+  // Wide screens pin the block once the code runs; until then it looks like the phone one.
+  const wide = await late.evaluate(
+    () => matchMedia("(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)").matches,
+  );
+  const settled = () => expect(street).toHaveAttribute("data-pinned", String(wide));
+  await settled();
+  if ((await street.getAttribute("data-pinned")) === "true") {
+    await street.evaluate((section) =>
       window.scrollTo(0, section.getBoundingClientRect().bottom + window.scrollY - window.innerHeight),
     );
   } else {
-    await last.scrollIntoViewIfNeeded();
+    await lastOne.scrollIntoViewIfNeeded();
   }
-  await expect(last).toBeInViewport({ ratio: 0.9 });
+  await expect(lastOne).toBeInViewport({ ratio: 0.9 });
 });
 
 test("never scrolls sideways", async ({ page }) => {

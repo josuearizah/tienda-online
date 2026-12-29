@@ -69,12 +69,12 @@ prueba y se ve fallar; lo visual se verifica con capturas y tu revisión.
 
 **Prueba independiente**: los recorridos de filtros y orden de la spec 002, en celular y PC.
 
-- [ ] T024 [HU3] Ampliar `frontend/e2e/filters.spec.ts` (accesos por categoría, «Viendo X de Y», «Ver N prendas», sin resultados con 4 nuevas) y verlo fallar — RF: RF-012 — Hecho cuando: está en rojo.
-- [ ] T025 [HU3] Prueba primero y después `FE/app/api/products/count/route.ts` (D4 y contrato) — RF: RF-012, RF-017 — Hecho cuando: devuelve el total o `503` con código y mensaje.
-- [ ] T026 [HU3] Prueba primero y después `FE/components/catalog/filters.tsx`: barra fija «Filtrar» y «Ordenar», panel con «Ver N prendas», columna fija en PC y controles nuevos; iconos de filtrar y ordenar (con texto en PC) — RF: RF-012, RF-017, RNF-001, RNF-002 — Hecho cuando: el número coincide con los resultados.
-- [ ] T027 [HU3] Prueba primero y después `FE/components/catalog/section-listing.tsx` y `search-results.tsx`: título (nombre de la categoría si hay una y no hay texto), número de prendas, accesos por categoría, «Viendo X de Y» y 4 nuevas de su sección cuando los filtros no dan resultados (una búsqueda por nombre sin coincidencias sigue como en la spec 002) — RF: RF-009, RF-012 — Hecho cuando: T024 pasa.
-- [ ] T028 [HU3] Prueba primero y después el anuncio de cuántas prendas quedan al filtrar u ordenar, en `FE/components/catalog/section-listing.tsx` y `search-results.tsx` (D11) — RF: RF-021 — Hecho cuando: el texto cambia sin mover el foco.
-- [ ] T029 [HU3] [Responsable] Aprobar las capturas del listado y los filtros — RF: RNF-006 — Hecho cuando: das el visto bueno.
+- [X] T024 [HU3] Ampliar `frontend/e2e/filters.spec.ts` (accesos por categoría, «Viendo X de Y», «Ver N prendas», sin resultados con 4 nuevas) y verlo fallar — RF: RF-012 — Hecho cuando: está en rojo.
+- [X] T025 [HU3] Prueba primero y después `FE/app/api/products/count/route.ts` (D4 y contrato) — RF: RF-012, RF-017 — Hecho cuando: devuelve el total o `503` con código y mensaje.
+- [X] T026 [HU3] Prueba primero y después `FE/components/catalog/filters.tsx`: barra fija «Filtrar» y «Ordenar», panel con «Ver N prendas», columna fija en PC y controles nuevos; iconos de filtrar y ordenar (con texto en PC) — RF: RF-012, RF-017, RNF-001, RNF-002 — Hecho cuando: el número coincide con los resultados.
+- [X] T027 [HU3] Prueba primero y después `FE/components/catalog/section-listing.tsx` y `search-results.tsx`: título (nombre de la categoría si hay una y no hay texto), número de prendas, accesos por categoría, «Viendo X de Y» y 4 nuevas de su sección cuando los filtros no dan resultados (una búsqueda por nombre sin coincidencias sigue como en la spec 002) — RF: RF-009, RF-012 — Hecho cuando: T024 pasa.
+- [X] T028 [HU3] Prueba primero y después el anuncio de cuántas prendas quedan al filtrar u ordenar, en `FE/components/catalog/section-listing.tsx` y `search-results.tsx` (D11) — RF: RF-021 — Hecho cuando: el texto cambia sin mover el foco.
+- [X] T029 [HU3] [Responsable] Aprobar las capturas del listado y los filtros — RF: RNF-006 — Hecho cuando: das el visto bueno.
 
 ## Fase 6: HU-4 Ficha (P2)
 
