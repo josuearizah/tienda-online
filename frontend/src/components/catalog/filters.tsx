@@ -8,7 +8,7 @@ import type { FilterOptions } from '@/lib/catalog-api'
 import { changeFilters, type Filters as Applied, type SortOrder, toSearch } from '@/lib/catalog-params'
 import { swatch } from '@/lib/colors'
 import { INVALID_PRICE_MESSAGE, NO_RESULTS_MESSAGE } from '@/lib/copy'
-import { headerBottom } from '@/lib/header'
+import { useHeaderBottom } from '@/lib/header'
 import { formatPrice } from '@/lib/money'
 
 type Option = { slug: string; name: string }
@@ -96,14 +96,22 @@ export function Filters({ options, filters, basePath, total, query, empty, child
 
   // When the address changes, the controls follow it (React's «adjust state while rendering»).
   const [seen, setSeen] = useState(filters)
+  // What was asked for and has not arrived yet, oldest first.
+  const [asked, setAsked] = useState<string[]>([])
   if (toSearch(seen) !== toSearch(filters)) {
     setSeen(filters)
-    setColumn(followAddress(column, seen, filters))
+    const arrived = asked.indexOf(toSearch(filters))
+    // The list of an earlier mark leaves the later ones alone; any other address is followed.
+    const late = arrived >= 0 && arrived < asked.length - 1
+    setAsked(late ? asked.slice(arrived + 1) : [])
+    if (!late) setColumn(followAddress(column, seen, filters))
   }
 
   function apply(next: Applied) {
     setColumn(toDraft(next))
-    router.replace(basePath + toSearch(changeFilters(next, {}), query), { scroll: false })
+    const applied = changeFilters(next, {})
+    setAsked([...asked, toSearch(applied)])
+    router.replace(basePath + toSearch(applied, query), { scroll: false })
   }
 
   /** The marks of the column, keeping prices already applied rather than half typed ones. */
@@ -252,29 +260,6 @@ export function Filters({ options, filters, basePath, total, query, empty, child
       </div>
     </div>
   )
-}
-
-/** Where the fixed header ends, which changes when it gets smaller. */
-function useHeaderBottom() {
-  const [bottom, setBottom] = useState(0)
-
-  useEffect(() => {
-    const measure = () => setBottom(Math.round(headerBottom()))
-    // The header finishes shrinking a moment after the scroll that started it.
-    const later = () => {
-      measure()
-      window.setTimeout(measure, 350)
-    }
-    later()
-    window.addEventListener('scroll', later, { passive: true })
-    window.addEventListener('resize', later)
-    return () => {
-      window.removeEventListener('scroll', later)
-      window.removeEventListener('resize', later)
-    }
-  }, [])
-
-  return bottom
 }
 
 /** The address that counts what the panel has marked, or nothing when its prices make no sense. */

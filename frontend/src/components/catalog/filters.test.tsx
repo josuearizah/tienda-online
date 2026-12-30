@@ -56,6 +56,16 @@ describe('Filters while the list is still loading', () => {
     goesTo('/hombre?color=negro&precio_max=150000')
   })
 
+  test('keeps the second mark when the list of the first one arrives', () => {
+    const { rerender } = render(listing({}))
+    fireEvent.click(column().getByRole('checkbox', { name: 'Accesorios' }))
+    fireEvent.click(column().getByRole('checkbox', { name: 'Negro' }))
+
+    rerender(listing({ categoria: 'accesorios' }))
+
+    expect(column().getByRole('checkbox', { name: 'Negro' })).toBeChecked()
+  })
+
   test('follows the price of the address when nothing was being typed', () => {
     const { rerender } = render(listing({ precio_max: '90000' }))
 

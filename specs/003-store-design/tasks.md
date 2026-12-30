@@ -80,10 +80,10 @@ prueba y se ve fallar; lo visual se verifica con capturas y tu revisión.
 
 **Prueba independiente**: abrir fichas de las cuatro categorías en celular y PC.
 
-- [ ] T030 [HU4] Ampliar `frontend/e2e/product.spec.ts` (ruta de regreso, orden de datos, parecidas sin la actual y de su sección) y verlo fallar — RF: RF-013 — Hecho cuando: está en rojo.
-- [ ] T031 [HU4] Prueba primero y después `FE/components/catalog/product-detail.tsx` y `product-options.tsx`: ruta de regreso, orden, datos fijos en PC — RF: RF-013, RF-017 — Hecho cuando: color y talla funcionan como en la spec 002.
-- [ ] T032 [HU4] Prueba primero y después «También te puede gustar» en `FE/components/catalog/related-products.tsx` (D3: hasta 4; hombre ve hombre y unisex, mujer ve mujer y unisex, unisex toda la categoría), leyendo `section` en `FE/lib/catalog-api.ts` — RF: RF-013 — Hecho cuando: T030 pasa.
-- [ ] T033 [HU4] [Responsable] Aprobar las capturas de la ficha — RF: RNF-006 — Hecho cuando: das el visto bueno.
+- [X] T030 [HU4] Ampliar `frontend/e2e/product.spec.ts` (ruta de regreso, orden de datos, parecidas sin la actual y de su sección) y verlo fallar — RF: RF-013 — Hecho cuando: está en rojo.
+- [X] T031 [HU4] Prueba primero y después `FE/components/catalog/product-detail.tsx` y `product-options.tsx`: ruta de regreso, orden, datos fijos en PC — RF: RF-013, RF-017 — Hecho cuando: color y talla funcionan como en la spec 002.
+- [X] T032 [HU4] Prueba primero y después «También te puede gustar» en `FE/components/catalog/related-products.tsx` (D3: hasta 4; hombre ve hombre y unisex, mujer ve mujer y unisex, unisex toda la categoría), leyendo `section` en `FE/lib/catalog-api.ts` — RF: RF-013 — Hecho cuando: T030 pasa.
+- [X] T033 [HU4] [Responsable] Aprobar las capturas de la ficha — RF: RNF-006 — Hecho cuando: das el visto bueno.
 
 ## Fase 7: HU-5 Movimiento (P3)
 
@@ -100,7 +100,7 @@ prueba y se ve fallar; lo visual se verifica con capturas y tu revisión.
 - [ ] T039 Icono `FE/app/icon.png` y `apple-icon.png` en lugar de `favicon.ico`, `FE/app/manifest.ts` para la pantalla de inicio en Android, y color de la barra en `FE/app/layout.tsx` (D13) — RF: RF-023 — Hecho cuando: la pestaña muestra el icono nuevo y el `manifest` lo declara.
 - [ ] T040 [Responsable] Aprobar el icono — RF: RF-023 — Hecho cuando: das el visto bueno.
 - [ ] T041 Prueba primero y después `FE/app/error.tsx` y `global-error.tsx` (D14) — RF: RF-025 — Hecho cuando: un error forzado muestra el mensaje en español y «Reintentar».
-- [ ] T042 Repaso de uso táctil y acabado en todas las pantallas: muescas, fondo quieto con paneles, respuesta al tocar, precios alineados y titulares (D15) — RF: RNF-007, RNF-008 — Hecho cuando: cada punto se comprueba en los perfiles de celular y PC.
+- [ ] T042 Repaso de uso táctil y acabado en todas las pantallas: muescas, fondo quieto con paneles, respuesta al tocar, precios alineados y titulares (D15); revisar además el rastro de texto visto una vez en celular entre el aviso de demostración y la cabecera al bajar en la ficha — RF: RNF-007, RNF-008 — Hecho cuando: cada punto se comprueba en los perfiles de celular y PC.
 - [ ] T043 Seguir quickstart.md completo, incluidos todos los recorridos de la spec 002 — RF: RF-017 — Hecho cuando: cada paso da el resultado esperado o queda anotado.
 - [ ] T044 Lighthouse en portada, listado, ficha y menú abierto, contraste, teclado, 320, 768, 1280 y 1920 px, celular en horizontal y texto al 200 % — RF: RNF-001, RNF-002, RNF-004 — Hecho cuando: no hay errores A ni AA, no hay desplazamiento lateral y el contenido principal carga en menos de 3 s sin saltos.
 - [ ] T045 [Responsable] Probar la tienda en los dispositivos y navegadores reales que tengas y anotar cuáles en quickstart.md — RF: RNF-009 — Hecho cuando: queda la lista con su resultado.

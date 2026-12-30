@@ -84,7 +84,9 @@ test("a product opens in the filtered color and going back keeps the filters", a
   await productLinks(page).first().click();
 
   await expect(page).toHaveURL("/producto/jean-ancho-avenida?color=negro");
-  await expect(page.getByRole("main").getByRole("radio", { name: "Negro" })).toBeChecked();
+  await expect(
+    page.getByRole("main").getByRole("group", { name: /^Color:/ }).getByRole("radio", { name: "Negro" }),
+  ).toBeChecked();
 
   await page.goBack();
 

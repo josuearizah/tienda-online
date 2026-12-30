@@ -31,6 +31,8 @@ export type Product = {
   description: string
   priceCents: number
   category: { slug: string; name: string }
+  /** Unisex products appear in both sections of the store. */
+  section: 'men' | 'women' | 'unisex'
   colors: ProductColor[]
 }
 
@@ -224,7 +226,9 @@ function isProductDetail(value: unknown): value is Product {
     typeof value.description === 'string' &&
     typeof value.priceCents === 'number' &&
     isRecord(value.category) &&
+    typeof value.category.slug === 'string' &&
     typeof value.category.name === 'string' &&
+    ['men', 'women', 'unisex'].includes(value.section as string) &&
     Array.isArray(value.colors) &&
     value.colors.every(isColor)
   )

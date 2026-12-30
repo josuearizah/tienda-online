@@ -45,6 +45,14 @@ describe('ProductOptions', () => {
     expect(screen.getAllByRole('radio', { checked: true })).toHaveLength(1)
   })
 
+  test('only the drawing shows the keyboard focus, not the control over it too', () => {
+    renderOptions('gris')
+
+    for (const radio of screen.getAllByRole('radio')) {
+      expect(radio).toHaveClass('focus-visible:outline-hidden')
+    }
+  })
+
   test('changing the color changes the photo and the address, without a new history entry', () => {
     const entries = window.history.length
     renderOptions()

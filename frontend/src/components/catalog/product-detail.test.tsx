@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { connection } from 'next/server'
 import { notFound } from 'next/navigation'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
@@ -12,6 +12,8 @@ vi.mock('next/navigation', () => ({
   }),
 }))
 vi.mock('@/lib/catalog-api', () => ({ fetchProduct: vi.fn() }))
+// A server component inside another one; it has its own tests.
+vi.mock('./related-products', () => ({ RelatedProducts: () => null }))
 
 const color = (slug: string, name: string, available: boolean) => ({
   slug,
@@ -26,6 +28,7 @@ const product: Product = {
   description: 'Gorra de seis paneles.',
   priceCents: 4_990_000,
   category: { slug: 'accesorios', name: 'Accesorios' },
+  section: 'unisex',
   colors: [color('negro', 'Negro', false), color('beige', 'Beige', true)],
 }
 
@@ -56,6 +59,25 @@ describe('ProductDetail', () => {
     expect(screen.getByText('$49.900')).toBeInTheDocument()
     expect(screen.getByText('Accesorios')).toBeInTheDocument()
     expect(screen.getByText('Gorra de seis paneles.')).toBeInTheDocument()
+  })
+
+  const wayBack = () =>
+    within(screen.getByRole('navigation', { name: 'Ruta de regreso' }))
+      .getAllByRole('link')
+      .map((link) => [link.textContent, link.getAttribute('href')])
+
+  test.each([
+    ['men', [['Hombre', '/hombre'], ['Accesorios', '/hombre?categoria=accesorios']]],
+    ['women', [['Mujer', '/mujer'], ['Accesorios', '/mujer?categoria=accesorios']]],
+    ['unisex', [['Accesorios', '/buscar?categoria=accesorios']]],
+  ] as const)('the way back of a %s garment', async (section, links) => {
+    vi.mocked(fetchProduct).mockResolvedValue({ status: 'OK', product: { ...product, section } })
+
+    await renderDetail()
+
+    expect(wayBack()).toEqual(links)
+    // The category is only there: not repeated above the name.
+    expect(screen.getAllByText('Accesorios')).toHaveLength(1)
   })
 
   test.each([

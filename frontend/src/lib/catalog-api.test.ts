@@ -234,6 +234,8 @@ describe('fetchProduct', () => {
   test.each([
     ['an HTTP error', respondWith(500, {}), 'http-500'],
     ['a body without colors', respondWith(200, { ...product, colors: undefined }), 'invalid-response'],
+    ['an unknown section', respondWith(200, { ...product, section: 'kids' }), 'invalid-response'],
+    ['a category without address', respondWith(200, { ...product, category: { name: 'Accesorios' } }), 'invalid-response'],
     ['a broken size', respondWith(200, { ...product, colors: [{ slug: 'x', name: 'X', imagePath: null, sizes: [{}] }] }), 'invalid-response'],
     ['no connection', (async () => Promise.reject(new TypeError('fetch failed'))) as typeof fetch, 'network'],
   ])('is unavailable and logs it on %s', async (_case, fetchImpl, cause) => {

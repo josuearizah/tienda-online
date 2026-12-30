@@ -4,10 +4,12 @@ import { type ReactNode, useId, useState } from 'react'
 import type { ProductColor } from '@/lib/catalog-api'
 import { swatch } from '@/lib/colors'
 import { soldOutMessage } from '@/lib/copy'
+import { useHeaderBottom } from '@/lib/header'
 import { ProductPhoto } from './product-photo'
 
 /** The input covers its drawing, so clicks and focus reach a real radio button. */
-const RADIO = 'peer absolute inset-0 z-10 cursor-pointer appearance-none disabled:cursor-not-allowed'
+const RADIO =
+  'peer absolute inset-0 z-10 cursor-pointer appearance-none focus-visible:outline-hidden disabled:cursor-not-allowed'
 const FOCUS = 'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-white'
 
 type Props = {
@@ -30,7 +32,8 @@ export function ProductOptions({ slug, name, colors, initialColor, children, det
   const group = useId()
   const [colorSlug, setColorSlug] = useState(initialColor)
   const [size, setSize] = useState<string | null>(null)
-  const color = colors.find((option) => option.slug === colorSlug) ?? colors[0]
+  const below = useHeaderBottom()
+  const color =colors.find((option) => option.slug === colorSlug) ?? colors[0]
 
   function chooseColor(next: ProductColor) {
     setColorSlug(next.slug)
@@ -49,7 +52,8 @@ export function ProductOptions({ slug, name, colors, initialColor, children, det
         name={name}
         sizes="(min-width: 768px) 50vw, 100vw"
       />
-      <div className="flex flex-col gap-6">
+      {/* Beside the photo on wide screens, the data stays in sight while the page goes down. */}
+      <div style={{ top: below + 16 }} className="flex flex-col gap-6 md:sticky">
         {children}
         {color && (
           <>
@@ -67,7 +71,7 @@ export function ProductOptions({ slug, name, colors, initialColor, children, det
                       className={RADIO}
                     />
                     <span
-                      className={`size-8 rounded-full border border-input peer-checked:ring-2 peer-checked:ring-accent-red peer-checked:ring-offset-2 peer-checked:ring-offset-black ${FOCUS}`}
+                      className={`size-6 rounded-full border border-input peer-checked:ring-2 peer-checked:ring-accent-red peer-checked:ring-offset-2 peer-checked:ring-offset-black ${FOCUS}`}
                       style={{ background: swatch(option.slug) }}
                     />
                   </label>
