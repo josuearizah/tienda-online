@@ -38,6 +38,9 @@ de fallo y de concurrencia. Todo error corregido lleva una prueba que lo reprodu
 ### VII. Móvil primero y accesible
 Cada pantalla se diseña primero para móvil y cumple WCAG 2.2 AA.
 
+Excepción aprobada (2026-12-30): la franja en movimiento de la tienda no tiene control de pausa
+(criterio 2.2.2). Motivo: la persona responsable quiere que no se detenga nunca.
+
 ### VIII. Simplicidad del stack
 Stack aprobado: Next.js + TypeScript + Tailwind + shadcn/ui; Java 21 + Spring Boot 4.x (con Spring
 Data JPA y Spring Security) + Gradle; PostgreSQL 18 + Flyway; Wompi; JUnit 6 y Playwright. Monolito
@@ -65,5 +68,5 @@ repositorio. Se enmienda por escrito, con motivo y su aprobación; los planes co
 cumplimiento y justifican cualquier excepción. La versión sube en MAYOR si se elimina o redefine un
 principio, en MENOR si se añade uno y en PARCHE si solo se aclara.
 
-**Versión**: 1.0.1 | **Ratificada**: 2026-12-18 | **Última enmienda**: 2026-12-18 (JUnit 5 → JUnit 6,
-la versión que trae Spring Boot 4.x)
+**Versión**: 2.0.0 | **Ratificada**: 2026-12-18 | **Última enmienda**: 2026-12-30 (excepción en el
+principio VII: franja sin pausa)

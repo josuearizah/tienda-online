@@ -3,6 +3,10 @@
 import Image from 'next/image'
 import { useState } from 'react'
 
+/** A card comes a little closer under the pointer; its second photo fades in (PC only). */
+const ZOOM =
+  'motion-safe:transition-[opacity,scale] motion-safe:duration-500 motion-safe:group-hover/photo:scale-105'
+
 type Props = {
   src: string | null
   name: string
@@ -23,9 +27,9 @@ export function ProductPhoto({ src, name, sizes, hoverSrc, framed = true }: Prop
   const [hoverFailed, setHoverFailed] = useState(false)
 
   return (
-    <div className={`relative aspect-[4/5] w-full ${framed ? 'border border-border' : 'bg-surface'}`}>
+    <div className={`relative aspect-[4/5] w-full overflow-hidden ${framed ? 'border border-border' : 'bg-surface'}`}>
       {src && !failed ? (
-        <Image src={src} alt={`Foto de ${name}`} fill sizes={sizes} className="object-cover" onError={() => setFailed(true)} />
+        <Image src={src} alt={`Foto de ${name}`} fill sizes={sizes} className={`object-cover ${ZOOM}`} onError={() => setFailed(true)} />
       ) : (
         <div
           role="img"
@@ -42,7 +46,7 @@ export function ProductPhoto({ src, name, sizes, hoverSrc, framed = true }: Prop
           alt=""
           fill
           sizes={sizes}
-          className="hidden object-cover opacity-0 duration-500 group-hover/photo:opacity-100 motion-safe:transition-opacity [@media(hover:hover)]:block"
+          className={`hidden object-cover opacity-0 group-hover/photo:opacity-100 [@media(hover:hover)]:block ${ZOOM}`}
           onError={() => setHoverFailed(true)}
         />
       )}

@@ -92,7 +92,9 @@ export function SearchForm() {
         <Search aria-hidden="true" className="size-6" />
       </button>
       {shown === 'panel' && (
-        <div className="absolute inset-x-0 top-full border-b-[3px] border-brand bg-black px-10 py-6">{form}</div>
+        <div className="absolute inset-x-0 top-full border-b-[3px] border-brand bg-black px-10 py-6 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-2 motion-safe:duration-300">
+          {form}
+        </div>
       )}
       <Sheet open={shown === 'dialog'} onOpenChange={(open) => !open && close()}>
         <SheetContent

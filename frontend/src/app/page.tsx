@@ -4,6 +4,7 @@ import { Hero } from '@/components/home/hero'
 import { Marquee } from '@/components/home/marquee'
 import { ProductBlock } from '@/components/home/product-block'
 import { StreetBlock } from '@/components/home/street-block'
+import { LitPhrase } from '@/components/motion/lit-phrase'
 import { BRAND_PHRASE, BRAND_PHRASE_ACCENT, HOME_BLOCKS } from '@/lib/copy'
 import { categoryHref } from '@/lib/home-content'
 
@@ -31,9 +32,11 @@ export default function Home() {
           href={categoryHref(WARM_CATEGORY)}
         />
       </Suspense>
-      <p className="mx-auto max-w-[1100px] px-4 py-14 text-center font-display text-4xl leading-tight lg:py-28 lg:text-[88px]">
-        {BRAND_PHRASE} <span className="text-accent-red">{BRAND_PHRASE_ACCENT}</span>
-      </p>
+      <LitPhrase
+        text={BRAND_PHRASE}
+        accent={BRAND_PHRASE_ACCENT}
+        className="mx-auto max-w-[1100px] px-4 py-14 text-center font-display text-4xl leading-tight lg:py-28 lg:text-[88px]"
+      />
     </main>
   )
 }

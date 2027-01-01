@@ -89,25 +89,41 @@ prueba y se ve fallar; lo visual se verifica con capturas y tu revisión.
 
 **Prueba independiente**: recorrer las pantallas con y sin «reducir movimiento».
 
-- [ ] T034 [HU5] Recorrido en `frontend/e2e/motion.spec.ts` con «reducir movimiento» (todo visible y quieto) y verlo fallar donde aún no se cumpla — RF: RNF-003 — Hecho cuando: la prueba existe.
-- [ ] T035 [HU5] Prueba primero y después `FE/components/motion/` (aparición escalonada visible si el código no corre) y aplicar entrada del titular y fotos, acercamiento, frase que se enciende y apertura de paneles (D6) — RF: RNF-003, RNF-005 — Hecho cuando: T034 pasa y `package.json` no tiene librerías nuevas.
-- [ ] T036 [HU5] [Responsable] Probar el movimiento en tu celular y tu PC — RF: RNF-006 — Hecho cuando: lo apruebas.
+- [X] T034 [HU5] Recorrido en `frontend/e2e/motion.spec.ts` con «reducir movimiento» (todo visible y quieto) y verlo fallar donde aún no se cumpla — RF: RNF-003 — Hecho cuando: la prueba existe.
+- [X] T035 [HU5] Prueba primero y después `FE/components/motion/` (aparición escalonada visible si el código no corre) y aplicar entrada del titular y fotos, acercamiento, frase que se enciende y apertura de paneles (D6) — RF: RNF-003, RNF-005 — Hecho cuando: T034 pasa y `package.json` no tiene librerías nuevas.
 
-## Fase 8: Estados, calidad y cierre
+## Fase 8: Cambios pedidos tras probar la tienda (2026-12-30)
 
-- [ ] T037 Prueba primero y después siluetas de carga, «Reintentar» (D10), «no encontrada» con buscador y accesos, y `/estado` con el estilo nuevo, en `FE/components/catalog/` y `FE/app/` — RF: RF-001, RF-014 — Hecho cuando: con el backend detenido se ve el mensaje y «Reintentar» funciona al volver.
-- [ ] T038 Prueba primero y después título y descripción de cada página, vista previa al compartir, «no indexar» y `SITE_URL` en `FE/app/` (D12), documentada en `README.md` — RF: RF-022, RF-024, RF-026 — Hecho cuando: las etiquetas de portada, sección y ficha son las esperadas, también sin foto.
-- [ ] T039 Icono `FE/app/icon.png` y `apple-icon.png` en lugar de `favicon.ico`, `FE/app/manifest.ts` para la pantalla de inicio en Android, y color de la barra en `FE/app/layout.tsx` (D13) — RF: RF-023 — Hecho cuando: la pestaña muestra el icono nuevo y el `manifest` lo declara.
-- [ ] T040 [Responsable] Aprobar el icono — RF: RF-023 — Hecho cuando: das el visto bueno.
-- [ ] T041 Prueba primero y después `FE/app/error.tsx` y `global-error.tsx` (D14) — RF: RF-025 — Hecho cuando: un error forzado muestra el mensaje en español y «Reintentar».
-- [ ] T042 Repaso de uso táctil y acabado en todas las pantallas: muescas, fondo quieto con paneles, respuesta al tocar, precios alineados y titulares (D15); revisar además el rastro de texto visto una vez en celular entre el aviso de demostración y la cabecera al bajar en la ficha — RF: RNF-007, RNF-008 — Hecho cuando: cada punto se comprueba en los perfiles de celular y PC.
-- [ ] T043 Seguir quickstart.md completo, incluidos todos los recorridos de la spec 002 — RF: RF-017 — Hecho cuando: cada paso da el resultado esperado o queda anotado.
-- [ ] T044 Lighthouse en portada, listado, ficha y menú abierto, contraste, teclado, 320, 768, 1280 y 1920 px, celular en horizontal y texto al 200 % — RF: RNF-001, RNF-002, RNF-004 — Hecho cuando: no hay errores A ni AA, no hay desplazamiento lateral y el contenido principal carga en menos de 3 s sin saltos.
-- [ ] T045 [Responsable] Probar la tienda en los dispositivos y navegadores reales que tengas y anotar cuáles en quickstart.md — RF: RNF-009 — Hecho cuando: queda la lista con su resultado.
-- [ ] T046 [Responsable] Entregar o aprobar los textos definitivos; aplicarlos en `FE/lib/copy.ts` y sus pruebas — RF: RF-019 — Hecho cuando: ningún texto es provisional.
-- [ ] T047 Actualizar `README.md` y `PRODUCT.md` si algo cambió, comprobar que no hay secretos y ejecutar todas las pruebas — RF: RNF-006 — Hecho cuando: todo en verde, con los resultados informados.
-- [ ] T048 Con tu permiso, `push` y pull request — RF: RF-017 — Hecho cuando: `backend`, `frontend` y `e2e` están en verde.
-- [ ] T049 [Responsable] Revisar y fusionar la pull request — RF: RF-001 — Hecho cuando: la spec 003 está en `main`.
+**Prueba independiente**: recorrer Hombre y Mujer sin ver nada de la otra sección, y la portada y el pie con sus animaciones en celular y PC.
+
+- [ ] T036 [HU3] [Responsable] Aprobar las 9 fotos con hombres (autor, enlace y tamaño) antes de descargarlas — RF: RF-015 — Hecho cuando: das el visto bueno a la lista.
+- [ ] T037 [HU3] Descargar las fotos aprobadas en `frontend/public/products/` sin cambiar nombres y actualizar `CREDITS.md` — RF: RF-015 — Hecho cuando: en Hombre no sale ninguna modelo mujer, en Mujer ningún modelo hombre (se revisan las dos secciones) y cada foto tiene crédito.
+- [ ] T038 [HU3] Pruebas primero en `TEST/DemoCatalogTest.java`, `ProductListIntegrationTest.java` y `MigrationsTest.java`, y después la migración `V4__no_unisex.sql` y el código de `JAVA` sin unisex (D18, data-model.md `products.section`) — RF: RF-027 — Hecho cuando: ninguna prenda es unisex y Hombre tiene 11 y Mujer 13.
+- [ ] T039 [HU3] Prueba primero y después quitar unisex en `FE/lib/catalog-api.ts`, `FE/components/catalog/product-detail.tsx` y `related-products.tsx`, y en los recorridos `product.spec.ts` y `browse.spec.ts` — RF: RF-013, RF-027 — Hecho cuando: la ruta de regreso y las parecidas son siempre de una sección.
+- [ ] T040 [HU3] Prueba primero y después «Camisetas» o «Camisetas y tops» según la sección (D19) en listados, filtros, ficha, portada, menú y pie — RF: RF-028 — Hecho cuando: «tops» solo aparece en Mujer.
+- [ ] T041 [HU2] Prueba primero y después la franja sin pausa en `FE/components/home/marquee.tsx` y `frontend/e2e/home.spec.ts` — RF: RF-007 — Hecho cuando: no hay botón y no se detiene al pasar el ratón.
+- [ ] T042 [HU5] Prueba primero (`frontend/e2e/motion.spec.ts` reescrita) y después todas las animaciones activas también con «reducir movimiento»: `FE/components/motion/`, `globals.css`, paneles, portada, tarjetas y «La calle manda» (D6) — RF: RNF-003 — Hecho cuando: con y sin «reducir movimiento» se ve igual.
+- [ ] T043 [HU5] Prueba primero y después la portada con profundidad, las fotos que se destapan y los títulos que entran de lado una sola vez, en lugar de subir — RF: RF-029, RNF-005 — Hecho cuando: ocurren en celular y PC, nada queda escondido y no hay librerías nuevas.
+- [ ] T044 [HU1] Prueba primero y después el pie nuevo en `FE/components/site-footer.tsx` con el nombre que se ilumina, el copyright con el año actual (D20) y sin «Estado de la tienda»; actualizar `navigation.spec.ts` — RF: RF-005, RF-029 — Hecho cuando: está en todas las páginas y el recorrido pasa.
+- [ ] T045 [Responsable] Probar en tu celular y tu PC los cambios y las animaciones, y aprobar el pie y las fotos — RF: RNF-006 — Hecho cuando: lo apruebas.
+
+---
+
+## Fase 9: Estados, calidad y cierre
+
+- [ ] T046 Prueba primero y después siluetas de carga, «Reintentar» (D10), «no encontrada» con buscador y accesos, y `/estado` con el estilo nuevo, en `FE/components/catalog/` y `FE/app/` — RF: RF-001, RF-014 — Hecho cuando: con el backend detenido se ve el mensaje y «Reintentar» funciona al volver.
+- [ ] T047 Prueba primero y después título y descripción de cada página, vista previa al compartir, «no indexar» y `SITE_URL` en `FE/app/` (D12), documentada en `README.md` — RF: RF-022, RF-024, RF-026 — Hecho cuando: las etiquetas de portada, sección y ficha son las esperadas, también sin foto.
+- [ ] T048 Icono `FE/app/icon.png` y `apple-icon.png` en lugar de `favicon.ico`, `FE/app/manifest.ts` para la pantalla de inicio en Android, y color de la barra en `FE/app/layout.tsx` (D13) — RF: RF-023 — Hecho cuando: la pestaña muestra el icono nuevo y el `manifest` lo declara.
+- [ ] T049 [Responsable] Aprobar el icono — RF: RF-023 — Hecho cuando: das el visto bueno.
+- [ ] T050 Prueba primero y después `FE/app/error.tsx` y `global-error.tsx` (D14) — RF: RF-025 — Hecho cuando: un error forzado muestra el mensaje en español y «Reintentar».
+- [ ] T051 Repaso de uso táctil y acabado en todas las pantallas: muescas, fondo quieto con paneles, respuesta al tocar, precios alineados y titulares (D15); revisar además el rastro de texto visto una vez en celular entre el aviso de demostración y la cabecera al bajar en la ficha — RF: RNF-007, RNF-008 — Hecho cuando: cada punto se comprueba en los perfiles de celular y PC.
+- [ ] T052 Seguir quickstart.md completo, incluidos todos los recorridos de la spec 002 — RF: RF-017 — Hecho cuando: cada paso da el resultado esperado o queda anotado.
+- [ ] T053 Lighthouse en portada, listado, ficha y menú abierto, contraste, teclado, 320, 768, 1280 y 1920 px, celular en horizontal y texto al 200 % — RF: RNF-001, RNF-002, RNF-004 — Hecho cuando: no hay errores A ni AA salvo la franja sin pausa (RNF-001), no hay desplazamiento lateral y el contenido principal carga en menos de 3 s sin saltos.
+- [ ] T054 [Responsable] Probar la tienda en los dispositivos y navegadores reales que tengas y anotar cuáles en quickstart.md — RF: RNF-009 — Hecho cuando: queda la lista con su resultado.
+- [ ] T055 [Responsable] Entregar o aprobar los textos definitivos; aplicarlos en `FE/lib/copy.ts` y sus pruebas — RF: RF-019 — Hecho cuando: ningún texto es provisional.
+- [ ] T056 Actualizar `README.md` y `PRODUCT.md` si algo cambió, comprobar que no hay secretos y ejecutar todas las pruebas — RF: RNF-006 — Hecho cuando: todo en verde, con los resultados informados.
+- [ ] T057 Con tu permiso, `push` y pull request — RF: RF-017 — Hecho cuando: `backend`, `frontend` y `e2e` están en verde.
+- [ ] T058 [Responsable] Revisar y fusionar la pull request — RF: RF-001 — Hecho cuando: la spec 003 está en `main`.
 
 ---
 
@@ -115,8 +131,9 @@ prueba y se ve fallar; lo visual se verifica con capturas y tu revisión.
 
 - Fase 1 → Fase 2 → HU-1 → HU-2. T008 antes de T009. T003 → T004 → T005 → T006. T016 → T017 → T020.
 - T011 crea `home-content.ts` (categorías) y T019 le añade las 6 prendas.
-- HU-3 y HU-4 necesitan las fases 2 y 3; HU-5 va después de HU-2, HU-3 y HU-4.
-- T046 antes de T048.
+- HU-3 y HU-4 necesitan las fases 2 y 3; HU-5 va después de HU-2, HU-3 y HU-4; la fase 8 va antes de la 9.
+- T055 antes de T057.
+- Fase 8: T036 → T037 → T038 → T039 → T040; T042 → T043 → T044; T045 al final de la fase.
 
 ## En paralelo
 
@@ -126,4 +143,4 @@ Ninguna por ahora: se avanza de una en una, esperando tu «sigue».
 
 1. **MVP**: fases 1 a 3 (estilo, tarjeta y navegación).
 2. Portada, listado y ficha.
-3. Movimiento, calidad y fusión.
+3. Movimiento, cambios tras probar, calidad y fusión.

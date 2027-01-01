@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
+import { Reveal } from '@/components/motion/reveal'
 import { HOME_BLOCKS } from '@/lib/copy'
 import { categoryHref, HOME_CATEGORIES } from '@/lib/home-content'
 
@@ -13,10 +14,10 @@ export function Categories() {
     <section aria-label={HOME_BLOCKS.categories}>
       <h2 className="sr-only">{HOME_BLOCKS.categories}</h2>
       <ul className="grid grid-cols-2 gap-0.5 md:grid-cols-4">
-        {HOME_CATEGORIES.map((category) => (
-          <li key={category.slug}>
+        {HOME_CATEGORIES.map((category, index) => (
+          <Reveal as="li" key={category.slug} id={`category-${category.slug}`} index={index}>
             <Category {...category} />
-          </li>
+          </Reveal>
         ))}
       </ul>
     </section>
@@ -27,7 +28,7 @@ function Category({ slug, name, photo }: (typeof HOME_CATEGORIES)[number]) {
   const [failed, setFailed] = useState(false)
 
   return (
-    <Link href={categoryHref(slug)} aria-label={name} className="group relative block aspect-[3/4] bg-surface">
+    <Link href={categoryHref(slug)} aria-label={name} className="group relative block aspect-[3/4] overflow-hidden bg-surface">
       {failed ? (
         <span role="img" aria-label={`No se pudo cargar la foto de ${name}`} className="block h-full" />
       ) : (
@@ -37,7 +38,7 @@ function Category({ slug, name, photo }: (typeof HOME_CATEGORIES)[number]) {
           alt=""
           fill
           sizes="(min-width: 768px) 25vw, 50vw"
-          className="object-cover"
+          className="object-cover motion-safe:transition-[scale] motion-safe:duration-800 motion-safe:group-hover:scale-[1.07]"
           onError={() => setFailed(true)}
         />
       )}

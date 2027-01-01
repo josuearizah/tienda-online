@@ -1,6 +1,6 @@
 # Modelo de datos: Diseño y experiencia de la tienda
 
-No hay tablas, columnas ni migraciones nuevas. Todo se calcula con el esquema de la spec 002.
+No hay tablas ni columnas nuevas. La migración `V4` cambia datos de `products.section` y su restricción (D18): solo `MEN` y `WOMEN`. El resto se calcula con el esquema de la spec 002.
 
 | Dato | De dónde sale |
 |---|---|

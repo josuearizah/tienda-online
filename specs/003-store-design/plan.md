@@ -4,7 +4,8 @@
 
 ## Resumen
 Se rehace el aspecto de la tienda (cabecera, menú, buscador, pie, portada, listado, ficha y
-estados) con el estilo gótico negro y movimiento propio. El backend solo amplía `GET /api/products`.
+estados) con el estilo gótico negro y movimiento propio. El backend amplía `GET /api/products` y, desde
+el 2026-12-30, reparte las prendas unisex con una migración (D18).
 Decisiones en [research.md](./research.md), contrato en
 [contracts/catalog-api.md](./contracts/catalog-api.md) y datos en [data-model.md](./data-model.md).
 
@@ -12,7 +13,7 @@ Decisiones en [research.md](./research.md), contrato en
 **Lenguaje**: Java 21; TypeScript 5 sobre Node.js 24.
 **Dependencias actuales**: Spring Boot 4.2.1, Next.js 16.5.3 (`cacheComponents`), React 19, Tailwind CSS 4, shadcn/ui (`radix-ui`), `lucide-react`.
 **Dependencias nuevas**: ninguna.
-**Almacenamiento**: PostgreSQL 18, sin migraciones nuevas; fotos en `frontend/public/`.
+**Almacenamiento**: PostgreSQL 18 con una migración nueva, `V4` (D18); fotos en `frontend/public/`.
 **Pruebas**: JUnit 6, Vitest y Playwright (Chrome, WebKit y Firefox; D16); Lighthouse a mano.
 **Navegadores**: las dos últimas versiones de Chrome, Safari, Firefox, Edge y Samsung Internet (RNF-009).
 **Configuración nueva**: variable `SITE_URL`, dirección pública de la tienda (D12).
@@ -21,7 +22,7 @@ Decisiones en [research.md](./research.md), contrato en
 **Escala**: unos 24 productos.
 
 ## Comprobación de la constitución
-Resultado: **pasa** (antes de investigar y tras el diseño).
+Resultado: **pasa con una excepción justificada** (principio VII).
 
 | Principio | Cómo se cumple |
 |---|---|
@@ -29,15 +30,16 @@ Resultado: **pasa** (antes de investigar y tras el diseño).
 | II. Reglas en el backend | «Nuevo», «agotado» por color y orden los decide `CatalogService`; el frontend solo elige el contenido editorial |
 | III a V. Inventario, pagos, datos sensibles | No aplica |
 | VI. Pruebas primero | Cada tarea de lógica empieza en rojo; lo visual, con capturas |
-| VII. Móvil y accesible | Desde 320 px, teclado, contraste y Lighthouse |
+| VII. Móvil y accesible | Desde 320 px, teclado, contraste y Lighthouse. Excepción: la franja sin pausa |
 | VIII. Stack | Sin librerías nuevas |
-| IX. Migraciones | No hay cambios de esquema |
+| IX. Migraciones | Migración nueva `V4`; las aplicadas no se editan |
 
 ## Estructura
 
 ```text
 backend/src/main/java/com/tiendaonline/catalog/   # CatalogController, CatalogService, ProductSummary
 backend/src/test/java/com/tiendaonline/catalog/
+backend/src/main/resources/db/migration/V4__no_unisex.sql  # nueva (D18)
 frontend/src/app/{layout,page,not-found}.tsx, globals.css
 frontend/src/app/api/products/count/route.ts      # nuevo: «Ver N prendas»
 frontend/src/app/{error,global-error}.tsx         # nuevos
@@ -70,6 +72,8 @@ Se reutiliza: `components/ui/sheet.tsx` (menú, buscador y filtros), `catalog/pr
 | RF-015, RF-016 | `public/home/`, `public/products/`, `CREDITS.md` |
 | RF-017, CE-006 | Pruebas existentes actualizadas |
 | RNF-001 a RNF-006 | `motion/`, Lighthouse, capturas y orden de las tareas |
+| RF-027, RF-028 | Migración `V4`, fotos, catálogo y menús (D18, D19) |
+| RF-029 | `motion/`, `home/`, tarjetas y `site-footer` |
 | RF-020, RF-021 | `layout.tsx`, `section-listing`, `search-results` (D11) |
 | RF-022, RF-024, RF-026 | Metadatos de `layout.tsx` y de cada página (D12) |
 | RF-023 | `app/icon.png`, `app/apple-icon.png`, `app/manifest.ts`, `viewport` en `layout.tsx` (D13) |
@@ -85,7 +89,8 @@ Se reutiliza: `components/ui/sheet.tsx` (menú, buscador y filtros), `catalog/pr
 5. Listado y filtros.
 6. Ficha.
 7. Movimiento.
-8. Estados de carga y error, accesibilidad, rendimiento, textos definitivos y documentación.
+8. Cambios del 2026-12-30: sin unisex, movimiento y pie.
+9. Estados de carga y error, accesibilidad, rendimiento, textos definitivos y documentación.
 
 La ampliación se reparte así: los perfiles de navegador, antes de la cabecera, para que cada
 recorrido nuevo nazca probado en todos; «Saltar al contenido» y los iconos, con la fase 3; el aviso
@@ -100,4 +105,6 @@ error inesperado, en la fase de calidad.
 5. Permitir la descarga de WebKit y Firefox, aprobar el icono y probar en sus dispositivos.
 
 ## Seguimiento de complejidad
-Sin violaciones de la constitución.
+| Excepción | Motivo | Alternativa descartada |
+|---|---|---|
+| Franja sin control de pausa (WCAG 2.2.2) | La responsable quiere que nunca se detenga (2026-12-30) | Botón pequeño de pausa |

@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/motion/reveal'
 import type { ProductsResult } from '@/lib/catalog-api'
 import { EMPTY_LIST_MESSAGE, TEMPORARY_PROBLEM_MESSAGE } from '@/lib/copy'
 import { ProductCard } from './product-card'
@@ -12,10 +13,10 @@ export function ProductGrid({ result, linkWithColor }: { result: ProductsResult;
   }
   return (
     <ul className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-4 md:gap-x-5">
-      {result.items.map((product) => (
-        <li key={product.slug}>
+      {result.items.map((product, index) => (
+        <Reveal as="li" key={product.slug} id={product.slug} index={index}>
           <ProductCard product={product} linkWithColor={linkWithColor} />
-        </li>
+        </Reveal>
       ))}
     </ul>
   )

@@ -10,14 +10,16 @@ Preparación y comandos: `README.md` y `AGENTS.md`.
 
 | Qué probar | Resultado esperado |
 |---|---|
-| Portada de arriba abajo | Bloques en el orden de HU-2; 8 «Nuevo»; franja que se pausa |
+| Portada de arriba abajo | Bloques en el orden de HU-2; 8 «Nuevo»; franja que no se detiene |
 | Menú, «Categorías» y buscador, solo con teclado | Se abren, se cierran con Escape y el foco vuelve |
 | Acceso a una categoría | Toda la tienda filtrada, con su nombre de título |
 | Filtrar en celular | «Ver N prendas» coincide con los resultados |
-| Filtros sin resultados en Mujer | Mensaje, «Quitar filtros» y 4 nuevas de Mujer o unisex |
+| Filtros sin resultados en Mujer | Mensaje, «Quitar filtros» y 4 nuevas de Mujer |
 | Cambiar color en una tarjeta | Cambia la foto y la marca «agotado» si corresponde |
-| Ficha de una prenda de hombre | Las parecidas no incluyen prendas solo de mujer |
-| «Reducir movimiento» activado | Todo quieto y visible |
+| Ficha de una prenda de hombre | Las parecidas son solo de Hombre |
+| Recorrer Hombre y Mujer | Ninguna prenda ni foto de la otra sección; «Camisetas» en Hombre |
+| Final de una página | Pie del diseño C, con el año actual y el nombre que se ilumina |
+| «Reducir movimiento» activado | Se anima igual que sin activarlo y todo se puede ver |
 | Backend detenido | Mensaje en español y «Reintentar» funciona al volver |
 
 ## Ampliación (RF-020 a RF-026, RNF-007 a RNF-009)
@@ -34,6 +36,6 @@ Preparación y comandos: `README.md` y `AGENTS.md`.
 | Dispositivos reales que tengas | Anotar cuáles y el resultado |
 
 ## Calidad
-- Lighthouse en móvil: accesibilidad de portada, listado, ficha y menú abierto (modo instantánea) sin errores; contenido principal en menos de 3 s.
+- Lighthouse en móvil: accesibilidad de portada, listado, ficha y menú abierto (modo instantánea) sin errores, salvo la franja sin pausa (RNF-001); contenido principal en menos de 3 s.
 - A 320, 768, 1280 y 1920 px, en celular en horizontal y con texto al 200 %: sin desplazamiento lateral.
 - Capturas de cada pantalla para tu aprobación.

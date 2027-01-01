@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { connection } from 'next/server'
 import { ProductGrid } from '@/components/catalog/product-grid'
+import { Reveal } from '@/components/motion/reveal'
 import { fetchProducts, type ProductQuery } from '@/lib/catalog-api'
 
 type Props = { title: string; query: ProductQuery; href: string }
@@ -15,7 +16,7 @@ export async function ProductBlock({ title, query, href }: Props) {
 
   return (
     <section aria-label={title} className="mx-auto w-full max-w-[1440px] px-4 py-14 lg:px-14 lg:py-28">
-      <div className="mb-8 flex items-end justify-between gap-4 border-b border-border pb-3">
+      <Reveal id={`block-${title}`} className="mb-8 flex items-end justify-between gap-4 border-b border-border pb-3">
         <h2 className="font-graffiti text-4xl leading-none lg:text-7xl">{title}</h2>
         <Link
           href={href}
@@ -24,7 +25,7 @@ export async function ProductBlock({ title, query, href }: Props) {
           Ver todo
           <ArrowRight aria-hidden="true" className="size-5" />
         </Link>
-      </div>
+      </Reveal>
       <ProductGrid result={result} />
     </section>
   )

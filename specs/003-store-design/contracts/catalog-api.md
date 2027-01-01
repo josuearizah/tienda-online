@@ -2,6 +2,11 @@
 
 Amplía `specs/002-public-catalog/contracts/catalog-api.md`; lo que no aparece aquí no cambia.
 
+## Secciones
+
+Desde el 2026-12-30 `section` solo vale `men` o `women`, en los parámetros y en las respuestas: ya no
+hay productos unisex (RF-027).
+
 ## `GET /api/products`
 
 Parámetro nuevo:

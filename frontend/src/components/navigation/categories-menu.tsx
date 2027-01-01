@@ -41,7 +41,7 @@ export function CategoriesMenu() {
         <nav
           id={panel}
           aria-label="Categorías"
-          className="absolute inset-x-0 top-full border-b-[3px] border-brand bg-black px-10 py-6"
+          className="absolute inset-x-0 top-full border-b-[3px] border-brand bg-black px-10 py-6 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-2 motion-safe:duration-300"
         >
           <ul className="mx-auto grid max-w-3xl grid-cols-4 gap-4">
             {HOME_CATEGORIES.map(({ slug, name, photo }) => (

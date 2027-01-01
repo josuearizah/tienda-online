@@ -1,5 +1,6 @@
 import { connection } from 'next/server'
 import { ProductCard } from '@/components/catalog/product-card'
+import { Reveal } from '@/components/motion/reveal'
 import { fetchProducts } from '@/lib/catalog-api'
 import { HOME_BLOCKS, TEMPORARY_PROBLEM_MESSAGE } from '@/lib/copy'
 import { STREET_SLUGS } from '@/lib/home-content'
@@ -24,9 +25,9 @@ export async function StreetBlock() {
     <StreetTrack
       title={`${HOME_BLOCKS.street} ${HOME_BLOCKS.streetAccent}`}
       heading={
-        <>
+        <Reveal as="span" id="street" className="inline-block">
           {HOME_BLOCKS.street} <span className="font-graffiti text-accent-red">{HOME_BLOCKS.streetAccent}</span>
-        </>
+        </Reveal>
       }
     >
       {products.map((product) => (

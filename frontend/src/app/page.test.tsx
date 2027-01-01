@@ -41,7 +41,10 @@ describe('home page', () => {
       text.indexOf(part),
     )
     expect(places).toEqual([...places].sort((a, b) => a - b))
-    expect(screen.getByText('tu estilo.')).toHaveClass('text-accent-red')
+    expect(text).toContain('con tu música y con tu estilo.')
+    for (const word of ['tu', 'estilo.']) {
+      expect(screen.getAllByText(word).at(-1)).toHaveClass('text-accent-red')
+    }
   })
 
   test('no longer shows the system status, which moved to /estado', () => {

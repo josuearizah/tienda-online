@@ -70,7 +70,7 @@ Todos tienen estados normal, encima, pulsado, foco visible, desactivado y cargan
 
 ## Iconos
 - Una sola familia: `lucide-react`, trazo de 2 px; 20 px en botones y 24 px en la cabecera.
-- Solo: menú, cerrar, buscar, filtrar, ordenar, flecha, pausa y reproducir.
+- Solo: menú, cerrar, buscar, filtrar, ordenar y flecha.
 - En celular, icono solo con nombre accesible; en PC, icono con texto en filtrar y ordenar.
 - Sin emojis ni iconos de carrito, corazón o cuenta.
 
@@ -88,14 +88,19 @@ Todos tienen estados normal, encima, pulsado, foco visible, desactivado y cargan
 |---|---|---|---|
 | Entrada del titular y las fotos, una vez | 0,9 a 1,8 s | Sí | Sí |
 | Cabecera que se encoge al bajar | 0,35 s | Sí | Sí |
-| Aparición escalonada de secciones y tarjetas | 0,8 s | Suave | Sí |
+| Aparición escalonada de secciones y tarjetas | 0,8 s | Suave (16 px) | Sí (40 px) |
+| Portada con profundidad | Según el scroll | Sí | Sí |
+| Fotos que se destapan de abajo arriba | 0,8 s | Sí | Sí |
+| Títulos de bloque que entran de lado, en lugar de subir | 0,8 s | Sí | Sí |
+| Nombre del pie que pasa de gris a blanco | Según el scroll | Sí | Sí |
 | Acercamiento y segunda foto al pasar | 0,45 a 0,8 s | No | Sí |
-| Franja en movimiento, con pausa | 28 s por vuelta | Sí | Sí |
+| Franja en movimiento, sin pausa | 28 s por vuelta | Sí | Sí |
 | «La calle manda»: avance lateral | Según el scroll | Con el dedo | Sí |
 | Frase final que se enciende | Según el scroll | Sí | Sí |
 | Menú, buscador y panel de filtros | 0,3 s | Sí | Sí |
 
-Con «reducir movimiento» todo queda quieto y visible. Sin librerías de animación.
+Todo se anima en cualquier dispositivo, también con «reducir movimiento» (decidido el 2026-12-30).
+Sin librerías de animación.
 
 ## Pantallas
 | Pantalla | Celular | PC |
@@ -104,7 +109,7 @@ Con «reducir movimiento» todo queda quieto y visible. Sin librerías de animac
 | Portada | Principal con 1 foto, franja, «Recién llegado», categorías (2 × 2), «La calle manda», «Pa’l frío» y frase | Igual, con 3 fotos y categorías en fila |
 | Listado | Título, categorías y barra «Filtrar» y «Ordenar»; panel desde abajo | Filtros fijos a la izquierda; orden y activos arriba |
 | Ficha | Ruta, foto, datos y parecidas | Foto a un lado, datos fijos al otro y parecidas |
-| Pie | Columnas apiladas | 4 columnas y el nombre en grande |
+| Pie | Todo apilado | Nombre y frase, Tienda y Categorías; nombre de lado a lado; línea con copyright, aviso, créditos y «Volver arriba» |
 
 La tableta (768 a 1023 px) usa la cabecera, el menú, el buscador y el pie apilado del celular.
 
@@ -116,5 +121,5 @@ juntas en `frontend/src/lib/copy.ts`; son provisionales hasta que la persona res
 definitivas.
 
 ## Accesibilidad
-WCAG 2.2 AA: contraste comprobado en las pantallas reales, foco visible, todo usable con teclado y
+WCAG 2.2 AA (excepción: la franja no se pausa): contraste comprobado en las pantallas reales, foco visible, todo usable con teclado y
 ningún estado marcado solo con color.
